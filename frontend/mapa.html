@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14392B">
+  <meta name="description" content="Mapa da loja: encontre o setor, o corredor e a prateleira de cada produto, com a rota a partir da entrada.">
+  <title>Mapa da loja · LUME</title>
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="assets/css/lume.css">
+</head>
+<body>
+  <div id="header"></div>
+
+  <main class="mapa-pagina">
+    <div class="container">
+      <div id="contexto"></div>
+      <div id="jornada" class="mapa-jornada"></div>
+
+      <div class="mapa-cabecalho">
+        <span class="mapa-selo" id="mapa-selo"><i class="bi bi-geo-alt-fill" aria-hidden="true"></i> Mapa da loja</span>
+        <h1 class="mapa-titulo" id="mapa-titulo">Mapa da loja</h1>
+        <p class="mapa-sub" id="mapa-sub">Carregando…</p>
+      </div>
+
+      <div class="mapa-layout">
+        <section class="mapa-area-mapa" aria-label="Planta da loja">
+          <div class="mapa-card">
+            <div class="mapa-zoom" role="group" aria-label="Zoom do mapa">
+              <button type="button" class="mapa-zoom-btn" data-zoom="mais" aria-label="Aproximar o mapa"><i class="bi bi-plus-lg" aria-hidden="true"></i></button>
+              <button type="button" class="mapa-zoom-btn" data-zoom="menos" aria-label="Afastar o mapa"><i class="bi bi-dash-lg" aria-hidden="true"></i></button>
+              <button type="button" class="mapa-zoom-btn" data-zoom="centro" aria-label="Ver o mapa inteiro"><i class="bi bi-fullscreen-exit" aria-hidden="true"></i></button>
+            </div>
+            <div id="mapa-planta" class="mapa-planta">
+              <span class="mapa-esq mapa-esq-planta" aria-hidden="true"></span>
+            </div>
+            <ul class="mapa-legenda list-unstyled" aria-label="Legenda do mapa">
+              <li><span class="mapa-legenda-voce" aria-hidden="true"></span>Você está aqui</li>
+              <li><span class="mapa-legenda-setor" aria-hidden="true"></span><span id="mapa-legenda-setor">Setor do produto</span></li>
+              <li><span class="mapa-legenda-rota" aria-hidden="true"></span>Rota</li>
+            </ul>
+            <p class="mapa-dica"><i class="bi bi-hand-index" aria-hidden="true"></i> Toque em um setor para ver o nome e o corredor. Ampliado, arraste para mover.</p>
+          </div>
+        </section>
+
+        <aside class="mapa-area-painel" aria-labelledby="mapa-painel-titulo">
+          <div id="mapa-painel" class="mapa-painel">
+            <h2 id="mapa-painel-titulo" class="visually-hidden">Detalhes</h2>
+            <span class="mapa-esq" style="width: 60%" aria-hidden="true"></span>
+            <span class="mapa-esq" style="width: 90%; margin-top: 1rem" aria-hidden="true"></span>
+            <span class="mapa-esq" style="width: 75%; margin-top: 0.6rem" aria-hidden="true"></span>
+            <span class="mapa-esq mapa-esq-bloco" aria-hidden="true"></span>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <div id="footer"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+  <script type="module" src="assets/js/pages/mapa.js"></script>
+</body>
+</html>

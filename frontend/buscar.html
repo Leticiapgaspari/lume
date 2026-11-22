@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#14392B">
+  <meta name="description" content="Conte com suas palavras o que você quer resolver e o LUME encontra os produtos certos na loja.">
+  <title>Descrever problema · LUME</title>
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="assets/css/lume.css">
+</head>
+<body>
+  <div id="header"></div>
+
+  <main class="busca">
+    <div class="container">
+      <div id="contexto"></div>
+      <div id="jornada" class="busca-jornada"></div>
+
+      <div class="busca-layout">
+        <div class="busca-topo">
+          <span class="busca-icone" aria-hidden="true"><i class="bi bi-chat-dots"></i></span>
+          <h1 class="busca-titulo">Olá! Como podemos te ajudar hoje?</h1>
+          <p class="busca-sub">Conte o que você quer resolver com suas palavras. Não precisa saber o nome do produto.</p>
+        </div>
+
+        <form id="form-busca" class="busca-form" action="resultados.html" method="get" novalidate role="search">
+          <label for="busca-q" class="visually-hidden">Descreva o que você precisa resolver</label>
+          <div class="busca-campo" id="busca-campo">
+            <textarea id="busca-q" name="q" class="form-control busca-textarea" rows="2" maxlength="150" required
+                      placeholder="Ex.: minha torneira está pingando" autocomplete="off" enterkeyhint="send"
+                      aria-describedby="busca-dica busca-erro busca-contador"></textarea>
+            <div class="busca-campo-rodape">
+              <span id="busca-contador" class="busca-contador">0/150<span class="visually-hidden"> caracteres</span></span>
+              <button type="submit" id="busca-enviar" class="btn btn-lume-acento busca-enviar">
+                <span class="busca-enviar-texto">Resolver <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+                <span class="busca-enviar-carregando" hidden>
+                  <span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+                  <span class="visually-hidden">Buscando…</span>
+                </span>
+              </button>
+            </div>
+          </div>
+          <div id="busca-erro" class="invalid-feedback">Conte rapidinho o que você precisa resolver.</div>
+          <p id="busca-dica" class="busca-dica">
+            <i class="bi bi-keyboard" aria-hidden="true"></i>
+            <span><kbd>Enter</kbd> envia · <kbd>Shift</kbd> + <kbd>Enter</kbd> quebra a linha</span>
+          </p>
+        </form>
+
+        <aside id="busca-painel" class="busca-painel" data-estado="inicial" aria-label="O que o LUME entendeu até agora">
+          <p class="busca-painel-rotulo"><span class="busca-painel-pulso" aria-hidden="true"></span>O LUME está entendendo…</p>
+
+          <div class="busca-painel-estado" data-mostrar="inicial">
+            <span class="busca-painel-ilustracao" aria-hidden="true"><i class="bi bi-stars"></i></span>
+            <p class="busca-painel-texto">Comece a digitar e eu mostro o que você vai precisar.</p>
+          </div>
+
+          <div class="busca-painel-estado" data-mostrar="sem-resultado">
+            <span class="busca-painel-ilustracao busca-painel-ilustracao--neutra" aria-hidden="true"><i class="bi bi-question-lg"></i></span>
+            <p class="busca-painel-texto">Ainda não reconheci esse problema. Tente uma das sugestões.</p>
+          </div>
+
+          <div class="busca-painel-estado" data-mostrar="entendido">
+            <div class="busca-entendi">
+              <span class="home-icone" id="busca-entendi-icone" aria-hidden="true"><i class="bi bi-check2"></i></span>
+              <div>
+                <span class="busca-entendi-rotulo" id="busca-entendi-rotulo">O LUME entendeu:</span>
+                <h2 id="busca-painel-titulo" class="busca-entendi-titulo">—</h2>
+              </div>
+            </div>
+            <div class="busca-confianca" id="busca-confianca" data-nivel="baixa">
+              <div class="busca-confianca-barra" aria-hidden="true"><span></span><span></span><span></span></div>
+              <span class="busca-confianca-texto" id="busca-confianca-texto">Confiança baixa</span>
+            </div>
+            <p class="busca-ia-linha" id="busca-alternativa" hidden></p>
+            <p class="busca-ia-linha" id="busca-correcoes" hidden></p>
+            <p class="busca-ia-linha busca-ia-destaque" id="busca-destaque" hidden></p>
+            <p class="busca-painel-subtitulo">Prévia do kit</p>
+            <ul class="busca-previa list-unstyled" id="busca-previa"></ul>
+            <p class="busca-setor" id="busca-setor"></p>
+          </div>
+
+          <p class="visually-hidden" id="busca-painel-status" aria-live="polite"></p>
+        </aside>
+
+        <div class="busca-extras">
+          <section id="busca-recentes" class="busca-secao" aria-labelledby="titulo-recentes" hidden>
+            <div class="busca-secao-topo">
+              <h2 id="titulo-recentes" class="busca-secao-titulo">Suas buscas recentes</h2>
+              <button type="button" id="busca-limpar" class="btn busca-limpar">Limpar</button>
+            </div>
+            <ul id="busca-recentes-lista" class="busca-recentes list-unstyled mb-0"></ul>
+          </section>
+
+          <section class="busca-secao" aria-labelledby="titulo-sugestoes">
+            <h2 id="titulo-sugestoes" class="busca-secao-titulo">Sugestões para você</h2>
+            <div class="busca-chips-wrap" id="busca-chips-wrap">
+              <div id="busca-sugestoes" class="busca-chips">
+                <div class="spinner-border spinner-border-sm text-lume" role="status"><span class="visually-hidden">Carregando sugestões…</span></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="busca-secao" aria-labelledby="titulo-exemplos">
+            <h2 id="titulo-exemplos" class="busca-secao-titulo">Exemplos do que você pode escrever</h2>
+            <ul class="busca-exemplos list-unstyled mb-0">
+              <li><button type="button" class="busca-balao" data-exemplo>quero pintar a parede da sala</button></li>
+              <li><button type="button" class="busca-balao" data-exemplo>a lâmpada do banheiro queimou</button></li>
+              <li><button type="button" class="busca-balao" data-exemplo>preciso pendurar um espelho</button></li>
+            </ul>
+          </section>
+
+          <p class="busca-ajuda">
+            <i class="bi bi-person-raised-hand" aria-hidden="true"></i>
+            Prefere falar com alguém? <a href="ajuda.html">Chamar vendedor</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="footer"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+  <script type="module" src="assets/js/pages/buscar.js"></script>
+</body>
+</html>

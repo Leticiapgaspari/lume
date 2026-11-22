@@ -1,0 +1,171 @@
+[
+  {
+    "id": 1, "nome": "Reparo para torneira", "categoria": "Hidráulica", "icone": "bi-droplet",
+    "descricaoSimples": "Peça de troca que acaba com a torneira pingando. Serve na maioria das torneiras de cozinha e banheiro.",
+    "descricaoTecnica": "Reparo universal 1/2\" e 3/4\" com vedação em borracha nitrílica, para torneiras e registros de pressão.",
+    "preco": 24.90, "imagem": null, "disponivel": true, "alternativaId": null,
+    "localizacao": { "setorId": 4, "setor": "Hidráulica", "corredor": "08", "prateleira": "B", "nivel": 2, "referencia": "Centro da loja, lado esquerdo" }
+  },
+  {
+    "id": 2, "nome": "Fita veda rosca", "categoria": "Hidráulica", "icone": "bi-bandaid",
+    "descricaoSimples": "Fita branca que você enrola na rosca para a água não escapar pela emenda.",
+    "descricaoTecnica": "Fita PTFE 18 mm x 10 m, para conexões roscáveis de água fria e quente.",
+    "preco": 6.90, "imagem": null, "disponivel": true, "alternativaId": null,
+    "localizacao": { "setorId": 4, "setor": "Hidráulica", "corredor": "08", "prateleira": "B", "nivel": 3, "referencia": "Centro da loja, lado esquerdo" }
+  },
+  {
+    "id": 3, "nome": "Chave inglesa", "categoria": "Ferramentas", "icone": "bi-wrench-adjustable",
+    "descricaoSimples": "Chave que se ajusta a vários tamanhos de porca. Ideal para apertar e soltar conexões.",
+    "descricaoTecnica": "Chave ajustável 10\" em aço cromo-vanádio, abertura máxima de 30 mm, cabo emborrachado.",
+    "preco": 49.90, "imagem": null, "disponivel": true, "alternativaId": null,
+    "localizacao": { "setorId": 2, "setor": "Ferramentas", "corredor": "06", "prateleira": "C", "nivel": 2, "referencia": "Próximo à entrada, lado direito" }
+  },
+  {
+    "id": 4, "nome": "Tinta acrílica fosca", "categoria": "Tintas", "icone": "bi-paint-bucket",
+    "descricaoSimples": "Tinta para paredes internas, fácil de aplicar e sem brilho.",
+    "descricaoTecnica": "Tinta acrílica fosca, 3,6L, rendimento 40m²/demão.",
+    "preco": 129.90, "imagem": null, "disponivel": true, "alternativaId": null,
+    "rendimentoM2PorLitro": 11, "volumeLitros": 3.6,
+    "localizacao": { "setorId": 1, "setor": "Tintas", "corredor": "04", "prateleira": "A", "nivel": 2, "referencia": "Próximo à entrada, lado esquerdo" }
+  },
+  {
+    "id": 5, "nome": "Rolo de pintura", "categoria": "Tintas", "icone": "bi-brush",
+    "descricaoSimples": "Rolo para espalhar a tinta na parede de forma rápida e uniforme.",
+    "descricaoTecnica": "Rolo de lã sintética 23 cm, pelo 15 mm, com cabo e suporte, para superfícies lisas e semirrugosas.",
+    "preco": 32.90, "imagem": null, "disponivel": true, "alternativaId": null,
+    "localizacao": { "setorId": 1, "setor": "Tintas", "corredor": "04", "prateleira": "A", "nivel": 3, "referencia": "Próximo à entrada, lado esquerdo" }
+  },
+  {
+    "id": 6, "nome": "Fita crepe", "categoria": "Tintas", "icone": "bi-sticky",
+    "descricaoSimples": "Fita de papel que protege rodapés, tomadas e batentes da tinta. Sai sem deixar marca.",
+    "descricaoTecnica": "Fita crepe 48 mm x 50 m, adesivo de borracha, remoção limpa em até 7 dias.",
+    "preco": 9.90, "imagem": null, "disponivel": true, "alternativaId": null,
+    "localizacao": { "setorId": 1, "setor": "Tintas", "corredor": "04", "prateleira": "A", "nivel": 4, "referencia": "Próximo à entrada, lado esquerdo" }
+  },
+  {
+    "id": 7, "nome": "Lona protetora", "categoria": "Tintas", "icone": "bi-layers",
+    "descricaoSimples": "Lona plástica para cobrir o chão e os móveis enquanto você pinta.",
+    "descricaoTecnica": "Lona de polietileno 4 m x 5 m, espessura 100 micras, transparente.",
+    "preco": 19.90, "imagem": null, "disponivel": true, "alternativaId": null,
+    "localizacao": { "setorId": 1, "setor": "Tintas", "corredor": "04", "prateleira": "A", "nivel": 1, "referencia": "Próximo à entrada, lado esquerdo" }
+  },
+  {
+    "id": 8, "nome": "Bucha S8", "categoria": "Fixação", "icone": "bi-nut",
+    "descricaoSimples": "Peça plástica que vai dentro do furo na parede para o parafuso ficar bem firme.",
+    "descricaoTecnica": "Bucha de nylon S8 para alvenaria e concreto, pacote com 25 unidades, uso com broca 8 mm.",
+    "preco": 7.90, "imagem": null, "disponivel": true, "alternativaId": null,
+    "localizacao": { "setorId": 3, "setor": "Fixação", "corredor": "07", "prateleira": "B", "nivel": 2, "referencia": "Centro da loja, lado direito" }
+  },
+  {
+    "id": 9, "nome": "Parafuso para madeira", "categoria": "Fixação", "icone": "bi-nut-fill",
+    "descricaoSimples": "Parafuso que prende bem em madeira e na bucha da parede.",
+    "descricaoTecnica": "Parafuso cabeça chata Phillips 4,8 x 50 mm, aço zincado, pacote com 25 unidades.",
+    "preco": 12.90, "imagem": null, "disponivel": true, "alternativaId": null,
+    "localizacao": { "setorId": 3, "setor": "Fixação", "corredor": "07", "prateleira": "B", "nivel": 3, "referencia": "Centro da loja, lado direito" }
+  },
+  {
+    "id": 10, "nome": "Lâmpada LED 9W", "categoria": "Iluminação", "icone": "bi-lightbulb",
+    "descricaoSimples": "Lâmpada econômica que ilumina como uma de 60W comum e dura muitos anos.",
+    "descricaoTecnica": "Lâmpada LED bulbo A60 9W, 806 lm, 6500K, base E27, bivolt, vida útil de 15.000 h.",
+    "preco": 14.90, "imagem": null, "disponivel": true, "alternativaId": null,
+    "localizacao": { "setorId": 5, "setor": "Iluminação", "corredor": "10", "prateleira": "D", "nivel": 2, "referencia": "Fundo da loja" }
+  },
+  {
+    "id": 11, "nome": "Vedante de silicone", "categoria": "Hidráulica", "icone": "bi-droplet-half",
+    "descricaoSimples": "Massa que fecha frestas e impede a água de vazar em volta da torneira e da pia.",
+    "descricaoTecnica": "Selante de silicone acético incolor, tubo 280 g, resistente a umidade e mofo.",
+    "preco": 22.90, "imagem": null, "disponivel": true, "alternativaId": null,
+    "localizacao": { "setorId": 4, "setor": "Hidráulica", "corredor": "08", "prateleira": "C", "nivel": 2, "referencia": "Centro da loja, lado esquerdo" }
+  },
+  {
+    "id": 12, "nome": "Pincel", "categoria": "Tintas", "icone": "bi-brush-fill",
+    "descricaoSimples": "Pincel para pintar cantos e bordas onde o rolo não alcança.",
+    "descricaoTecnica": "Pincel 2\" com cerdas sintéticas e cabo de madeira, para tintas à base de água.",
+    "preco": 15.90, "imagem": null, "disponivel": true, "alternativaId": null,
+    "localizacao": { "setorId": 1, "setor": "Tintas", "corredor": "04", "prateleira": "B", "nivel": 3, "referencia": "Próximo à entrada, lado esquerdo" }
+  },
+  {
+    "id": 13, "nome": "Bandeja de pintura", "categoria": "Tintas", "icone": "bi-inbox",
+    "descricaoSimples": "Bandeja para colocar a tinta e tirar o excesso do rolo.",
+    "descricaoTecnica": "Bandeja plástica 23 cm com rampa estriada, capacidade de 1,5 L.",
+    "preco": 14.90, "imagem": null, "disponivel": true, "alternativaId": null,
+    "localizacao": { "setorId": 1, "setor": "Tintas", "corredor": "04", "prateleira": "B", "nivel": 2, "referencia": "Próximo à entrada, lado esquerdo" }
+  },
+  {
+    "id": 14, "nome": "Prateleira de MDF 60 cm", "categoria": "Fixação", "icone": "bi-bookshelf",
+    "descricaoSimples": "Prateleira branca pronta para instalar na parede e organizar seus objetos.",
+    "descricaoTecnica": "Prateleira MDF 15 mm, 60 x 20 cm, acabamento melamínico branco, carga até 15 kg com suportes.",
+    "preco": 59.90, "imagem": null, "disponivel": true, "alternativaId": null,
+    "localizacao": { "setorId": 3, "setor": "Fixação", "corredor": "07", "prateleira": "D", "nivel": 2, "referencia": "Centro da loja, lado direito" }
+  },
+  {
+    "id": 15, "nome": "Suporte para prateleira", "categoria": "Fixação", "icone": "bi-hammer",
+    "descricaoSimples": "Par de cantoneiras que segura a prateleira firme na parede.",
+    "descricaoTecnica": "Mão francesa em aço 15 x 20 cm, pintura epóxi branca, par, carga até 20 kg.",
+    "preco": 18.90, "imagem": null, "disponivel": true, "alternativaId": null,
+    "localizacao": { "setorId": 3, "setor": "Fixação", "corredor": "07", "prateleira": "D", "nivel": 3, "referencia": "Centro da loja, lado direito" }
+  },
+  {
+    "id": 16, "nome": "Nível de bolha", "categoria": "Ferramentas", "icone": "bi-rulers",
+    "descricaoSimples": "Mostra se a prateleira ou o quadro está reto antes de furar.",
+    "descricaoTecnica": "Nível de alumínio 40 cm com 3 bolhas (horizontal, vertical e 45°), precisão de 0,5 mm/m.",
+    "preco": 34.90, "imagem": null, "disponivel": true, "alternativaId": null,
+    "localizacao": { "setorId": 2, "setor": "Ferramentas", "corredor": "06", "prateleira": "B", "nivel": 3, "referencia": "Próximo à entrada, lado direito" }
+  },
+  {
+    "id": 17, "nome": "Furadeira de impacto", "categoria": "Ferramentas", "icone": "bi-tools",
+    "descricaoSimples": "Faz furos na parede, na madeira e no metal para colocar buchas e parafusos.",
+    "descricaoTecnica": "Furadeira de impacto 650W, mandril 3/8\" (10 mm), velocidade variável e reversível, 127V.",
+    "preco": 249.90, "imagem": null, "disponivel": false, "alternativaId": 23,
+    "localizacao": { "setorId": 2, "setor": "Ferramentas", "corredor": "06", "prateleira": "A", "nivel": 2, "referencia": "Próximo à entrada, lado direito" }
+  },
+  {
+    "id": 18, "nome": "Adaptador de tomada", "categoria": "Iluminação", "icone": "bi-plug",
+    "descricaoSimples": "Permite ligar plugues do padrão antigo na tomada nova de três furos.",
+    "descricaoTecnica": "Adaptador padrão NBR 14136, 10A/250V, 2P+T, em termoplástico antichama.",
+    "preco": 9.90, "imagem": null, "disponivel": true, "alternativaId": null,
+    "localizacao": { "setorId": 5, "setor": "Iluminação", "corredor": "10", "prateleira": "B", "nivel": 3, "referencia": "Fundo da loja" }
+  },
+  {
+    "id": 19, "nome": "Escada de alumínio 5 degraus", "categoria": "Ferramentas", "icone": "bi-ladder",
+    "descricaoSimples": "Escada leve e firme para alcançar o teto com segurança.",
+    "descricaoTecnica": "Escada doméstica de alumínio, 5 degraus antiderrapantes, altura 1,51 m, carga máxima de 120 kg.",
+    "preco": 189.90, "imagem": null, "disponivel": true, "alternativaId": null,
+    "localizacao": { "setorId": 2, "setor": "Ferramentas", "corredor": "06", "prateleira": "E", "nivel": 1, "referencia": "Próximo à entrada, lado direito" }
+  },
+  {
+    "id": 20, "nome": "Fita isolante", "categoria": "Iluminação", "icone": "bi-bandaid-fill",
+    "descricaoSimples": "Fita preta que cobre fios descascados e evita choque.",
+    "descricaoTecnica": "Fita isolante de PVC antichama 19 mm x 10 m, isolação até 750V.",
+    "preco": 6.50, "imagem": null, "disponivel": true, "alternativaId": null,
+    "localizacao": { "setorId": 5, "setor": "Iluminação", "corredor": "10", "prateleira": "B", "nivel": 2, "referencia": "Fundo da loja" }
+  },
+  {
+    "id": 21, "nome": "Trena 5 m", "categoria": "Ferramentas", "icone": "bi-arrows-expand",
+    "descricaoSimples": "Fita métrica com trava para medir a parede e marcar onde furar.",
+    "descricaoTecnica": "Trena emborrachada 5 m x 19 mm, fita de aço com trava e gancho magnético.",
+    "preco": 24.90, "imagem": null, "disponivel": true, "alternativaId": null,
+    "localizacao": { "setorId": 2, "setor": "Ferramentas", "corredor": "06", "prateleira": "B", "nivel": 2, "referencia": "Próximo à entrada, lado direito" }
+  },
+  {
+    "id": 22, "nome": "Gancho para quadro", "categoria": "Fixação", "icone": "bi-hammer",
+    "descricaoSimples": "Kit de ganchos com pregos finos para pendurar quadros sem complicação.",
+    "descricaoTecnica": "Kit com 10 ganchos de aço latonado e pregos de 20 mm, suporta até 10 kg por gancho.",
+    "preco": 11.90, "imagem": null, "disponivel": true, "alternativaId": null,
+    "localizacao": { "setorId": 3, "setor": "Fixação", "corredor": "07", "prateleira": "C", "nivel": 2, "referencia": "Centro da loja, lado direito" }
+  },
+  {
+    "id": 23, "nome": "Parafusadeira e furadeira a bateria", "categoria": "Ferramentas", "icone": "bi-screwdriver",
+    "descricaoSimples": "Fura e aperta parafusos sem fio. Leve, prática e com bateria recarregável.",
+    "descricaoTecnica": "Parafusadeira/furadeira 12V íon-lítio, mandril 3/8\", 2 velocidades, torque 25 Nm, com carregador bivolt.",
+    "preco": 299.90, "imagem": null, "disponivel": true, "alternativaId": null,
+    "localizacao": { "setorId": 2, "setor": "Ferramentas", "corredor": "06", "prateleira": "A", "nivel": 3, "referencia": "Próximo à entrada, lado direito" }
+  },
+  {
+    "id": 24, "nome": "Óculos de proteção", "categoria": "Ferramentas", "icone": "bi-eyeglasses",
+    "descricaoSimples": "Protege os olhos do pó ao furar a parede e de respingos ao pintar o teto.",
+    "descricaoTecnica": "Óculos de segurança em policarbonato incolor, antirrisco e antiembaçante, CA aprovado.",
+    "preco": 19.90, "imagem": null, "disponivel": true, "alternativaId": null,
+    "localizacao": { "setorId": 2, "setor": "Ferramentas", "corredor": "06", "prateleira": "D", "nivel": 3, "referencia": "Próximo à entrada, lado direito" }
+  }
+]

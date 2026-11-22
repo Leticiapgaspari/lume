@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14392B">
+  <meta name="description" content="LUME by Leroy Merlin: descreva o que você precisa em palavras simples e receba o kit de produtos certo, com a localização de cada item na loja.">
+  <title>LUME by Leroy Merlin · Do problema ao produto certo</title>
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="assets/css/lume.css">
+</head>
+<body class="home">
+  <div id="header"></div>
+
+  <main id="conteudo">
+    <section class="home-hero" aria-labelledby="titulo-hero">
+      <div class="container position-relative">
+        <div class="row align-items-center gy-5">
+          <div class="col-lg-6 home-hero-texto">
+            <span class="home-selo"><i class="bi bi-stars" aria-hidden="true"></i> Autoatendimento inteligente na loja</span>
+            <h1 id="titulo-hero" class="home-hero-titulo">Do problema ao <span class="home-destaque">produto certo.</span></h1>
+            <p class="home-hero-sub">Descreva o que você precisa em palavras simples. O LUME monta o kit e mostra onde cada item está na loja.</p>
+
+            <form class="home-busca" action="resultados.html" method="get" role="search">
+              <label for="home-busca-q" class="visually-hidden">Descreva o que você precisa</label>
+              <i class="bi bi-search home-busca-icone" aria-hidden="true"></i>
+              <input id="home-busca-q" name="q" type="search" class="home-busca-input" required
+                     placeholder="Ex.: minha torneira está pingando" autocomplete="off" enterkeyhint="search">
+              <button type="submit" class="btn btn-lume-acento home-busca-botao">
+                <span class="d-none d-sm-inline">Resolver</span>
+                <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                <span class="visually-hidden d-sm-none">Buscar</span>
+              </button>
+            </form>
+
+            <div class="home-chips" aria-label="Sugestões de busca">
+              <span class="home-chips-rotulo">Experimente:</span>
+              <div id="home-chips" class="d-flex flex-wrap gap-2"></div>
+            </div>
+          </div>
+
+          <div class="col-lg-6 col-xl-5 offset-xl-1">
+            <figure class="home-celular-wrap mb-0">
+              <figcaption class="visually-hidden">Demonstração: o cliente escreve “quero pintar meu quarto” e o LUME sugere tinta, rolo e fita crepe, com o corredor e a prateleira na loja.</figcaption>
+              <div class="home-celular" aria-hidden="true">
+                <div class="home-celular-notch"></div>
+                <div class="home-celular-tela">
+                  <div class="home-celular-status"><span>9:41</span><span><i class="bi bi-reception-4"></i> <i class="bi bi-wifi"></i> <i class="bi bi-battery-full"></i></span></div>
+                  <div class="home-celular-app">
+                    <div class="home-celular-topo">
+                      <span class="home-celular-logo">LUME<small>by Leroy Merlin</small></span>
+                      <i class="bi bi-bell"></i>
+                    </div>
+                    <p class="home-celular-ola">Olá! Como podemos te ajudar hoje?</p>
+                    <div class="home-chat" id="home-chat">
+                      <div class="home-msg home-msg-cliente" data-etapa="cliente"><span id="home-digitando-texto"></span><span class="home-cursor"></span></div>
+                      <div class="home-chat-slot">
+                        <div class="home-msg home-msg-lume home-pensando" data-etapa="pensando"><span></span><span></span><span></span></div>
+                        <div class="home-msg home-msg-lume" data-etapa="resposta">Montei um kit para você:</div>
+                      </div>
+                      <div class="home-chat-produtos" id="home-chat-produtos"></div>
+                      <div class="home-chat-local" data-etapa="local">
+                        <span class="home-chat-local-icone"><i class="bi bi-geo-alt-fill"></i></span>
+                        <span><small>Onde encontrar</small><strong id="home-chat-local-texto">Carregando…</strong></span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="home-celular-input"><span>Descreva seu problema…</span><i class="bi bi-send-fill"></i></div>
+                </div>
+              </div>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="problemas" class="home-secao home-fundo-branco" aria-labelledby="titulo-problemas">
+      <div class="container">
+        <div class="home-cabecalho d-flex flex-wrap align-items-end justify-content-between gap-3 home-revelar">
+          <div>
+            <span class="home-sobretitulo">Problemas comuns</span>
+            <h2 id="titulo-problemas" class="home-titulo-secao">Comece por aqui</h2>
+            <span class="linha-acento"></span>
+          </div>
+          <a href="buscar.html" class="btn btn-lume-outline">Descrever outro problema</a>
+        </div>
+        <div id="lista-problemas" class="row row-cols-2 row-cols-md-3 row-cols-xl-5 g-3 justify-content-center" aria-live="polite">
+          <div class="col-12 w-100 estado-vazio">
+            <div class="spinner-border text-lume" role="status"><span class="visually-hidden">Carregando…</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="diferenciais" class="home-secao home-fundo-offwhite home-organico" aria-labelledby="titulo-diferenciais">
+      <div class="container position-relative">
+        <div class="home-cabecalho text-center home-revelar">
+          <span class="home-sobretitulo">Diferenciais</span>
+          <h2 id="titulo-diferenciais" class="home-titulo-secao">O pulo do gato</h2>
+          <span class="linha-acento mx-auto"></span>
+          <p class="home-lead mx-auto">Três ideias simples que mudam a forma de comprar em uma loja de construção.</p>
+        </div>
+        <div class="row g-4">
+          <div class="col-md-4 home-revelar">
+            <article class="home-diferencial">
+              <span class="home-diferencial-num">01</span>
+              <h3 class="home-diferencial-titulo">Modo Problema</h3>
+              <span class="home-diferencial-traco" aria-hidden="true"></span>
+              <div class="home-diferencial-icone" aria-hidden="true">
+                <i class="bi bi-chat-dots"></i><span class="home-diferencial-mini"><i class="bi bi-lightbulb"></i></span>
+              </div>
+              <p>Você parte do problema, não do nome do produto. “Minha torneira está pingando” já é suficiente.</p>
+              <div class="home-progresso" style="--pos: 0%" aria-hidden="true"><span></span></div>
+            </article>
+          </div>
+          <div class="col-md-4 home-revelar">
+            <article class="home-diferencial">
+              <span class="home-diferencial-num">02</span>
+              <h3 class="home-diferencial-titulo">Kit Inteligente</h3>
+              <span class="home-diferencial-traco" aria-hidden="true"></span>
+              <div class="home-diferencial-icone" aria-hidden="true">
+                <i class="bi bi-box-seam"></i><span class="home-diferencial-mini"><i class="bi bi-stars"></i></span>
+              </div>
+              <p>O produto principal vem acompanhado de tudo o que o serviço exige, para você não voltar à loja por um item esquecido.</p>
+              <div class="home-progresso" style="--pos: 50%" aria-hidden="true"><span></span></div>
+            </article>
+          </div>
+          <div class="col-md-4 home-revelar">
+            <article class="home-diferencial">
+              <span class="home-diferencial-num">03</span>
+              <h3 class="home-diferencial-titulo">Mapa do Último Metro</h3>
+              <span class="home-diferencial-traco" aria-hidden="true"></span>
+              <div class="home-diferencial-icone" aria-hidden="true">
+                <i class="bi bi-geo-alt"></i><span class="home-diferencial-mini"><i class="bi bi-signpost-2"></i></span>
+              </div>
+              <p>Setor, corredor e prateleira de cada item, com o caminho desenhado a partir da entrada da loja.</p>
+              <div class="home-progresso" style="--pos: 100%" aria-hidden="true"><span></span></div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="demonstracao" class="home-secao home-fundo-branco" aria-labelledby="titulo-demo">
+      <div class="container">
+        <div class="home-cabecalho home-revelar">
+          <span class="home-sobretitulo">Exemplo do catálogo</span>
+          <h2 id="titulo-demo" class="home-titulo-secao">Um kit completo, sem esquecer nada</h2>
+          <span class="linha-acento"></span>
+          <p class="home-lead">Veja o que o LUME sugere para <strong id="demo-problema-nome">pintar o quarto</strong>, organizado pelo papel de cada item.</p>
+        </div>
+        <div class="row g-4 g-lg-5">
+          <div class="col-lg-6 home-revelar">
+            <div id="demo-kit" class="home-kit" aria-live="polite">
+              <div class="estado-vazio"><div class="spinner-border text-lume" role="status"><span class="visually-hidden">Carregando kit…</span></div></div>
+            </div>
+          </div>
+          <div class="col-lg-6 home-revelar">
+            <div class="home-mapa-card">
+              <div class="home-mapa-topo">
+                <span class="home-icone home-icone-sm"><i class="bi bi-map" aria-hidden="true"></i></span>
+                <div>
+                  <h3 class="h6 fw-bold mb-0">Onde encontrar na loja</h3>
+                  <p class="small texto-apoio mb-0" id="demo-mapa-legenda">Carregando mapa…</p>
+                </div>
+              </div>
+              <div id="demo-mapa" class="home-mapa"></div>
+              <a id="demo-link-kit" href="kit.html" class="btn btn-lume btn-lg w-100">Ver o kit completo <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="duvidas" class="home-secao home-fundo-offwhite" aria-labelledby="titulo-duvidas">
+      <div class="container">
+        <div class="row g-4 g-lg-5">
+          <div class="col-lg-4 home-revelar">
+            <span class="home-sobretitulo">Dúvidas frequentes</span>
+            <h2 id="titulo-duvidas" class="home-titulo-secao">Ficou alguma pergunta?</h2>
+            <span class="linha-acento"></span>
+            <p class="home-lead">Se a sua dúvida não estiver aqui, um vendedor pode ajudar na hora.</p>
+            <a href="ajuda.html" class="btn btn-lume-outline"><i class="bi bi-person-raised-hand" aria-hidden="true"></i> Chamar vendedor</a>
+          </div>
+          <div class="col-lg-8 home-revelar">
+            <div class="accordion home-faq" id="faq">
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq-1" aria-expanded="true" aria-controls="faq-1">Preciso baixar algum app?</button>
+                </h3>
+                <div id="faq-1" class="accordion-collapse collapse show" data-bs-parent="#faq">
+                  <div class="accordion-body">Não. O LUME abre direto no navegador: basta escanear o QR Code da loja ou acessar pelo celular.</div>
+                </div>
+              </div>
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-2" aria-expanded="false" aria-controls="faq-2">Preciso saber o nome técnico do produto?</button>
+                </h3>
+                <div id="faq-2" class="accordion-collapse collapse" data-bs-parent="#faq">
+                  <div class="accordion-body">Não. Descreva o problema com as suas palavras, como “a torneira está pingando”. O LUME entende e indica os produtos certos.</div>
+                </div>
+              </div>
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-3" aria-expanded="false" aria-controls="faq-3">E se o produto estiver em falta?</button>
+                </h3>
+                <div id="faq-3" class="accordion-collapse collapse" data-bs-parent="#faq">
+                  <div class="accordion-body">Cada produto mostra se está disponível. Quando houver uma alternativa cadastrada, o LUME indica a opção equivalente.</div>
+                </div>
+              </div>
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-4" aria-expanded="false" aria-controls="faq-4">Posso falar com um vendedor?</button>
+                </h3>
+                <div id="faq-4" class="accordion-collapse collapse" data-bs-parent="#faq">
+                  <div class="accordion-body">Sim. O botão <strong>Chamar vendedor</strong> fica no menu de todas as telas: um vendedor vem até você quando precisar.</div>
+                </div>
+              </div>
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-5" aria-expanded="false" aria-controls="faq-5">O LUME funciona no totem da loja?</button>
+                </h3>
+                <div id="faq-5" class="accordion-collapse collapse" data-bs-parent="#faq">
+                  <div class="accordion-body">Sim. A interface foi pensada para telas de toque, com botões grandes e textos legíveis, e funciona tanto no totem quanto no celular.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="footer"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+  <script type="module" src="assets/js/pages/index.js"></script>
+</body>
+</html>

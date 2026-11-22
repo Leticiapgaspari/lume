@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14392B">
+  <meta name="description" content="Kits prontos para cada tarefa: escolha o que você quer fazer e veja tudo o que precisa e onde encontrar na loja.">
+  <title>Kits prontos · LUME</title>
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="assets/css/lume.css">
+</head>
+<body>
+  <div id="header"></div>
+
+  <main class="sol">
+    <div class="container">
+      <div id="contexto"></div>
+      <div id="jornada" class="sol-jornada"></div>
+
+      <div class="sol-cabecalho">
+        <span class="sol-selo"><i class="bi bi-box-seam" aria-hidden="true"></i> Kits prontos</span>
+        <h1 class="sol-titulo-pagina">Kits prontos para cada tarefa</h1>
+        <p class="sol-sub">Escolha o que você quer fazer e veja tudo o que precisa e onde encontrar.</p>
+      </div>
+
+      <div class="sol-filtros">
+        <div class="sol-busca">
+          <label for="sol-filtro" class="visually-hidden">Filtrar kits por texto</label>
+          <i class="bi bi-search sol-busca-icone" aria-hidden="true"></i>
+          <input id="sol-filtro" type="search" class="sol-busca-input" placeholder="Filtrar: pintar, torneira, lâmpada…"
+                 autocomplete="off" enterkeyhint="search" aria-describedby="sol-status">
+          <button type="button" class="sol-busca-limpar" id="sol-limpar" aria-label="Limpar filtro" hidden><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+        </div>
+        <div class="res-filtros-wrap sol-chips-wrap" id="sol-chips-wrap">
+          <div class="res-filtros" id="sol-chips" role="group" aria-label="Filtrar por setor da loja"></div>
+        </div>
+      </div>
+
+      <p class="sol-status" id="sol-status" role="status" aria-live="polite"></p>
+
+      <div id="sol-grade" class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-3 g-lg-4 justify-content-center">
+        <div class="col"><span class="sol-esq" aria-hidden="true"></span></div>
+        <div class="col d-none d-sm-block"><span class="sol-esq" aria-hidden="true"></span></div>
+        <div class="col d-none d-lg-block"><span class="sol-esq" aria-hidden="true"></span></div>
+      </div>
+
+      <div id="sol-vazio" class="sol-vazio" hidden>
+        <span class="sol-vazio-icone" aria-hidden="true"><i class="bi bi-search"></i></span>
+        <h2 class="sol-vazio-titulo">Nenhum kit encontrado</h2>
+        <p class="sol-vazio-texto" id="sol-vazio-texto">Tente outra palavra ou descreva o problema com suas palavras.</p>
+        <a id="sol-vazio-link" href="buscar.html" class="btn btn-lume-acento btn-lg"><i class="bi bi-search" aria-hidden="true"></i> Descrever meu problema</a>
+      </div>
+
+      <section class="sol-faixa" aria-labelledby="sol-faixa-titulo">
+        <div>
+          <h2 id="sol-faixa-titulo" class="sol-faixa-titulo">Não achou? Descreva com suas palavras</h2>
+          <p class="sol-faixa-texto">Conte o que está acontecendo e o LUME monta o kit certo para você.</p>
+        </div>
+        <a href="buscar.html" class="btn btn-lume-acento btn-lg"><i class="bi bi-search" aria-hidden="true"></i> Descrever problema</a>
+      </section>
+    </div>
+  </main>
+
+  <div id="footer"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+  <script type="module" src="assets/js/pages/solucoes.js"></script>
+</body>
+</html>
