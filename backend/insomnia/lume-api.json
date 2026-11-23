@@ -1,0 +1,280 @@
+{
+  "_type": "export",
+  "__export_format": 4,
+  "__export_source": "lume",
+  "resources": [
+    {
+      "_id": "wrk_lume",
+      "_type": "workspace",
+      "name": "LUME API",
+      "scope": "collection",
+      "description": "Endpoints da API Java do LUME"
+    },
+    {
+      "_id": "env_lume",
+      "_type": "environment",
+      "parentId": "wrk_lume",
+      "name": "Base Environment",
+      "data": {
+        "base_url": "http://localhost:8080/api"
+      }
+    },
+    {
+      "_id": "fld_get",
+      "_type": "request_group",
+      "parentId": "wrk_lume",
+      "name": "Consultas",
+      "metaSortKey": 0
+    },
+    {
+      "_id": "fld_sessao",
+      "_type": "request_group",
+      "parentId": "wrk_lume",
+      "name": "Sessões",
+      "metaSortKey": 1
+    },
+    {
+      "_id": "fld_erros",
+      "_type": "request_group",
+      "parentId": "wrk_lume",
+      "name": "Erros esperados",
+      "metaSortKey": 2
+    },
+    {
+      "_id": "req_01",
+      "_type": "request",
+      "parentId": "fld_get",
+      "name": "Status (API + banco)",
+      "method": "GET",
+      "url": "{{ _.base_url }}/status",
+      "metaSortKey": 0,
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "body": {}
+    },
+    {
+      "_id": "req_02",
+      "_type": "request",
+      "parentId": "fld_get",
+      "name": "Listar setores",
+      "method": "GET",
+      "url": "{{ _.base_url }}/setores",
+      "metaSortKey": 1,
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "body": {}
+    },
+    {
+      "_id": "req_03",
+      "_type": "request",
+      "parentId": "fld_get",
+      "name": "Listar produtos",
+      "method": "GET",
+      "url": "{{ _.base_url }}/produtos",
+      "metaSortKey": 2,
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "body": {}
+    },
+    {
+      "_id": "req_04",
+      "_type": "request",
+      "parentId": "fld_get",
+      "name": "Buscar produto 17",
+      "method": "GET",
+      "url": "{{ _.base_url }}/produtos/17",
+      "metaSortKey": 3,
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "body": {}
+    },
+    {
+      "_id": "req_05",
+      "_type": "request",
+      "parentId": "fld_get",
+      "name": "Listar problemas (kits)",
+      "method": "GET",
+      "url": "{{ _.base_url }}/problemas",
+      "metaSortKey": 4,
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "body": {}
+    },
+    {
+      "_id": "req_06",
+      "_type": "request",
+      "parentId": "fld_get",
+      "name": "Buscar problema 2",
+      "method": "GET",
+      "url": "{{ _.base_url }}/problemas/2",
+      "metaSortKey": 5,
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "body": {}
+    },
+    {
+      "_id": "req_07",
+      "_type": "request",
+      "parentId": "fld_get",
+      "name": "Listar intenções (treino da IA)",
+      "method": "GET",
+      "url": "{{ _.base_url }}/intencoes",
+      "metaSortKey": 6,
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "body": {}
+    },
+    {
+      "_id": "req_08",
+      "_type": "request",
+      "parentId": "fld_sessao",
+      "name": "Registrar busca (201)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/sessoes",
+      "metaSortKey": 7,
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"id\": \"3f6c2a1e-8b4d-4c2a-9e1f-0a7b5c6d8e90\",\n  \"dataHora\": \"2026-11-25T14:32:10.000Z\",\n  \"problemaDigitado\": \"tornera pingando na cozinha\",\n  \"problemaIdentificadoId\": 1,\n  \"produtoId\": null,\n  \"chamouVendedor\": false,\n  \"iaHipoteseId\": 1,\n  \"iaDecisao\": \"confiante\",\n  \"iaProbabilidade\": 0.81,\n  \"iaModo\": \"completo\"\n}"
+      }
+    },
+    {
+      "_id": "req_09",
+      "_type": "request",
+      "parentId": "fld_sessao",
+      "name": "Registrar chamada de vendedor (201)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/sessoes",
+      "metaSortKey": 8,
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"id\": \"9a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d\",\n  \"dataHora\": \"2026-11-25T14:35:02.000Z\",\n  \"problemaDigitado\": \"\",\n  \"problemaIdentificadoId\": 2,\n  \"produtoId\": 4,\n  \"chamouVendedor\": true,\n  \"setor\": 1,\n  \"motivo\": \"Não encontrei o produto\",\n  \"observacao\": \"preciso de 2 latas\"\n}"
+      }
+    },
+    {
+      "_id": "req_10",
+      "_type": "request",
+      "parentId": "fld_sessao",
+      "name": "Repetir id (409)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/sessoes",
+      "metaSortKey": 9,
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"id\": \"3f6c2a1e-8b4d-4c2a-9e1f-0a7b5c6d8e90\",\n  \"dataHora\": \"2026-11-25T14:32:10.000Z\",\n  \"problemaDigitado\": \"tornera pingando na cozinha\",\n  \"problemaIdentificadoId\": 1,\n  \"produtoId\": null,\n  \"chamouVendedor\": false,\n  \"iaHipoteseId\": 1,\n  \"iaDecisao\": \"confiante\",\n  \"iaProbabilidade\": 0.81,\n  \"iaModo\": \"completo\"\n}"
+      }
+    },
+    {
+      "_id": "req_11",
+      "_type": "request",
+      "parentId": "fld_erros",
+      "name": "Sessão inválida (400)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/sessoes",
+      "metaSortKey": 10,
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"id\": \"sessao-invalida\",\n  \"dataHora\": \"ontem\",\n  \"chamouVendedor\": true,\n  \"motivo\": \"Qualquer coisa\"\n}"
+      }
+    },
+    {
+      "_id": "req_12",
+      "_type": "request",
+      "parentId": "fld_erros",
+      "name": "Produto inexistente (404)",
+      "method": "GET",
+      "url": "{{ _.base_url }}/produtos/99",
+      "metaSortKey": 11,
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "body": {}
+    },
+    {
+      "_id": "req_13",
+      "_type": "request",
+      "parentId": "fld_erros",
+      "name": "Id não numérico (400)",
+      "method": "GET",
+      "url": "{{ _.base_url }}/problemas/abc",
+      "metaSortKey": 12,
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "body": {}
+    }
+  ]
+}

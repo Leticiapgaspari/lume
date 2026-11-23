@@ -1,7 +1,13 @@
-/** Registro das sessões de atendimento e das buscas recentes (localStorage). */
+/**
+ * Registro das sessões de atendimento e das buscas recentes (localStorage).
+ * Na versão integrada (CONFIG.USE_API), cada sessão também vai para POST /api/sessoes (falha silenciosa).
+ */
+import { CONFIG } from "./config.js";
 
 const CHAVE = "lume.sessoes";
 const LIMITE = 500;
+const MAX_PROBLEMA_DIGITADO = 150;
+const MAX_OBSERVACAO = 120;
 
 function gerarId() {
   if (globalThis.crypto?.randomUUID) return crypto.randomUUID();
@@ -47,12 +53,13 @@ const EXTRAS = [
  */
 export function registrarSessao(dados = {}) {
   const corpo = {
-    problemaDigitado: String(dados.problemaDigitado ?? ""),
+    problemaDigitado: String(dados.problemaDigitado ?? "").slice(0, MAX_PROBLEMA_DIGITADO),
     problemaIdentificadoId: dados.problemaIdentificadoId ?? null,
     produtoId: dados.produtoId ?? null,
     chamouVendedor: Boolean(dados.chamouVendedor),
   };
   const extras = Object.fromEntries(EXTRAS.filter((k) => dados[k] != null && dados[k] !== "").map((k) => [k, dados[k]]));
+  if (typeof extras.observacao === "string") extras.observacao = extras.observacao.slice(0, MAX_OBSERVACAO);
   const sessao = { id: gerarId(), dataHora: new Date().toISOString(), ...corpo, ...extras };
 
   try {
@@ -63,7 +70,25 @@ export function registrarSessao(dados = {}) {
     console.warn("[LUME] Não foi possível salvar a sessão no localStorage.", erro);
   }
 
+  if (CONFIG.USE_API) enviarSessao(sessao);
   return sessao;
+}
+
+function enviarSessao(sessao) {
+  const controle = new AbortController();
+  const timer = setTimeout(() => controle.abort(), CONFIG.TIMEOUT_MS);
+  fetch(`${CONFIG.API_BASE_URL}/api/sessoes`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Accept: "application/json" },
+    body: JSON.stringify(sessao),
+    keepalive: CONFIG.API_BASE_URL === "",
+    signal: controle.signal,
+  })
+    .then((resposta) => {
+      if (!resposta.ok) console.warn(`[LUME] A API não registrou a sessão (HTTP ${resposta.status}).`);
+    })
+    .catch(() => {})
+    .finally(() => clearTimeout(timer));
 }
 
 const CHAVE_RECENTES = "lume.buscasRecentes";

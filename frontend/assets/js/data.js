@@ -1,5 +1,6 @@
 /**
- * Camada de dados do LUME (dados mockados em /data).
+ * Camada de dados do LUME.
+ * Vercel (CONFIG.USE_API false): JSON em /data. Versão integrada: API Java/Oracle, com os JSON como reserva.
  * As páginas nunca chamam fetch diretamente: usam só as funções exportadas aqui.
  */
 import { CONFIG } from "./config.js";
@@ -49,35 +50,14 @@ function montarProblema(problema, produtosPorId) {
   return { ...problema, itens };
 }
 
-export function getSetores() {
-  return carregarArquivo("setores");
-}
+/** Depois da primeira falha de rede/servidor, a página para de tentar a API e usa só os JSON locais. */
+let apiIndisponivel = false;
 
-export function getProdutos() {
-  return carregarArquivo("produtos");
-}
-
-/** Problemas com itens[].produto completo. */
-export function getProblemas() {
-  return comCache("problemas", async () => {
-    const [problemas, produtos] = await Promise.all([carregarArquivo("problemas"), carregarArquivo("produtos")]);
-    const produtosPorId = new Map(produtos.map((p) => [p.id, p]));
-    return problemas.map((p) => montarProblema(p, produtosPorId));
-  });
-}
-
-/** Produto ou null. */
-export async function getProdutoById(id) {
-  const n = Number(id);
-  if (!Number.isInteger(n)) return null;
-  return (await getProdutos()).find((p) => p.id === n) ?? null;
-}
-
-/** Problema com itens[].produto completo, ou null. */
-export async function getProblemaById(id) {
-  const n = Number(id);
-  if (!Number.isInteger(n)) return null;
-  return (await getProblemas()).find((p) => p.id === n) ?? null;
+class RespostaHttp extends Error {
+  constructor(status) {
+    super(`HTTP ${status}`);
+    this.status = status;
+  }
 }
 
 /** GET {API_BASE_URL}/api{caminho} com tempo máximo de espera. */
@@ -89,11 +69,82 @@ async function buscarNaApi(caminho) {
       signal: controle.signal,
       headers: { Accept: "application/json" },
     });
-    if (!resposta.ok) throw new Error(`HTTP ${resposta.status}`);
+    if (!resposta.ok) throw new RespostaHttp(resposta.status);
     return await resposta.json();
   } finally {
     clearTimeout(timer);
   }
+}
+
+const usarApi = () => CONFIG.USE_API && !apiIndisponivel;
+
+function avisarFalha(caminho, erro) {
+  if (!(erro instanceof RespostaHttp && erro.status < 500)) apiIndisponivel = true;
+  console.warn(`[LUME] API indisponível em /api${caminho} (${erro.message}). Usando os dados locais.`);
+}
+
+/** Lista da API (não vazia) ou, se ela falhar, o resultado de `reserva`. */
+async function listaDaApi(caminho, reserva) {
+  if (usarApi()) {
+    try {
+      const lista = await buscarNaApi(caminho);
+      if (Array.isArray(lista) && lista.length) return lista;
+      throw new Error("resposta vazia");
+    } catch (erro) {
+      avisarFalha(caminho, erro);
+    }
+  }
+  return reserva();
+}
+
+/** Item da API: o objeto, null se ela responder 404, ou o resultado de `reserva` se ela falhar. */
+async function itemDaApi(caminho, reserva) {
+  if (usarApi()) {
+    try {
+      return await buscarNaApi(caminho);
+    } catch (erro) {
+      if (erro instanceof RespostaHttp && erro.status === 404) return null;
+      avisarFalha(caminho, erro);
+    }
+  }
+  return reserva();
+}
+
+async function problemasLocais() {
+  const [problemas, produtos] = await Promise.all([carregarArquivo("problemas"), carregarArquivo("produtos")]);
+  const produtosPorId = new Map(produtos.map((p) => [p.id, p]));
+  return problemas.map((p) => montarProblema(p, produtosPorId));
+}
+
+export function getSetores() {
+  return comCache("setores", () => listaDaApi("/setores", () => carregarArquivo("setores")));
+}
+
+export function getProdutos() {
+  return comCache("produtos", () => listaDaApi("/produtos", () => carregarArquivo("produtos")));
+}
+
+/** Problemas com itens[].produto completo. */
+export function getProblemas() {
+  return comCache("problemas", () => listaDaApi("/problemas", problemasLocais));
+}
+
+/** Produto ou null. */
+export async function getProdutoById(id) {
+  const n = Number(id);
+  if (!Number.isInteger(n)) return null;
+  const naLista = async () => (await getProdutos()).find((p) => p.id === n) ?? null;
+  if (cache.has("produtos")) return naLista();
+  return comCache(`produto:${n}`, () => itemDaApi(`/produtos/${n}`, naLista));
+}
+
+/** Problema com itens[].produto completo, ou null. */
+export async function getProblemaById(id) {
+  const n = Number(id);
+  if (!Number.isInteger(n)) return null;
+  const naLista = async () => (await getProblemas()).find((p) => p.id === n) ?? null;
+  if (cache.has("problemas")) return naLista();
+  return comCache(`problema:${n}`, () => itemDaApi(`/problemas/${n}`, naLista));
 }
 
 /**
@@ -102,18 +153,7 @@ async function buscarNaApi(caminho) {
  * com o JSON local como reserva se a API falhar.
  */
 export function getIntencoes() {
-  return comCache("intencoes", async () => {
-    if (CONFIG.USE_API) {
-      try {
-        const intencoes = await buscarNaApi("/intencoes");
-        if (Array.isArray(intencoes) && intencoes.length) return intencoes;
-        throw new Error("resposta vazia");
-      } catch (erro) {
-        console.warn(`[LUME] API de intenções indisponível (${erro.message}). Usando data/intencoes.json.`);
-      }
-    }
-    return carregarArquivo("intencoes");
-  });
+  return comCache("intencoes", () => listaDaApi("/intencoes", () => carregarArquivo("intencoes")));
 }
 
 /**
