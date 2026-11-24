@@ -1,0 +1,372 @@
+-- Insert tabela LUME_CATEGORIA
+INSERT INTO LUME_CATEGORIA (ID_CATEGORIA, NM_CATEGORIA) VALUES (1, 'Tintas');
+INSERT INTO LUME_CATEGORIA (ID_CATEGORIA, NM_CATEGORIA) VALUES (2, 'Ferramentas');
+INSERT INTO LUME_CATEGORIA (ID_CATEGORIA, NM_CATEGORIA) VALUES (3, 'Fixação');
+INSERT INTO LUME_CATEGORIA (ID_CATEGORIA, NM_CATEGORIA) VALUES (4, 'Hidráulica');
+INSERT INTO LUME_CATEGORIA (ID_CATEGORIA, NM_CATEGORIA) VALUES (5, 'Iluminação');
+
+-- Insert tabela LUME_SETOR
+INSERT INTO LUME_SETOR (ID_SETOR, NM_SETOR, NR_CORREDOR, DS_ICONE, NR_POS_X, NR_POS_Y, NR_LARGURA, NR_ALTURA) VALUES (1, 'Tintas', '04', 'bi-paint-bucket', 30, 300, 150, 110);
+INSERT INTO LUME_SETOR (ID_SETOR, NM_SETOR, NR_CORREDOR, DS_ICONE, NR_POS_X, NR_POS_Y, NR_LARGURA, NR_ALTURA) VALUES (2, 'Ferramentas', '06', 'bi-tools', 220, 300, 150, 110);
+INSERT INTO LUME_SETOR (ID_SETOR, NM_SETOR, NR_CORREDOR, DS_ICONE, NR_POS_X, NR_POS_Y, NR_LARGURA, NR_ALTURA) VALUES (3, 'Fixação', '07', 'bi-nut', 220, 160, 150, 110);
+INSERT INTO LUME_SETOR (ID_SETOR, NM_SETOR, NR_CORREDOR, DS_ICONE, NR_POS_X, NR_POS_Y, NR_LARGURA, NR_ALTURA) VALUES (4, 'Hidráulica', '08', 'bi-droplet', 30, 160, 150, 110);
+INSERT INTO LUME_SETOR (ID_SETOR, NM_SETOR, NR_CORREDOR, DS_ICONE, NR_POS_X, NR_POS_Y, NR_LARGURA, NR_ALTURA) VALUES (5, 'Iluminação', '10', 'bi-lightbulb', 30, 30, 340, 100);
+
+-- Insert tabela LUME_PRODUTO
+INSERT INTO LUME_PRODUTO (ID_PRODUTO, NM_PRODUTO, ID_CATEGORIA, DS_ICONE, DS_SIMPLES, DS_TECNICA, VL_PRECO, DS_URL_IMAGEM, ST_DISPONIVEL, ID_PRODUTO_ALTERNATIVO, NR_RENDIMENTO_M2_LITRO, NR_VOLUME_LITROS, ID_SETOR, DS_PRATELEIRA, NR_NIVEL, DS_REFERENCIA)
+  VALUES (1, 'Reparo para torneira', 4, 'bi-droplet',
+    'Peça de troca que acaba com a torneira pingando. Serve na maioria das torneiras de cozinha e banheiro.',
+    'Reparo universal 1/2" e 3/4" com vedação em borracha nitrílica, para torneiras e registros de pressão.',
+    24.90, NULL, 'S', NULL, NULL, NULL, 4, 'B', 2, 'Centro da loja, lado esquerdo');
+INSERT INTO LUME_PRODUTO (ID_PRODUTO, NM_PRODUTO, ID_CATEGORIA, DS_ICONE, DS_SIMPLES, DS_TECNICA, VL_PRECO, DS_URL_IMAGEM, ST_DISPONIVEL, ID_PRODUTO_ALTERNATIVO, NR_RENDIMENTO_M2_LITRO, NR_VOLUME_LITROS, ID_SETOR, DS_PRATELEIRA, NR_NIVEL, DS_REFERENCIA)
+  VALUES (2, 'Fita veda rosca', 4, 'bi-bandaid',
+    'Fita branca que você enrola na rosca para a água não escapar pela emenda.',
+    'Fita PTFE 18 mm x 10 m, para conexões roscáveis de água fria e quente.',
+    6.90, NULL, 'S', NULL, NULL, NULL, 4, 'B', 3, 'Centro da loja, lado esquerdo');
+INSERT INTO LUME_PRODUTO (ID_PRODUTO, NM_PRODUTO, ID_CATEGORIA, DS_ICONE, DS_SIMPLES, DS_TECNICA, VL_PRECO, DS_URL_IMAGEM, ST_DISPONIVEL, ID_PRODUTO_ALTERNATIVO, NR_RENDIMENTO_M2_LITRO, NR_VOLUME_LITROS, ID_SETOR, DS_PRATELEIRA, NR_NIVEL, DS_REFERENCIA)
+  VALUES (3, 'Chave inglesa', 2, 'bi-wrench-adjustable',
+    'Chave que se ajusta a vários tamanhos de porca. Ideal para apertar e soltar conexões.',
+    'Chave ajustável 10" em aço cromo-vanádio, abertura máxima de 30 mm, cabo emborrachado.',
+    49.90, NULL, 'S', NULL, NULL, NULL, 2, 'C', 2, 'Próximo à entrada, lado direito');
+INSERT INTO LUME_PRODUTO (ID_PRODUTO, NM_PRODUTO, ID_CATEGORIA, DS_ICONE, DS_SIMPLES, DS_TECNICA, VL_PRECO, DS_URL_IMAGEM, ST_DISPONIVEL, ID_PRODUTO_ALTERNATIVO, NR_RENDIMENTO_M2_LITRO, NR_VOLUME_LITROS, ID_SETOR, DS_PRATELEIRA, NR_NIVEL, DS_REFERENCIA)
+  VALUES (4, 'Tinta acrílica fosca', 1, 'bi-paint-bucket',
+    'Tinta para paredes internas, fácil de aplicar e sem brilho.',
+    'Tinta acrílica fosca, 3,6L, rendimento 40m²/demão.',
+    129.90, NULL, 'S', NULL, 11, 3.6, 1, 'A', 2, 'Próximo à entrada, lado esquerdo');
+INSERT INTO LUME_PRODUTO (ID_PRODUTO, NM_PRODUTO, ID_CATEGORIA, DS_ICONE, DS_SIMPLES, DS_TECNICA, VL_PRECO, DS_URL_IMAGEM, ST_DISPONIVEL, ID_PRODUTO_ALTERNATIVO, NR_RENDIMENTO_M2_LITRO, NR_VOLUME_LITROS, ID_SETOR, DS_PRATELEIRA, NR_NIVEL, DS_REFERENCIA)
+  VALUES (5, 'Rolo de pintura', 1, 'bi-brush',
+    'Rolo para espalhar a tinta na parede de forma rápida e uniforme.',
+    'Rolo de lã sintética 23 cm, pelo 15 mm, com cabo e suporte, para superfícies lisas e semirrugosas.',
+    32.90, NULL, 'S', NULL, NULL, NULL, 1, 'A', 3, 'Próximo à entrada, lado esquerdo');
+INSERT INTO LUME_PRODUTO (ID_PRODUTO, NM_PRODUTO, ID_CATEGORIA, DS_ICONE, DS_SIMPLES, DS_TECNICA, VL_PRECO, DS_URL_IMAGEM, ST_DISPONIVEL, ID_PRODUTO_ALTERNATIVO, NR_RENDIMENTO_M2_LITRO, NR_VOLUME_LITROS, ID_SETOR, DS_PRATELEIRA, NR_NIVEL, DS_REFERENCIA)
+  VALUES (6, 'Fita crepe', 1, 'bi-sticky',
+    'Fita de papel que protege rodapés, tomadas e batentes da tinta. Sai sem deixar marca.',
+    'Fita crepe 48 mm x 50 m, adesivo de borracha, remoção limpa em até 7 dias.',
+    9.90, NULL, 'S', NULL, NULL, NULL, 1, 'A', 4, 'Próximo à entrada, lado esquerdo');
+INSERT INTO LUME_PRODUTO (ID_PRODUTO, NM_PRODUTO, ID_CATEGORIA, DS_ICONE, DS_SIMPLES, DS_TECNICA, VL_PRECO, DS_URL_IMAGEM, ST_DISPONIVEL, ID_PRODUTO_ALTERNATIVO, NR_RENDIMENTO_M2_LITRO, NR_VOLUME_LITROS, ID_SETOR, DS_PRATELEIRA, NR_NIVEL, DS_REFERENCIA)
+  VALUES (7, 'Lona protetora', 1, 'bi-layers',
+    'Lona plástica para cobrir o chão e os móveis enquanto você pinta.',
+    'Lona de polietileno 4 m x 5 m, espessura 100 micras, transparente.',
+    19.90, NULL, 'S', NULL, NULL, NULL, 1, 'A', 1, 'Próximo à entrada, lado esquerdo');
+INSERT INTO LUME_PRODUTO (ID_PRODUTO, NM_PRODUTO, ID_CATEGORIA, DS_ICONE, DS_SIMPLES, DS_TECNICA, VL_PRECO, DS_URL_IMAGEM, ST_DISPONIVEL, ID_PRODUTO_ALTERNATIVO, NR_RENDIMENTO_M2_LITRO, NR_VOLUME_LITROS, ID_SETOR, DS_PRATELEIRA, NR_NIVEL, DS_REFERENCIA)
+  VALUES (8, 'Bucha S8', 3, 'bi-nut',
+    'Peça plástica que vai dentro do furo na parede para o parafuso ficar bem firme.',
+    'Bucha de nylon S8 para alvenaria e concreto, pacote com 25 unidades, uso com broca 8 mm.',
+    7.90, NULL, 'S', NULL, NULL, NULL, 3, 'B', 2, 'Centro da loja, lado direito');
+INSERT INTO LUME_PRODUTO (ID_PRODUTO, NM_PRODUTO, ID_CATEGORIA, DS_ICONE, DS_SIMPLES, DS_TECNICA, VL_PRECO, DS_URL_IMAGEM, ST_DISPONIVEL, ID_PRODUTO_ALTERNATIVO, NR_RENDIMENTO_M2_LITRO, NR_VOLUME_LITROS, ID_SETOR, DS_PRATELEIRA, NR_NIVEL, DS_REFERENCIA)
+  VALUES (9, 'Parafuso para madeira', 3, 'bi-nut-fill',
+    'Parafuso que prende bem em madeira e na bucha da parede.',
+    'Parafuso cabeça chata Phillips 4,8 x 50 mm, aço zincado, pacote com 25 unidades.',
+    12.90, NULL, 'S', NULL, NULL, NULL, 3, 'B', 3, 'Centro da loja, lado direito');
+INSERT INTO LUME_PRODUTO (ID_PRODUTO, NM_PRODUTO, ID_CATEGORIA, DS_ICONE, DS_SIMPLES, DS_TECNICA, VL_PRECO, DS_URL_IMAGEM, ST_DISPONIVEL, ID_PRODUTO_ALTERNATIVO, NR_RENDIMENTO_M2_LITRO, NR_VOLUME_LITROS, ID_SETOR, DS_PRATELEIRA, NR_NIVEL, DS_REFERENCIA)
+  VALUES (10, 'Lâmpada LED 9W', 5, 'bi-lightbulb',
+    'Lâmpada econômica que ilumina como uma de 60W comum e dura muitos anos.',
+    'Lâmpada LED bulbo A60 9W, 806 lm, 6500K, base E27, bivolt, vida útil de 15.000 h.',
+    14.90, NULL, 'S', NULL, NULL, NULL, 5, 'D', 2, 'Fundo da loja');
+INSERT INTO LUME_PRODUTO (ID_PRODUTO, NM_PRODUTO, ID_CATEGORIA, DS_ICONE, DS_SIMPLES, DS_TECNICA, VL_PRECO, DS_URL_IMAGEM, ST_DISPONIVEL, ID_PRODUTO_ALTERNATIVO, NR_RENDIMENTO_M2_LITRO, NR_VOLUME_LITROS, ID_SETOR, DS_PRATELEIRA, NR_NIVEL, DS_REFERENCIA)
+  VALUES (11, 'Vedante de silicone', 4, 'bi-droplet-half',
+    'Massa que fecha frestas e impede a água de vazar em volta da torneira e da pia.',
+    'Selante de silicone acético incolor, tubo 280 g, resistente a umidade e mofo.',
+    22.90, NULL, 'S', NULL, NULL, NULL, 4, 'C', 2, 'Centro da loja, lado esquerdo');
+INSERT INTO LUME_PRODUTO (ID_PRODUTO, NM_PRODUTO, ID_CATEGORIA, DS_ICONE, DS_SIMPLES, DS_TECNICA, VL_PRECO, DS_URL_IMAGEM, ST_DISPONIVEL, ID_PRODUTO_ALTERNATIVO, NR_RENDIMENTO_M2_LITRO, NR_VOLUME_LITROS, ID_SETOR, DS_PRATELEIRA, NR_NIVEL, DS_REFERENCIA)
+  VALUES (12, 'Pincel', 1, 'bi-brush-fill',
+    'Pincel para pintar cantos e bordas onde o rolo não alcança.',
+    'Pincel 2" com cerdas sintéticas e cabo de madeira, para tintas à base de água.',
+    15.90, NULL, 'S', NULL, NULL, NULL, 1, 'B', 3, 'Próximo à entrada, lado esquerdo');
+INSERT INTO LUME_PRODUTO (ID_PRODUTO, NM_PRODUTO, ID_CATEGORIA, DS_ICONE, DS_SIMPLES, DS_TECNICA, VL_PRECO, DS_URL_IMAGEM, ST_DISPONIVEL, ID_PRODUTO_ALTERNATIVO, NR_RENDIMENTO_M2_LITRO, NR_VOLUME_LITROS, ID_SETOR, DS_PRATELEIRA, NR_NIVEL, DS_REFERENCIA)
+  VALUES (13, 'Bandeja de pintura', 1, 'bi-inbox',
+    'Bandeja para colocar a tinta e tirar o excesso do rolo.',
+    'Bandeja plástica 23 cm com rampa estriada, capacidade de 1,5 L.',
+    14.90, NULL, 'S', NULL, NULL, NULL, 1, 'B', 2, 'Próximo à entrada, lado esquerdo');
+INSERT INTO LUME_PRODUTO (ID_PRODUTO, NM_PRODUTO, ID_CATEGORIA, DS_ICONE, DS_SIMPLES, DS_TECNICA, VL_PRECO, DS_URL_IMAGEM, ST_DISPONIVEL, ID_PRODUTO_ALTERNATIVO, NR_RENDIMENTO_M2_LITRO, NR_VOLUME_LITROS, ID_SETOR, DS_PRATELEIRA, NR_NIVEL, DS_REFERENCIA)
+  VALUES (14, 'Prateleira de MDF 60 cm', 3, 'bi-bookshelf',
+    'Prateleira branca pronta para instalar na parede e organizar seus objetos.',
+    'Prateleira MDF 15 mm, 60 x 20 cm, acabamento melamínico branco, carga até 15 kg com suportes.',
+    59.90, NULL, 'S', NULL, NULL, NULL, 3, 'D', 2, 'Centro da loja, lado direito');
+INSERT INTO LUME_PRODUTO (ID_PRODUTO, NM_PRODUTO, ID_CATEGORIA, DS_ICONE, DS_SIMPLES, DS_TECNICA, VL_PRECO, DS_URL_IMAGEM, ST_DISPONIVEL, ID_PRODUTO_ALTERNATIVO, NR_RENDIMENTO_M2_LITRO, NR_VOLUME_LITROS, ID_SETOR, DS_PRATELEIRA, NR_NIVEL, DS_REFERENCIA)
+  VALUES (15, 'Suporte para prateleira', 3, 'bi-hammer',
+    'Par de cantoneiras que segura a prateleira firme na parede.',
+    'Mão francesa em aço 15 x 20 cm, pintura epóxi branca, par, carga até 20 kg.',
+    18.90, NULL, 'S', NULL, NULL, NULL, 3, 'D', 3, 'Centro da loja, lado direito');
+INSERT INTO LUME_PRODUTO (ID_PRODUTO, NM_PRODUTO, ID_CATEGORIA, DS_ICONE, DS_SIMPLES, DS_TECNICA, VL_PRECO, DS_URL_IMAGEM, ST_DISPONIVEL, ID_PRODUTO_ALTERNATIVO, NR_RENDIMENTO_M2_LITRO, NR_VOLUME_LITROS, ID_SETOR, DS_PRATELEIRA, NR_NIVEL, DS_REFERENCIA)
+  VALUES (16, 'Nível de bolha', 2, 'bi-rulers',
+    'Mostra se a prateleira ou o quadro está reto antes de furar.',
+    'Nível de alumínio 40 cm com 3 bolhas (horizontal, vertical e 45°), precisão de 0,5 mm/m.',
+    34.90, NULL, 'S', NULL, NULL, NULL, 2, 'B', 3, 'Próximo à entrada, lado direito');
+INSERT INTO LUME_PRODUTO (ID_PRODUTO, NM_PRODUTO, ID_CATEGORIA, DS_ICONE, DS_SIMPLES, DS_TECNICA, VL_PRECO, DS_URL_IMAGEM, ST_DISPONIVEL, ID_PRODUTO_ALTERNATIVO, NR_RENDIMENTO_M2_LITRO, NR_VOLUME_LITROS, ID_SETOR, DS_PRATELEIRA, NR_NIVEL, DS_REFERENCIA)
+  VALUES (17, 'Furadeira de impacto', 2, 'bi-tools',
+    'Faz furos na parede, na madeira e no metal para colocar buchas e parafusos.',
+    'Furadeira de impacto 650W, mandril 3/8" (10 mm), velocidade variável e reversível, 127V.',
+    249.90, NULL, 'N', NULL, NULL, NULL, 2, 'A', 2, 'Próximo à entrada, lado direito');
+INSERT INTO LUME_PRODUTO (ID_PRODUTO, NM_PRODUTO, ID_CATEGORIA, DS_ICONE, DS_SIMPLES, DS_TECNICA, VL_PRECO, DS_URL_IMAGEM, ST_DISPONIVEL, ID_PRODUTO_ALTERNATIVO, NR_RENDIMENTO_M2_LITRO, NR_VOLUME_LITROS, ID_SETOR, DS_PRATELEIRA, NR_NIVEL, DS_REFERENCIA)
+  VALUES (18, 'Adaptador de tomada', 5, 'bi-plug',
+    'Permite ligar plugues do padrão antigo na tomada nova de três furos.',
+    'Adaptador padrão NBR 14136, 10A/250V, 2P+T, em termoplástico antichama.',
+    9.90, NULL, 'S', NULL, NULL, NULL, 5, 'B', 3, 'Fundo da loja');
+INSERT INTO LUME_PRODUTO (ID_PRODUTO, NM_PRODUTO, ID_CATEGORIA, DS_ICONE, DS_SIMPLES, DS_TECNICA, VL_PRECO, DS_URL_IMAGEM, ST_DISPONIVEL, ID_PRODUTO_ALTERNATIVO, NR_RENDIMENTO_M2_LITRO, NR_VOLUME_LITROS, ID_SETOR, DS_PRATELEIRA, NR_NIVEL, DS_REFERENCIA)
+  VALUES (19, 'Escada de alumínio 5 degraus', 2, 'bi-ladder',
+    'Escada leve e firme para alcançar o teto com segurança.',
+    'Escada doméstica de alumínio, 5 degraus antiderrapantes, altura 1,51 m, carga máxima de 120 kg.',
+    189.90, NULL, 'S', NULL, NULL, NULL, 2, 'E', 1, 'Próximo à entrada, lado direito');
+INSERT INTO LUME_PRODUTO (ID_PRODUTO, NM_PRODUTO, ID_CATEGORIA, DS_ICONE, DS_SIMPLES, DS_TECNICA, VL_PRECO, DS_URL_IMAGEM, ST_DISPONIVEL, ID_PRODUTO_ALTERNATIVO, NR_RENDIMENTO_M2_LITRO, NR_VOLUME_LITROS, ID_SETOR, DS_PRATELEIRA, NR_NIVEL, DS_REFERENCIA)
+  VALUES (20, 'Fita isolante', 5, 'bi-bandaid-fill',
+    'Fita preta que cobre fios descascados e evita choque.',
+    'Fita isolante de PVC antichama 19 mm x 10 m, isolação até 750V.',
+    6.50, NULL, 'S', NULL, NULL, NULL, 5, 'B', 2, 'Fundo da loja');
+INSERT INTO LUME_PRODUTO (ID_PRODUTO, NM_PRODUTO, ID_CATEGORIA, DS_ICONE, DS_SIMPLES, DS_TECNICA, VL_PRECO, DS_URL_IMAGEM, ST_DISPONIVEL, ID_PRODUTO_ALTERNATIVO, NR_RENDIMENTO_M2_LITRO, NR_VOLUME_LITROS, ID_SETOR, DS_PRATELEIRA, NR_NIVEL, DS_REFERENCIA)
+  VALUES (21, 'Trena 5 m', 2, 'bi-arrows-expand',
+    'Fita métrica com trava para medir a parede e marcar onde furar.',
+    'Trena emborrachada 5 m x 19 mm, fita de aço com trava e gancho magnético.',
+    24.90, NULL, 'S', NULL, NULL, NULL, 2, 'B', 2, 'Próximo à entrada, lado direito');
+INSERT INTO LUME_PRODUTO (ID_PRODUTO, NM_PRODUTO, ID_CATEGORIA, DS_ICONE, DS_SIMPLES, DS_TECNICA, VL_PRECO, DS_URL_IMAGEM, ST_DISPONIVEL, ID_PRODUTO_ALTERNATIVO, NR_RENDIMENTO_M2_LITRO, NR_VOLUME_LITROS, ID_SETOR, DS_PRATELEIRA, NR_NIVEL, DS_REFERENCIA)
+  VALUES (22, 'Gancho para quadro', 3, 'bi-hammer',
+    'Kit de ganchos com pregos finos para pendurar quadros sem complicação.',
+    'Kit com 10 ganchos de aço latonado e pregos de 20 mm, suporta até 10 kg por gancho.',
+    11.90, NULL, 'S', NULL, NULL, NULL, 3, 'C', 2, 'Centro da loja, lado direito');
+INSERT INTO LUME_PRODUTO (ID_PRODUTO, NM_PRODUTO, ID_CATEGORIA, DS_ICONE, DS_SIMPLES, DS_TECNICA, VL_PRECO, DS_URL_IMAGEM, ST_DISPONIVEL, ID_PRODUTO_ALTERNATIVO, NR_RENDIMENTO_M2_LITRO, NR_VOLUME_LITROS, ID_SETOR, DS_PRATELEIRA, NR_NIVEL, DS_REFERENCIA)
+  VALUES (23, 'Parafusadeira e furadeira a bateria', 2, 'bi-screwdriver',
+    'Fura e aperta parafusos sem fio. Leve, prática e com bateria recarregável.',
+    'Parafusadeira/furadeira 12V íon-lítio, mandril 3/8", 2 velocidades, torque 25 Nm, com carregador bivolt.',
+    299.90, NULL, 'S', NULL, NULL, NULL, 2, 'A', 3, 'Próximo à entrada, lado direito');
+INSERT INTO LUME_PRODUTO (ID_PRODUTO, NM_PRODUTO, ID_CATEGORIA, DS_ICONE, DS_SIMPLES, DS_TECNICA, VL_PRECO, DS_URL_IMAGEM, ST_DISPONIVEL, ID_PRODUTO_ALTERNATIVO, NR_RENDIMENTO_M2_LITRO, NR_VOLUME_LITROS, ID_SETOR, DS_PRATELEIRA, NR_NIVEL, DS_REFERENCIA)
+  VALUES (24, 'Óculos de proteção', 2, 'bi-eyeglasses',
+    'Protege os olhos do pó ao furar a parede e de respingos ao pintar o teto.',
+    'Óculos de segurança em policarbonato incolor, antirrisco e antiembaçante, CA aprovado.',
+    19.90, NULL, 'S', NULL, NULL, NULL, 2, 'D', 3, 'Próximo à entrada, lado direito');
+
+-- Insert tabela LUME_PROBLEMA
+INSERT INTO LUME_PROBLEMA (ID_PROBLEMA, DS_TITULO, DS_FRASE, DS_DESCRICAO, DS_ICONE) VALUES (1, 'Torneira vazando', 'consertar a torneira vazando', 'Tudo para acabar com a torneira pingando.', 'bi-droplet-half');
+INSERT INTO LUME_PROBLEMA (ID_PROBLEMA, DS_TITULO, DS_FRASE, DS_DESCRICAO, DS_ICONE) VALUES (2, 'Pintar quarto', 'pintar o quarto', 'Tudo para pintar paredes internas.', 'bi-paint-bucket');
+INSERT INTO LUME_PROBLEMA (ID_PROBLEMA, DS_TITULO, DS_FRASE, DS_DESCRICAO, DS_ICONE) VALUES (3, 'Instalar prateleira', 'instalar uma prateleira', 'Tudo para fixar uma prateleira firme na parede.', 'bi-bookshelf');
+INSERT INTO LUME_PROBLEMA (ID_PROBLEMA, DS_TITULO, DS_FRASE, DS_DESCRICAO, DS_ICONE) VALUES (4, 'Trocar lâmpada', 'trocar uma lâmpada', 'Tudo para trocar a lâmpada com segurança.', 'bi-lightbulb');
+INSERT INTO LUME_PROBLEMA (ID_PROBLEMA, DS_TITULO, DS_FRASE, DS_DESCRICAO, DS_ICONE) VALUES (5, 'Pendurar quadro', 'pendurar um quadro', 'Tudo para pendurar quadros e espelhos retinhos.', 'bi-image');
+
+-- Insert tabela LUME_PALAVRA_CHAVE
+INSERT INTO LUME_PALAVRA_CHAVE (ID_PALAVRA, ID_PROBLEMA, DS_PALAVRA, NR_ORDEM) VALUES (1, 1, 'torneira', 1);
+INSERT INTO LUME_PALAVRA_CHAVE (ID_PALAVRA, ID_PROBLEMA, DS_PALAVRA, NR_ORDEM) VALUES (2, 1, 'pingando', 2);
+INSERT INTO LUME_PALAVRA_CHAVE (ID_PALAVRA, ID_PROBLEMA, DS_PALAVRA, NR_ORDEM) VALUES (3, 1, 'pingar', 3);
+INSERT INTO LUME_PALAVRA_CHAVE (ID_PALAVRA, ID_PROBLEMA, DS_PALAVRA, NR_ORDEM) VALUES (4, 1, 'pinga', 4);
+INSERT INTO LUME_PALAVRA_CHAVE (ID_PALAVRA, ID_PROBLEMA, DS_PALAVRA, NR_ORDEM) VALUES (5, 1, 'goteira', 5);
+INSERT INTO LUME_PALAVRA_CHAVE (ID_PALAVRA, ID_PROBLEMA, DS_PALAVRA, NR_ORDEM) VALUES (6, 1, 'gotejando', 6);
+INSERT INTO LUME_PALAVRA_CHAVE (ID_PALAVRA, ID_PROBLEMA, DS_PALAVRA, NR_ORDEM) VALUES (7, 1, 'vazando', 7);
+INSERT INTO LUME_PALAVRA_CHAVE (ID_PALAVRA, ID_PROBLEMA, DS_PALAVRA, NR_ORDEM) VALUES (8, 1, 'vazamento', 8);
+INSERT INTO LUME_PALAVRA_CHAVE (ID_PALAVRA, ID_PROBLEMA, DS_PALAVRA, NR_ORDEM) VALUES (9, 1, 'vaza', 9);
+INSERT INTO LUME_PALAVRA_CHAVE (ID_PALAVRA, ID_PROBLEMA, DS_PALAVRA, NR_ORDEM) VALUES (10, 1, 'escorrendo', 10);
+INSERT INTO LUME_PALAVRA_CHAVE (ID_PALAVRA, ID_PROBLEMA, DS_PALAVRA, NR_ORDEM) VALUES (11, 1, 'agua', 11);
+INSERT INTO LUME_PALAVRA_CHAVE (ID_PALAVRA, ID_PROBLEMA, DS_PALAVRA, NR_ORDEM) VALUES (12, 1, 'pia', 12);
+INSERT INTO LUME_PALAVRA_CHAVE (ID_PALAVRA, ID_PROBLEMA, DS_PALAVRA, NR_ORDEM) VALUES (13, 1, 'registro', 13);
+INSERT INTO LUME_PALAVRA_CHAVE (ID_PALAVRA, ID_PROBLEMA, DS_PALAVRA, NR_ORDEM) VALUES (14, 1, 'reparo', 14);
+INSERT INTO LUME_PALAVRA_CHAVE (ID_PALAVRA, ID_PROBLEMA, DS_PALAVRA, NR_ORDEM) VALUES (15, 1, 'consertar torneira', 15);
+INSERT INTO LUME_PALAVRA_CHAVE (ID_PALAVRA, ID_PROBLEMA, DS_PALAVRA, NR_ORDEM) VALUES (16, 1, 'torneira pingando', 16);
+INSERT INTO LUME_PALAVRA_CHAVE (ID_PALAVRA, ID_PROBLEMA, DS_PALAVRA, NR_ORDEM) VALUES (17, 1, 'torneira vazando', 17);
+INSERT INTO LUME_PALAVRA_CHAVE (ID_PALAVRA, ID_PROBLEMA, DS_PALAVRA, NR_ORDEM) VALUES (18, 2, 'pintar', 1);
+INSERT INTO LUME_PALAVRA_CHAVE (ID_PALAVRA, ID_PROBLEMA, DS_PALAVRA, NR_ORDEM) VALUES (19, 2, 'pintura', 2);
+INSERT INTO LUME_PALAVRA_CHAVE (ID_PALAVRA, ID_PROBLEMA, DS_PALAVRA, NR_ORDEM) VALUES (20, 2, 'pinto', 3);
+INSERT INTO LUME_PALAVRA_CHAVE (ID_PALAVRA, ID_PROBLEMA, DS_PALAVRA, NR_ORDEM) VALUES (21, 2, 'parede', 4);
+INSERT INTO LUME_PALAVRA_CHAVE (ID_PALAVRA, ID_PROBLEMA, DS_PALAVRA, NR_ORDEM) VALUES (22, 2, 'paredes', 5);
+INSERT INTO LUME_PALAVRA_CHAVE (ID_PALAVRA, ID_PROBLEMA, DS_PALAVRA, NR_ORDEM) VALUES (23, 2, 'tinta', 6);
+INSERT INTO LUME_PALAVRA_CHAVE (ID_PALAVRA, ID_PROBLEMA, DS_PALAVRA, NR_ORDEM) VALUES (24, 2, 'quarto', 7);
+INSERT INTO LUME_PALAVRA_CHAVE (ID_PALAVRA, ID_PROBLEMA, DS_PALAVRA, NR_ORDEM) VALUES (25, 2, 'sala', 8);
+INSERT INTO LUME_PALAVRA_CHAVE (ID_PALAVRA, ID_PROBLEMA, DS_PALAVRA, NR_ORDEM) VALUES (26, 2, 'cor', 9);
+INSERT INTO LUME_PALAVRA_CHAVE (ID_PALAVRA, ID_PROBLEMA, DS_PALAVRA, NR_ORDEM) VALUES (27, 2, 'mudar a cor', 10);
+INSERT INTO LUME_PALAVRA_CHAVE (ID_PALAVRA, ID_PROBLEMA, DS_PALAVRA, NR_ORDEM) VALUES (28, 2, 'renovar', 11);
+INSERT INTO LUME_PALAVRA_CHAVE (ID_PALAVRA, ID_PROBLEMA, DS_PALAVRA, NR_ORDEM) VALUES (29, 2, 'repintar', 12);
+INSERT INTO LUME_PALAVRA_CHAVE (ID_PALAVRA, ID_PROBLEMA, DS_PALAVRA, NR_ORDEM) VALUES (30, 2, 'rolo', 13);
+INSERT INTO LUME_PALAVRA_CHAVE (ID_PALAVRA, ID_PROBLEMA, DS_PALAVRA, NR_ORDEM) VALUES (31, 2, 'demao', 14);
+INSERT INTO LUME_PALAVRA_CHAVE (ID_PALAVRA, ID_PROBLEMA, DS_PALAVRA, NR_ORDEM) VALUES (32, 2, 'pintar parede', 15);
+INSERT INTO LUME_PALAVRA_CHAVE (ID_PALAVRA, ID_PROBLEMA, DS_PALAVRA, NR_ORDEM) VALUES (33, 2, 'pintar quarto', 16);
+INSERT INTO LUME_PALAVRA_CHAVE (ID_PALAVRA, ID_PROBLEMA, DS_PALAVRA, NR_ORDEM) VALUES (34, 3, 'prateleira', 1);
+INSERT INTO LUME_PALAVRA_CHAVE (ID_PALAVRA, ID_PROBLEMA, DS_PALAVRA, NR_ORDEM) VALUES (35, 3, 'prateleiras', 2);
+INSERT INTO LUME_PALAVRA_CHAVE (ID_PALAVRA, ID_PROBLEMA, DS_PALAVRA, NR_ORDEM) VALUES (36, 3, 'estante', 3);
+INSERT INTO LUME_PALAVRA_CHAVE (ID_PALAVRA, ID_PROBLEMA, DS_PALAVRA, NR_ORDEM) VALUES (37, 3, 'nicho', 4);
+INSERT INTO LUME_PALAVRA_CHAVE (ID_PALAVRA, ID_PROBLEMA, DS_PALAVRA, NR_ORDEM) VALUES (38, 3, 'organizar', 5);
+INSERT INTO LUME_PALAVRA_CHAVE (ID_PALAVRA, ID_PROBLEMA, DS_PALAVRA, NR_ORDEM) VALUES (39, 3, 'instalar', 6);
+INSERT INTO LUME_PALAVRA_CHAVE (ID_PALAVRA, ID_PROBLEMA, DS_PALAVRA, NR_ORDEM) VALUES (40, 3, 'montar', 7);
+INSERT INTO LUME_PALAVRA_CHAVE (ID_PALAVRA, ID_PROBLEMA, DS_PALAVRA, NR_ORDEM) VALUES (41, 3, 'fixar', 8);
+INSERT INTO LUME_PALAVRA_CHAVE (ID_PALAVRA, ID_PROBLEMA, DS_PALAVRA, NR_ORDEM) VALUES (42, 3, 'suporte', 9);
+INSERT INTO LUME_PALAVRA_CHAVE (ID_PALAVRA, ID_PROBLEMA, DS_PALAVRA, NR_ORDEM) VALUES (43, 3, 'mao francesa', 10);
+INSERT INTO LUME_PALAVRA_CHAVE (ID_PALAVRA, ID_PROBLEMA, DS_PALAVRA, NR_ORDEM) VALUES (44, 3, 'furar', 11);
+INSERT INTO LUME_PALAVRA_CHAVE (ID_PALAVRA, ID_PROBLEMA, DS_PALAVRA, NR_ORDEM) VALUES (45, 3, 'furo', 12);
+INSERT INTO LUME_PALAVRA_CHAVE (ID_PALAVRA, ID_PROBLEMA, DS_PALAVRA, NR_ORDEM) VALUES (46, 3, 'colocar prateleira', 13);
+INSERT INTO LUME_PALAVRA_CHAVE (ID_PALAVRA, ID_PROBLEMA, DS_PALAVRA, NR_ORDEM) VALUES (47, 3, 'instalar prateleira', 14);
+INSERT INTO LUME_PALAVRA_CHAVE (ID_PALAVRA, ID_PROBLEMA, DS_PALAVRA, NR_ORDEM) VALUES (48, 4, 'lampada', 1);
+INSERT INTO LUME_PALAVRA_CHAVE (ID_PALAVRA, ID_PROBLEMA, DS_PALAVRA, NR_ORDEM) VALUES (49, 4, 'lampadas', 2);
+INSERT INTO LUME_PALAVRA_CHAVE (ID_PALAVRA, ID_PROBLEMA, DS_PALAVRA, NR_ORDEM) VALUES (50, 4, 'luz', 3);
+INSERT INTO LUME_PALAVRA_CHAVE (ID_PALAVRA, ID_PROBLEMA, DS_PALAVRA, NR_ORDEM) VALUES (51, 4, 'queimou', 4);
+INSERT INTO LUME_PALAVRA_CHAVE (ID_PALAVRA, ID_PROBLEMA, DS_PALAVRA, NR_ORDEM) VALUES (52, 4, 'queimada', 5);
+INSERT INTO LUME_PALAVRA_CHAVE (ID_PALAVRA, ID_PROBLEMA, DS_PALAVRA, NR_ORDEM) VALUES (53, 4, 'queimado', 6);
+INSERT INTO LUME_PALAVRA_CHAVE (ID_PALAVRA, ID_PROBLEMA, DS_PALAVRA, NR_ORDEM) VALUES (54, 4, 'apagou', 7);
+INSERT INTO LUME_PALAVRA_CHAVE (ID_PALAVRA, ID_PROBLEMA, DS_PALAVRA, NR_ORDEM) VALUES (55, 4, 'escuro', 8);
+INSERT INTO LUME_PALAVRA_CHAVE (ID_PALAVRA, ID_PROBLEMA, DS_PALAVRA, NR_ORDEM) VALUES (56, 4, 'iluminacao', 9);
+INSERT INTO LUME_PALAVRA_CHAVE (ID_PALAVRA, ID_PROBLEMA, DS_PALAVRA, NR_ORDEM) VALUES (57, 4, 'led', 10);
+INSERT INTO LUME_PALAVRA_CHAVE (ID_PALAVRA, ID_PROBLEMA, DS_PALAVRA, NR_ORDEM) VALUES (58, 4, 'bocal', 11);
+INSERT INTO LUME_PALAVRA_CHAVE (ID_PALAVRA, ID_PROBLEMA, DS_PALAVRA, NR_ORDEM) VALUES (59, 4, 'soquete', 12);
+INSERT INTO LUME_PALAVRA_CHAVE (ID_PALAVRA, ID_PROBLEMA, DS_PALAVRA, NR_ORDEM) VALUES (60, 4, 'trocar lampada', 13);
+INSERT INTO LUME_PALAVRA_CHAVE (ID_PALAVRA, ID_PROBLEMA, DS_PALAVRA, NR_ORDEM) VALUES (61, 4, 'luz queimou', 14);
+INSERT INTO LUME_PALAVRA_CHAVE (ID_PALAVRA, ID_PROBLEMA, DS_PALAVRA, NR_ORDEM) VALUES (62, 4, 'lampada queimada', 15);
+INSERT INTO LUME_PALAVRA_CHAVE (ID_PALAVRA, ID_PROBLEMA, DS_PALAVRA, NR_ORDEM) VALUES (63, 5, 'quadro', 1);
+INSERT INTO LUME_PALAVRA_CHAVE (ID_PALAVRA, ID_PROBLEMA, DS_PALAVRA, NR_ORDEM) VALUES (64, 5, 'quadros', 2);
+INSERT INTO LUME_PALAVRA_CHAVE (ID_PALAVRA, ID_PROBLEMA, DS_PALAVRA, NR_ORDEM) VALUES (65, 5, 'pendurar', 3);
+INSERT INTO LUME_PALAVRA_CHAVE (ID_PALAVRA, ID_PROBLEMA, DS_PALAVRA, NR_ORDEM) VALUES (66, 5, 'pendurado', 4);
+INSERT INTO LUME_PALAVRA_CHAVE (ID_PALAVRA, ID_PROBLEMA, DS_PALAVRA, NR_ORDEM) VALUES (67, 5, 'espelho', 5);
+INSERT INTO LUME_PALAVRA_CHAVE (ID_PALAVRA, ID_PROBLEMA, DS_PALAVRA, NR_ORDEM) VALUES (68, 5, 'foto', 6);
+INSERT INTO LUME_PALAVRA_CHAVE (ID_PALAVRA, ID_PROBLEMA, DS_PALAVRA, NR_ORDEM) VALUES (69, 5, 'retrato', 7);
+INSERT INTO LUME_PALAVRA_CHAVE (ID_PALAVRA, ID_PROBLEMA, DS_PALAVRA, NR_ORDEM) VALUES (70, 5, 'moldura', 8);
+INSERT INTO LUME_PALAVRA_CHAVE (ID_PALAVRA, ID_PROBLEMA, DS_PALAVRA, NR_ORDEM) VALUES (71, 5, 'gancho', 9);
+INSERT INTO LUME_PALAVRA_CHAVE (ID_PALAVRA, ID_PROBLEMA, DS_PALAVRA, NR_ORDEM) VALUES (72, 5, 'prego', 10);
+INSERT INTO LUME_PALAVRA_CHAVE (ID_PALAVRA, ID_PROBLEMA, DS_PALAVRA, NR_ORDEM) VALUES (73, 5, 'parede', 11);
+INSERT INTO LUME_PALAVRA_CHAVE (ID_PALAVRA, ID_PROBLEMA, DS_PALAVRA, NR_ORDEM) VALUES (74, 5, 'decorar', 12);
+INSERT INTO LUME_PALAVRA_CHAVE (ID_PALAVRA, ID_PROBLEMA, DS_PALAVRA, NR_ORDEM) VALUES (75, 5, 'decoracao', 13);
+INSERT INTO LUME_PALAVRA_CHAVE (ID_PALAVRA, ID_PROBLEMA, DS_PALAVRA, NR_ORDEM) VALUES (76, 5, 'pendurar quadro', 14);
+INSERT INTO LUME_PALAVRA_CHAVE (ID_PALAVRA, ID_PROBLEMA, DS_PALAVRA, NR_ORDEM) VALUES (77, 5, 'colocar quadro', 15);
+
+-- Insert tabela LUME_ITEM_KIT
+INSERT INTO LUME_ITEM_KIT (ID_PROBLEMA, ID_PRODUTO, TP_ITEM, DS_MOTIVO, NR_ORDEM) VALUES (1, 1, 'principal', 'Substitui a peça gasta que faz a torneira pingar', 1);
+INSERT INTO LUME_ITEM_KIT (ID_PROBLEMA, ID_PRODUTO, TP_ITEM, DS_MOTIVO, NR_ORDEM) VALUES (1, 3, 'ferramenta', 'Solta e aperta a torneira sem danificar', 2);
+INSERT INTO LUME_ITEM_KIT (ID_PROBLEMA, ID_PRODUTO, TP_ITEM, DS_MOTIVO, NR_ORDEM) VALUES (1, 2, 'complementar', 'Veda a rosca para a água não escapar pela emenda', 3);
+INSERT INTO LUME_ITEM_KIT (ID_PROBLEMA, ID_PRODUTO, TP_ITEM, DS_MOTIVO, NR_ORDEM) VALUES (1, 11, 'complementar', 'Fecha frestas em volta da torneira e da pia', 4);
+INSERT INTO LUME_ITEM_KIT (ID_PROBLEMA, ID_PRODUTO, TP_ITEM, DS_MOTIVO, NR_ORDEM) VALUES (2, 4, 'principal', 'Cobre as paredes', 1);
+INSERT INTO LUME_ITEM_KIT (ID_PROBLEMA, ID_PRODUTO, TP_ITEM, DS_MOTIVO, NR_ORDEM) VALUES (2, 5, 'ferramenta', 'Espalha a tinta rápido nas áreas grandes', 2);
+INSERT INTO LUME_ITEM_KIT (ID_PROBLEMA, ID_PRODUTO, TP_ITEM, DS_MOTIVO, NR_ORDEM) VALUES (2, 12, 'ferramenta', 'Alcança cantos e bordas onde o rolo não chega', 3);
+INSERT INTO LUME_ITEM_KIT (ID_PROBLEMA, ID_PRODUTO, TP_ITEM, DS_MOTIVO, NR_ORDEM) VALUES (2, 13, 'ferramenta', 'Segura a tinta e tira o excesso do rolo', 4);
+INSERT INTO LUME_ITEM_KIT (ID_PROBLEMA, ID_PRODUTO, TP_ITEM, DS_MOTIVO, NR_ORDEM) VALUES (2, 6, 'complementar', 'Protege rodapés, tomadas e batentes', 5);
+INSERT INTO LUME_ITEM_KIT (ID_PROBLEMA, ID_PRODUTO, TP_ITEM, DS_MOTIVO, NR_ORDEM) VALUES (2, 7, 'complementar', 'Protege o chão e os móveis de respingos', 6);
+INSERT INTO LUME_ITEM_KIT (ID_PROBLEMA, ID_PRODUTO, TP_ITEM, DS_MOTIVO, NR_ORDEM) VALUES (2, 24, 'seguranca', 'Evita respingos nos olhos ao pintar perto do teto', 7);
+INSERT INTO LUME_ITEM_KIT (ID_PROBLEMA, ID_PRODUTO, TP_ITEM, DS_MOTIVO, NR_ORDEM) VALUES (3, 14, 'principal', 'A prateleira pronta para ir na parede', 1);
+INSERT INTO LUME_ITEM_KIT (ID_PROBLEMA, ID_PRODUTO, TP_ITEM, DS_MOTIVO, NR_ORDEM) VALUES (3, 15, 'complementar', 'Seguram a prateleira firme na parede', 2);
+INSERT INTO LUME_ITEM_KIT (ID_PROBLEMA, ID_PRODUTO, TP_ITEM, DS_MOTIVO, NR_ORDEM) VALUES (3, 8, 'complementar', 'Dão firmeza ao parafuso dentro da parede', 3);
+INSERT INTO LUME_ITEM_KIT (ID_PROBLEMA, ID_PRODUTO, TP_ITEM, DS_MOTIVO, NR_ORDEM) VALUES (3, 9, 'complementar', 'Prendem os suportes na bucha', 4);
+INSERT INTO LUME_ITEM_KIT (ID_PROBLEMA, ID_PRODUTO, TP_ITEM, DS_MOTIVO, NR_ORDEM) VALUES (3, 17, 'ferramenta', 'Faz os furos na parede', 5);
+INSERT INTO LUME_ITEM_KIT (ID_PROBLEMA, ID_PRODUTO, TP_ITEM, DS_MOTIVO, NR_ORDEM) VALUES (3, 16, 'ferramenta', 'Garante que a prateleira fique reta', 6);
+INSERT INTO LUME_ITEM_KIT (ID_PROBLEMA, ID_PRODUTO, TP_ITEM, DS_MOTIVO, NR_ORDEM) VALUES (3, 21, 'ferramenta', 'Mede e marca a altura certa dos furos', 7);
+INSERT INTO LUME_ITEM_KIT (ID_PROBLEMA, ID_PRODUTO, TP_ITEM, DS_MOTIVO, NR_ORDEM) VALUES (3, 24, 'seguranca', 'Protege os olhos do pó ao furar', 8);
+INSERT INTO LUME_ITEM_KIT (ID_PROBLEMA, ID_PRODUTO, TP_ITEM, DS_MOTIVO, NR_ORDEM) VALUES (4, 10, 'principal', 'Lâmpada nova, econômica e de longa duração', 1);
+INSERT INTO LUME_ITEM_KIT (ID_PROBLEMA, ID_PRODUTO, TP_ITEM, DS_MOTIVO, NR_ORDEM) VALUES (4, 19, 'ferramenta', 'Alcança o teto com firmeza', 2);
+INSERT INTO LUME_ITEM_KIT (ID_PROBLEMA, ID_PRODUTO, TP_ITEM, DS_MOTIVO, NR_ORDEM) VALUES (4, 18, 'complementar', 'Ajuda se o abajur ou luminária tiver plugue antigo', 3);
+INSERT INTO LUME_ITEM_KIT (ID_PROBLEMA, ID_PRODUTO, TP_ITEM, DS_MOTIVO, NR_ORDEM) VALUES (4, 20, 'seguranca', 'Isola fios descascados e evita choque', 4);
+INSERT INTO LUME_ITEM_KIT (ID_PROBLEMA, ID_PRODUTO, TP_ITEM, DS_MOTIVO, NR_ORDEM) VALUES (5, 22, 'principal', 'Seguram o quadro na parede', 1);
+INSERT INTO LUME_ITEM_KIT (ID_PROBLEMA, ID_PRODUTO, TP_ITEM, DS_MOTIVO, NR_ORDEM) VALUES (5, 8, 'complementar', 'Para quadros pesados, dão firmeza ao parafuso', 2);
+INSERT INTO LUME_ITEM_KIT (ID_PROBLEMA, ID_PRODUTO, TP_ITEM, DS_MOTIVO, NR_ORDEM) VALUES (5, 9, 'complementar', 'Usado com a bucha em quadros e espelhos pesados', 3);
+INSERT INTO LUME_ITEM_KIT (ID_PROBLEMA, ID_PRODUTO, TP_ITEM, DS_MOTIVO, NR_ORDEM) VALUES (5, 17, 'ferramenta', 'Faz o furo para a bucha', 4);
+INSERT INTO LUME_ITEM_KIT (ID_PROBLEMA, ID_PRODUTO, TP_ITEM, DS_MOTIVO, NR_ORDEM) VALUES (5, 16, 'ferramenta', 'Deixa o quadro alinhado', 5);
+INSERT INTO LUME_ITEM_KIT (ID_PROBLEMA, ID_PRODUTO, TP_ITEM, DS_MOTIVO, NR_ORDEM) VALUES (5, 21, 'ferramenta', 'Mede a altura e centraliza o quadro', 6);
+INSERT INTO LUME_ITEM_KIT (ID_PROBLEMA, ID_PRODUTO, TP_ITEM, DS_MOTIVO, NR_ORDEM) VALUES (5, 24, 'seguranca', 'Protege os olhos do pó ao furar', 7);
+
+-- Insert tabela LUME_INTENCAO_EXEMPLO
+INSERT INTO LUME_INTENCAO_EXEMPLO (ID_INTENCAO, ID_PROBLEMA, DS_FRASE, DS_ORIGEM) VALUES (1, 1, 'a torneira da pia não para de pingar', 'treino');
+INSERT INTO LUME_INTENCAO_EXEMPLO (ID_INTENCAO, ID_PROBLEMA, DS_FRASE, DS_ORIGEM) VALUES (2, 1, 'minha torneira tá vazando', 'treino');
+INSERT INTO LUME_INTENCAO_EXEMPLO (ID_INTENCAO, ID_PROBLEMA, DS_FRASE, DS_ORIGEM) VALUES (3, 1, 'torneira da cozinha pingando a noite toda', 'treino');
+INSERT INTO LUME_INTENCAO_EXEMPLO (ID_INTENCAO, ID_PROBLEMA, DS_FRASE, DS_ORIGEM) VALUES (4, 1, 'tá saindo água da torneira mesmo fechada', 'treino');
+INSERT INTO LUME_INTENCAO_EXEMPLO (ID_INTENCAO, ID_PROBLEMA, DS_FRASE, DS_ORIGEM) VALUES (5, 1, 'a torneira do banheiro tá gotejando', 'treino');
+INSERT INTO LUME_INTENCAO_EXEMPLO (ID_INTENCAO, ID_PROBLEMA, DS_FRASE, DS_ORIGEM) VALUES (6, 1, 'preciso consertar a torneira que pinga', 'treino');
+INSERT INTO LUME_INTENCAO_EXEMPLO (ID_INTENCAO, ID_PROBLEMA, DS_FRASE, DS_ORIGEM) VALUES (7, 1, 'torneira vazando pela rosca', 'treino');
+INSERT INTO LUME_INTENCAO_EXEMPLO (ID_INTENCAO, ID_PROBLEMA, DS_FRASE, DS_ORIGEM) VALUES (8, 1, 'tem um vazamento na torneira do tanque', 'treino');
+INSERT INTO LUME_INTENCAO_EXEMPLO (ID_INTENCAO, ID_PROBLEMA, DS_FRASE, DS_ORIGEM) VALUES (9, 1, 'a torneira não fecha direito e fica pingando', 'treino');
+INSERT INTO LUME_INTENCAO_EXEMPLO (ID_INTENCAO, ID_PROBLEMA, DS_FRASE, DS_ORIGEM) VALUES (10, 1, 'trocar o reparo da torneira', 'treino');
+INSERT INTO LUME_INTENCAO_EXEMPLO (ID_INTENCAO, ID_PROBLEMA, DS_FRASE, DS_ORIGEM) VALUES (11, 1, 'torneira da lavanderia escorrendo água', 'treino');
+INSERT INTO LUME_INTENCAO_EXEMPLO (ID_INTENCAO, ID_PROBLEMA, DS_FRASE, DS_ORIGEM) VALUES (12, 1, 'a pia tá com uma goteira na torneira', 'treino');
+INSERT INTO LUME_INTENCAO_EXEMPLO (ID_INTENCAO, ID_PROBLEMA, DS_FRASE, DS_ORIGEM) VALUES (13, 1, 'torneira pingano direto, o que eu compro?', 'treino');
+INSERT INTO LUME_INTENCAO_EXEMPLO (ID_INTENCAO, ID_PROBLEMA, DS_FRASE, DS_ORIGEM) VALUES (14, 1, 'vazamento embaixo da pia perto da torneira', 'treino');
+INSERT INTO LUME_INTENCAO_EXEMPLO (ID_INTENCAO, ID_PROBLEMA, DS_FRASE, DS_ORIGEM) VALUES (15, 1, 'a torneira do jardim tá vazando água', 'treino');
+INSERT INTO LUME_INTENCAO_EXEMPLO (ID_INTENCAO, ID_PROBLEMA, DS_FRASE, DS_ORIGEM) VALUES (16, 1, 'como arrumar torneira que goteja', 'treino');
+INSERT INTO LUME_INTENCAO_EXEMPLO (ID_INTENCAO, ID_PROBLEMA, DS_FRASE, DS_ORIGEM) VALUES (17, 1, 'o registro tá fechado mas a torneira continua pingando', 'treino');
+INSERT INTO LUME_INTENCAO_EXEMPLO (ID_INTENCAO, ID_PROBLEMA, DS_FRASE, DS_ORIGEM) VALUES (18, 1, 'a borracha da torneira gastou e tá vazando', 'treino');
+INSERT INTO LUME_INTENCAO_EXEMPLO (ID_INTENCAO, ID_PROBLEMA, DS_FRASE, DS_ORIGEM) VALUES (19, 2, 'quero pintar o quarto', 'treino');
+INSERT INTO LUME_INTENCAO_EXEMPLO (ID_INTENCAO, ID_PROBLEMA, DS_FRASE, DS_ORIGEM) VALUES (20, 2, 'pintar a parede da sala', 'treino');
+INSERT INTO LUME_INTENCAO_EXEMPLO (ID_INTENCAO, ID_PROBLEMA, DS_FRASE, DS_ORIGEM) VALUES (21, 2, 'preciso de tinta pra parede do quarto', 'treino');
+INSERT INTO LUME_INTENCAO_EXEMPLO (ID_INTENCAO, ID_PROBLEMA, DS_FRASE, DS_ORIGEM) VALUES (22, 2, 'quero mudar a cor do quarto das crianças', 'treino');
+INSERT INTO LUME_INTENCAO_EXEMPLO (ID_INTENCAO, ID_PROBLEMA, DS_FRASE, DS_ORIGEM) VALUES (23, 2, 'vou repintar a sala esse fim de semana', 'treino');
+INSERT INTO LUME_INTENCAO_EXEMPLO (ID_INTENCAO, ID_PROBLEMA, DS_FRASE, DS_ORIGEM) VALUES (24, 2, 'a parede tá encardida, quero dar uma pintura', 'treino');
+INSERT INTO LUME_INTENCAO_EXEMPLO (ID_INTENCAO, ID_PROBLEMA, DS_FRASE, DS_ORIGEM) VALUES (25, 2, 'pintar o teto do banheiro que mofou', 'treino');
+INSERT INTO LUME_INTENCAO_EXEMPLO (ID_INTENCAO, ID_PROBLEMA, DS_FRASE, DS_ORIGEM) VALUES (26, 2, 'tinta pra parede da cozinha', 'treino');
+INSERT INTO LUME_INTENCAO_EXEMPLO (ID_INTENCAO, ID_PROBLEMA, DS_FRASE, DS_ORIGEM) VALUES (27, 2, 'quero renovar o escritório com uma cor nova', 'treino');
+INSERT INTO LUME_INTENCAO_EXEMPLO (ID_INTENCAO, ID_PROBLEMA, DS_FRASE, DS_ORIGEM) VALUES (28, 2, 'dar uma demão de tinta no quarto', 'treino');
+INSERT INTO LUME_INTENCAO_EXEMPLO (ID_INTENCAO, ID_PROBLEMA, DS_FRASE, DS_ORIGEM) VALUES (29, 2, 'pintar parede descascada', 'treino');
+INSERT INTO LUME_INTENCAO_EXEMPLO (ID_INTENCAO, ID_PROBLEMA, DS_FRASE, DS_ORIGEM) VALUES (30, 2, 'quero deixar a parede branquinha de novo', 'treino');
+INSERT INTO LUME_INTENCAO_EXEMPLO (ID_INTENCAO, ID_PROBLEMA, DS_FRASE, DS_ORIGEM) VALUES (31, 2, 'qual tinta uso pra pintar o quarto do bebê', 'treino');
+INSERT INTO LUME_INTENCAO_EXEMPLO (ID_INTENCAO, ID_PROBLEMA, DS_FRASE, DS_ORIGEM) VALUES (32, 2, 'rolo e tinta pra pintar a casa', 'treino');
+INSERT INTO LUME_INTENCAO_EXEMPLO (ID_INTENCAO, ID_PROBLEMA, DS_FRASE, DS_ORIGEM) VALUES (33, 2, 'quero pinta o quarto de cinza', 'treino');
+INSERT INTO LUME_INTENCAO_EXEMPLO (ID_INTENCAO, ID_PROBLEMA, DS_FRASE, DS_ORIGEM) VALUES (34, 2, 'a sala tá escura, quero uma cor mais clara pra ter mais luz', 'treino');
+INSERT INTO LUME_INTENCAO_EXEMPLO (ID_INTENCAO, ID_PROBLEMA, DS_FRASE, DS_ORIGEM) VALUES (35, 2, 'pintar a parede da varanda', 'treino');
+INSERT INTO LUME_INTENCAO_EXEMPLO (ID_INTENCAO, ID_PROBLEMA, DS_FRASE, DS_ORIGEM) VALUES (36, 2, 'a parede ficou manchada, preciso pintar de novo', 'treino');
+INSERT INTO LUME_INTENCAO_EXEMPLO (ID_INTENCAO, ID_PROBLEMA, DS_FRASE, DS_ORIGEM) VALUES (105, 2, 'que tinta usar na parede da cozinha', 'treino');
+INSERT INTO LUME_INTENCAO_EXEMPLO (ID_INTENCAO, ID_PROBLEMA, DS_FRASE, DS_ORIGEM) VALUES (106, 2, 'qual a melhor tinta pro banheiro úmido', 'treino');
+INSERT INTO LUME_INTENCAO_EXEMPLO (ID_INTENCAO, ID_PROBLEMA, DS_FRASE, DS_ORIGEM) VALUES (37, 3, 'quero instalar uma prateleira na parede', 'treino');
+INSERT INTO LUME_INTENCAO_EXEMPLO (ID_INTENCAO, ID_PROBLEMA, DS_FRASE, DS_ORIGEM) VALUES (38, 3, 'colocar prateleira na cozinha', 'treino');
+INSERT INTO LUME_INTENCAO_EXEMPLO (ID_INTENCAO, ID_PROBLEMA, DS_FRASE, DS_ORIGEM) VALUES (39, 3, 'preciso fixar uma prateleira no quarto', 'treino');
+INSERT INTO LUME_INTENCAO_EXEMPLO (ID_INTENCAO, ID_PROBLEMA, DS_FRASE, DS_ORIGEM) VALUES (40, 3, 'montar uma estante na parede da sala', 'treino');
+INSERT INTO LUME_INTENCAO_EXEMPLO (ID_INTENCAO, ID_PROBLEMA, DS_FRASE, DS_ORIGEM) VALUES (41, 3, 'como pôr prateleira de madeira na parede', 'treino');
+INSERT INTO LUME_INTENCAO_EXEMPLO (ID_INTENCAO, ID_PROBLEMA, DS_FRASE, DS_ORIGEM) VALUES (42, 3, 'quero uma prateleira pros livros', 'treino');
+INSERT INTO LUME_INTENCAO_EXEMPLO (ID_INTENCAO, ID_PROBLEMA, DS_FRASE, DS_ORIGEM) VALUES (43, 3, 'fixar suporte de prateleira', 'treino');
+INSERT INTO LUME_INTENCAO_EXEMPLO (ID_INTENCAO, ID_PROBLEMA, DS_FRASE, DS_ORIGEM) VALUES (44, 3, 'instalar um nicho no banheiro', 'treino');
+INSERT INTO LUME_INTENCAO_EXEMPLO (ID_INTENCAO, ID_PROBLEMA, DS_FRASE, DS_ORIGEM) VALUES (45, 3, 'prateleira pra lavanderia em cima da máquina', 'treino');
+INSERT INTO LUME_INTENCAO_EXEMPLO (ID_INTENCAO, ID_PROBLEMA, DS_FRASE, DS_ORIGEM) VALUES (46, 3, 'furar a parede pra colocar prateleira', 'treino');
+INSERT INTO LUME_INTENCAO_EXEMPLO (ID_INTENCAO, ID_PROBLEMA, DS_FRASE, DS_ORIGEM) VALUES (47, 3, 'organizar as panelas numa prateleira', 'treino');
+INSERT INTO LUME_INTENCAO_EXEMPLO (ID_INTENCAO, ID_PROBLEMA, DS_FRASE, DS_ORIGEM) VALUES (48, 3, 'mão francesa pra segurar prateleira', 'treino');
+INSERT INTO LUME_INTENCAO_EXEMPLO (ID_INTENCAO, ID_PROBLEMA, DS_FRASE, DS_ORIGEM) VALUES (49, 3, 'colocar umas prateleiras na garagem pra organizar as ferramentas', 'treino');
+INSERT INTO LUME_INTENCAO_EXEMPLO (ID_INTENCAO, ID_PROBLEMA, DS_FRASE, DS_ORIGEM) VALUES (50, 3, 'a prateleira caiu, quero fixar de novo bem firme', 'treino');
+INSERT INTO LUME_INTENCAO_EXEMPLO (ID_INTENCAO, ID_PROBLEMA, DS_FRASE, DS_ORIGEM) VALUES (51, 3, 'instalar prateleira flutuante', 'treino');
+INSERT INTO LUME_INTENCAO_EXEMPLO (ID_INTENCAO, ID_PROBLEMA, DS_FRASE, DS_ORIGEM) VALUES (52, 3, 'quero prateleira na sala pra pôr as plantas', 'treino');
+INSERT INTO LUME_INTENCAO_EXEMPLO (ID_INTENCAO, ID_PROBLEMA, DS_FRASE, DS_ORIGEM) VALUES (53, 3, 'prateleira torta no escritório, quero refazer', 'treino');
+INSERT INTO LUME_INTENCAO_EXEMPLO (ID_INTENCAO, ID_PROBLEMA, DS_FRASE, DS_ORIGEM) VALUES (54, 4, 'a lâmpada queimou', 'treino');
+INSERT INTO LUME_INTENCAO_EXEMPLO (ID_INTENCAO, ID_PROBLEMA, DS_FRASE, DS_ORIGEM) VALUES (55, 4, 'a luz do quarto apagou', 'treino');
+INSERT INTO LUME_INTENCAO_EXEMPLO (ID_INTENCAO, ID_PROBLEMA, DS_FRASE, DS_ORIGEM) VALUES (56, 4, 'preciso trocar a lâmpada da sala', 'treino');
+INSERT INTO LUME_INTENCAO_EXEMPLO (ID_INTENCAO, ID_PROBLEMA, DS_FRASE, DS_ORIGEM) VALUES (57, 4, 'lâmpada da cozinha queimada', 'treino');
+INSERT INTO LUME_INTENCAO_EXEMPLO (ID_INTENCAO, ID_PROBLEMA, DS_FRASE, DS_ORIGEM) VALUES (58, 4, 'a luz do corredor não acende mais', 'treino');
+INSERT INTO LUME_INTENCAO_EXEMPLO (ID_INTENCAO, ID_PROBLEMA, DS_FRASE, DS_ORIGEM) VALUES (59, 4, 'trocar lampada do teto', 'treino');
+INSERT INTO LUME_INTENCAO_EXEMPLO (ID_INTENCAO, ID_PROBLEMA, DS_FRASE, DS_ORIGEM) VALUES (60, 4, 'quero uma lâmpada de led mais econômica', 'treino');
+INSERT INTO LUME_INTENCAO_EXEMPLO (ID_INTENCAO, ID_PROBLEMA, DS_FRASE, DS_ORIGEM) VALUES (61, 4, 'a lâmpada tá piscando', 'treino');
+INSERT INTO LUME_INTENCAO_EXEMPLO (ID_INTENCAO, ID_PROBLEMA, DS_FRASE, DS_ORIGEM) VALUES (62, 4, 'lâmpada do banheiro queimo', 'treino');
+INSERT INTO LUME_INTENCAO_EXEMPLO (ID_INTENCAO, ID_PROBLEMA, DS_FRASE, DS_ORIGEM) VALUES (63, 4, 'ficou tudo escuro, a lâmpada estourou', 'treino');
+INSERT INTO LUME_INTENCAO_EXEMPLO (ID_INTENCAO, ID_PROBLEMA, DS_FRASE, DS_ORIGEM) VALUES (64, 4, 'a luz da varanda não liga', 'treino');
+INSERT INTO LUME_INTENCAO_EXEMPLO (ID_INTENCAO, ID_PROBLEMA, DS_FRASE, DS_ORIGEM) VALUES (65, 4, 'o bocal da lâmpada tá com mau contato', 'treino');
+INSERT INTO LUME_INTENCAO_EXEMPLO (ID_INTENCAO, ID_PROBLEMA, DS_FRASE, DS_ORIGEM) VALUES (66, 4, 'preciso de lâmpada nova pra garagem', 'treino');
+INSERT INTO LUME_INTENCAO_EXEMPLO (ID_INTENCAO, ID_PROBLEMA, DS_FRASE, DS_ORIGEM) VALUES (67, 4, 'trocar a lampada do lustre', 'treino');
+INSERT INTO LUME_INTENCAO_EXEMPLO (ID_INTENCAO, ID_PROBLEMA, DS_FRASE, DS_ORIGEM) VALUES (68, 4, 'a luminária parou de funcionar, acho que é a lâmpada', 'treino');
+INSERT INTO LUME_INTENCAO_EXEMPLO (ID_INTENCAO, ID_PROBLEMA, DS_FRASE, DS_ORIGEM) VALUES (69, 4, 'lâmpada fraca, quero uma luz mais forte', 'treino');
+INSERT INTO LUME_INTENCAO_EXEMPLO (ID_INTENCAO, ID_PROBLEMA, DS_FRASE, DS_ORIGEM) VALUES (70, 4, 'luz queimada na área de serviço', 'treino');
+INSERT INTO LUME_INTENCAO_EXEMPLO (ID_INTENCAO, ID_PROBLEMA, DS_FRASE, DS_ORIGEM) VALUES (71, 4, 'a luz do teto da sala queimou', 'treino');
+INSERT INTO LUME_INTENCAO_EXEMPLO (ID_INTENCAO, ID_PROBLEMA, DS_FRASE, DS_ORIGEM) VALUES (72, 5, 'quero pendurar um quadro na sala', 'treino');
+INSERT INTO LUME_INTENCAO_EXEMPLO (ID_INTENCAO, ID_PROBLEMA, DS_FRASE, DS_ORIGEM) VALUES (73, 5, 'pendurar quadro na parede', 'treino');
+INSERT INTO LUME_INTENCAO_EXEMPLO (ID_INTENCAO, ID_PROBLEMA, DS_FRASE, DS_ORIGEM) VALUES (74, 5, 'colocar um espelho no banheiro', 'treino');
+INSERT INTO LUME_INTENCAO_EXEMPLO (ID_INTENCAO, ID_PROBLEMA, DS_FRASE, DS_ORIGEM) VALUES (75, 5, 'preciso pendurar umas fotos na parede', 'treino');
+INSERT INTO LUME_INTENCAO_EXEMPLO (ID_INTENCAO, ID_PROBLEMA, DS_FRASE, DS_ORIGEM) VALUES (76, 5, 'como pendurar quadro sem estragar a parede', 'treino');
+INSERT INTO LUME_INTENCAO_EXEMPLO (ID_INTENCAO, ID_PROBLEMA, DS_FRASE, DS_ORIGEM) VALUES (77, 5, 'quero fixar um espelho grande no quarto', 'treino');
+INSERT INTO LUME_INTENCAO_EXEMPLO (ID_INTENCAO, ID_PROBLEMA, DS_FRASE, DS_ORIGEM) VALUES (78, 5, 'pendurar um quadro pesado', 'treino');
+INSERT INTO LUME_INTENCAO_EXEMPLO (ID_INTENCAO, ID_PROBLEMA, DS_FRASE, DS_ORIGEM) VALUES (79, 5, 'gancho pra pendurar quadro', 'treino');
+INSERT INTO LUME_INTENCAO_EXEMPLO (ID_INTENCAO, ID_PROBLEMA, DS_FRASE, DS_ORIGEM) VALUES (80, 5, 'pregar um quadro no corredor', 'treino');
+INSERT INTO LUME_INTENCAO_EXEMPLO (ID_INTENCAO, ID_PROBLEMA, DS_FRASE, DS_ORIGEM) VALUES (81, 5, 'decorar a parede com quadros', 'treino');
+INSERT INTO LUME_INTENCAO_EXEMPLO (ID_INTENCAO, ID_PROBLEMA, DS_FRASE, DS_ORIGEM) VALUES (82, 5, 'pendurar um relógio na parede da cozinha', 'treino');
+INSERT INTO LUME_INTENCAO_EXEMPLO (ID_INTENCAO, ID_PROBLEMA, DS_FRASE, DS_ORIGEM) VALUES (83, 5, 'colocar uma moldura com a foto da família', 'treino');
+INSERT INTO LUME_INTENCAO_EXEMPLO (ID_INTENCAO, ID_PROBLEMA, DS_FRASE, DS_ORIGEM) VALUES (84, 5, 'o quadro tá torto, quero deixar retinho', 'treino');
+INSERT INTO LUME_INTENCAO_EXEMPLO (ID_INTENCAO, ID_PROBLEMA, DS_FRASE, DS_ORIGEM) VALUES (85, 5, 'quero botar um quadro no escritório', 'treino');
+INSERT INTO LUME_INTENCAO_EXEMPLO (ID_INTENCAO, ID_PROBLEMA, DS_FRASE, DS_ORIGEM) VALUES (86, 5, 'pendurar um painel de fotos no quarto', 'treino');
+INSERT INTO LUME_INTENCAO_EXEMPLO (ID_INTENCAO, ID_PROBLEMA, DS_FRASE, DS_ORIGEM) VALUES (87, 5, 'o prego do quadro caiu', 'treino');
+INSERT INTO LUME_INTENCAO_EXEMPLO (ID_INTENCAO, ID_PROBLEMA, DS_FRASE, DS_ORIGEM) VALUES (88, 5, 'pendurar retrato na parede da sala', 'treino');
+INSERT INTO LUME_INTENCAO_EXEMPLO (ID_INTENCAO, ID_PROBLEMA, DS_FRASE, DS_ORIGEM) VALUES (89, NULL, 'quero comprar um celular', 'treino');
+INSERT INTO LUME_INTENCAO_EXEMPLO (ID_INTENCAO, ID_PROBLEMA, DS_FRASE, DS_ORIGEM) VALUES (90, NULL, 'onde fica o banheiro da loja', 'treino');
+INSERT INTO LUME_INTENCAO_EXEMPLO (ID_INTENCAO, ID_PROBLEMA, DS_FRASE, DS_ORIGEM) VALUES (91, NULL, 'que horas a loja fecha', 'treino');
+INSERT INTO LUME_INTENCAO_EXEMPLO (ID_INTENCAO, ID_PROBLEMA, DS_FRASE, DS_ORIGEM) VALUES (92, NULL, 'vocês aceitam pix', 'treino');
+INSERT INTO LUME_INTENCAO_EXEMPLO (ID_INTENCAO, ID_PROBLEMA, DS_FRASE, DS_ORIGEM) VALUES (93, NULL, 'tem estacionamento aqui', 'treino');
+INSERT INTO LUME_INTENCAO_EXEMPLO (ID_INTENCAO, ID_PROBLEMA, DS_FRASE, DS_ORIGEM) VALUES (94, NULL, 'quero falar com o gerente', 'treino');
+INSERT INTO LUME_INTENCAO_EXEMPLO (ID_INTENCAO, ID_PROBLEMA, DS_FRASE, DS_ORIGEM) VALUES (95, NULL, 'onde fica o caixa', 'treino');
+INSERT INTO LUME_INTENCAO_EXEMPLO (ID_INTENCAO, ID_PROBLEMA, DS_FRASE, DS_ORIGEM) VALUES (96, NULL, 'vocês entregam em casa', 'treino');
+INSERT INTO LUME_INTENCAO_EXEMPLO (ID_INTENCAO, ID_PROBLEMA, DS_FRASE, DS_ORIGEM) VALUES (97, NULL, 'quero comprar uma televisão', 'treino');
+INSERT INTO LUME_INTENCAO_EXEMPLO (ID_INTENCAO, ID_PROBLEMA, DS_FRASE, DS_ORIGEM) VALUES (98, NULL, 'qual o horário de funcionamento no domingo', 'treino');
+INSERT INTO LUME_INTENCAO_EXEMPLO (ID_INTENCAO, ID_PROBLEMA, DS_FRASE, DS_ORIGEM) VALUES (99, NULL, 'vocês vendem comida', 'treino');
+INSERT INTO LUME_INTENCAO_EXEMPLO (ID_INTENCAO, ID_PROBLEMA, DS_FRASE, DS_ORIGEM) VALUES (100, NULL, 'quero devolver um produto que comprei', 'treino');
+INSERT INTO LUME_INTENCAO_EXEMPLO (ID_INTENCAO, ID_PROBLEMA, DS_FRASE, DS_ORIGEM) VALUES (101, NULL, 'tem wifi na loja', 'treino');
+INSERT INTO LUME_INTENCAO_EXEMPLO (ID_INTENCAO, ID_PROBLEMA, DS_FRASE, DS_ORIGEM) VALUES (102, NULL, 'quanto custa o frete', 'treino');
+INSERT INTO LUME_INTENCAO_EXEMPLO (ID_INTENCAO, ID_PROBLEMA, DS_FRASE, DS_ORIGEM) VALUES (103, NULL, 'onde eu pago', 'treino');
+INSERT INTO LUME_INTENCAO_EXEMPLO (ID_INTENCAO, ID_PROBLEMA, DS_FRASE, DS_ORIGEM) VALUES (104, NULL, 'preciso de um notebook novo', 'treino');
+
+UPDATE LUME_PRODUTO SET ID_PRODUTO_ALTERNATIVO = 23 WHERE ID_PRODUTO = 17;
+
+COMMIT;
+
+ALTER TABLE LUME_CATEGORIA       MODIFY ID_CATEGORIA GENERATED BY DEFAULT ON NULL AS IDENTITY (START WITH LIMIT VALUE);
+ALTER TABLE LUME_SETOR           MODIFY ID_SETOR     GENERATED BY DEFAULT ON NULL AS IDENTITY (START WITH LIMIT VALUE);
+ALTER TABLE LUME_PRODUTO         MODIFY ID_PRODUTO   GENERATED BY DEFAULT ON NULL AS IDENTITY (START WITH LIMIT VALUE);
+ALTER TABLE LUME_PROBLEMA        MODIFY ID_PROBLEMA  GENERATED BY DEFAULT ON NULL AS IDENTITY (START WITH LIMIT VALUE);
+ALTER TABLE LUME_PALAVRA_CHAVE   MODIFY ID_PALAVRA   GENERATED BY DEFAULT ON NULL AS IDENTITY (START WITH LIMIT VALUE);
+ALTER TABLE LUME_INTENCAO_EXEMPLO MODIFY ID_INTENCAO GENERATED BY DEFAULT ON NULL AS IDENTITY (START WITH LIMIT VALUE);
