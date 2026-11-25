@@ -11,7 +11,7 @@ import java.util.List;
 
 public class IntencaoDAO {
 
-    private static final String SQL_LISTAR = "SELECT ID_INTENCAO, ID_PROBLEMA, DS_FRASE FROM T_LUME_INTENCAO ORDER BY ID_INTENCAO";
+    private static final String SQL_LISTAR = "SELECT ID_INTENCAO, ID_PROBLEMA, DS_FRASE FROM LUME_INTENCAO_EXEMPLO ORDER BY ID_INTENCAO";
 
     private final Connection conexao;
 

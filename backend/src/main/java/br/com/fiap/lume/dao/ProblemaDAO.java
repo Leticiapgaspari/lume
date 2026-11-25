@@ -15,13 +15,13 @@ import java.util.Map;
 
 public class ProblemaDAO {
 
-    private static final String SQL_PROBLEMAS = "SELECT ID_PROBLEMA, DS_TITULO, DS_FRASE, DS_DESCRICAO, DS_ICONE FROM T_LUME_PROBLEMA";
-    private static final String SQL_PALAVRAS = "SELECT ID_PROBLEMA, DS_PALAVRA FROM T_LUME_PALAVRA_CHAVE";
-    private static final String SQL_ITENS = "SELECT ID_PROBLEMA, NR_ORDEM, ID_PRODUTO, TP_ITEM, DS_MOTIVO FROM T_LUME_ITEM_KIT";
+    private static final String SQL_PROBLEMAS = "SELECT ID_PROBLEMA, DS_TITULO, DS_FRASE, DS_DESCRICAO, DS_ICONE FROM LUME_PROBLEMA";
+    private static final String SQL_PALAVRAS = "SELECT ID_PROBLEMA, DS_PALAVRA FROM LUME_PALAVRA_CHAVE";
+    private static final String SQL_ITENS = "SELECT ID_PROBLEMA, NR_ORDEM, ID_PRODUTO, TP_ITEM, DS_MOTIVO FROM LUME_ITEM_KIT";
     private static final String FILTRO_ID = " WHERE ID_PROBLEMA = ?";
     private static final String ORDEM_PROBLEMAS = " ORDER BY ID_PROBLEMA";
     private static final String ORDEM_FILHOS = " ORDER BY ID_PROBLEMA, NR_ORDEM";
-    private static final String SQL_EXISTE = "SELECT 1 FROM T_LUME_PROBLEMA WHERE ID_PROBLEMA = ?";
+    private static final String SQL_EXISTE = "SELECT 1 FROM LUME_PROBLEMA WHERE ID_PROBLEMA = ?";
 
     private final Connection conexao;
 

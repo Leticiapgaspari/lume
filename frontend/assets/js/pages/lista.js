@@ -1,5 +1,4 @@
-// Página: lista.html — "Minha lista": os kits que o cliente adicionou, com o progresso de cada um.
-// Os kits entram aqui pelo botão "Adicionar à minha lista" da página do kit (ou ao marcar um item como pego).
+// lista.html: os kits que o cliente adicionou e o progresso de cada um.
 import { getProblemaById, getProdutoById, getSetores } from "../data.js";
 import {
   renderHeader,
@@ -25,7 +24,6 @@ const anuncio = document.getElementById("lista-anuncio");
 
 let setoresPorId = new Map();
 
-/** Resumo de um kit da lista: itens (com trocas aplicadas), pegos, faltando, total e setores. */
 async function resumirKit(problema) {
   const salvo = lerChecklist(problema.id);
   const marcados = new Set(salvo.marcados);

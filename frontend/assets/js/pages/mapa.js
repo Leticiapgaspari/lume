@@ -1,4 +1,4 @@
-// Página: mapa.html — "Encontre na loja": produto (?produto=), rota do kit (?kit=) ou mapa geral.
+// mapa.html: mostra um produto (?produto=), a rota de um kit (?kit=) ou o mapa geral.
 import { getSetores, getProdutos, getProdutoById, getProblemaById } from "../data.js";
 import {
   renderHeader,
@@ -28,7 +28,7 @@ const planta = document.getElementById("mapa-planta");
 const painel = document.getElementById("mapa-painel");
 
 let mapa = null;
-let foco = null; // ponto da planta usado para aproximar (setor do produto / 1ª parada)
+let foco = null; // ponto usado no zoom: setor do produto ou primeira parada
 
 function cabecalho({ selo, titulo, sub, legendaSetor }) {
   if (selo) document.getElementById("mapa-selo").innerHTML = selo;

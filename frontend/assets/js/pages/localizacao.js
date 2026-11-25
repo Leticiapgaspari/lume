@@ -1,5 +1,5 @@
-// Página: localizacao.html — "Mapa do Último Metro": guia passo a passo da entrada até a prateleira.
-// ?id=<produto> (obrigatório) e ?kit=<problema> (opcional: no fim, marca o item no checklist e volta ao kit).
+// localizacao.html: guia passo a passo da entrada da loja até a prateleira.
+// ?id= é o produto. Com ?kit=, ao final o item é marcado no checklist do kit.
 import { getProdutoById, getProblemaById, getSetores } from "../data.js";
 import {
   renderHeader,
@@ -196,7 +196,6 @@ function acaoFinalHTML(problema, noKit) {
           </a>`;
 }
 
-/** Estrutura de cada passo: título, conteúdo e ação principal. */
 function passos({ produto, setor, l, problema, noKit }) {
   const nomeSetor = setor?.nome ?? l.setor ?? "do produto";
   const pos = posicaoDoSetor(setor);

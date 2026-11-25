@@ -1,8 +1,3 @@
-/* =====================================================================
-   LUME by Leroy Merlin — identidade visual
-   Carregar DEPOIS do CSS do Bootstrap 5.3.
-   ===================================================================== */
-
 :root {
   /* Paleta LUME */
   --lume-verde: #14392b;
@@ -39,7 +34,7 @@
 
 /* ---------- Base ---------- */
 /* Sem rolagem horizontal. No body usamos "clip" (e não "hidden") para ele não virar
-   contêiner de rolagem — senão position: sticky deixa de funcionar nas páginas. */
+   contêiner de rolagem; senão position: sticky deixa de funcionar nas páginas. */
 html {
   overflow-x: hidden;
 }
@@ -586,7 +581,7 @@ a.card-lume:hover {
 }
 
 /* =====================================================================
-   PÁGINA INICIAL (landing) — prefixo .home-
+   PÁGINA INICIAL (.home-)
    ===================================================================== */
 .home {
   --home-sombra: 0 1px 2px rgba(20, 57, 43, 0.04), 0 4px 12px rgba(20, 57, 43, 0.05), 0 18px 40px rgba(20, 57, 43, 0.08);
@@ -720,7 +715,7 @@ a.card-lume:hover {
   z-index: 1;
 }
 
-/* ---------- 2. Hero ---------- */
+/* ---------- Hero ---------- */
 .home-hero {
   position: relative;
   overflow: hidden;
@@ -1168,7 +1163,7 @@ a.card-lume:hover {
   }
 }
 
-/* ---------- 4. Diferenciais ---------- */
+/* ---------- Diferenciais ---------- */
 .home-diferencial {
   display: flex;
   flex-direction: column;
@@ -1283,70 +1278,353 @@ a.card-lume:hover {
   box-shadow: 0 0 0 4px #fff, 0 0 0 6px rgba(20, 57, 43, 0.85);
 }
 
-/* ---------- 5. Demonstração do kit ---------- */
-.home-kit {
-  display: grid;
-  gap: 0.9rem;
+/* ---------- Explore a loja ---------- */
+.explore-busca {
+  position: relative;
 }
 
-.home-kit-grupo {
-  padding: 1rem 1.1rem;
+.explore-busca-icone {
+  position: absolute;
+  top: 50%;
+  left: 1.15rem;
+  z-index: 1;
+  transform: translateY(-50%);
+  font-size: 1.15rem;
+  color: var(--lume-verde);
+  pointer-events: none;
+}
+
+.explore-busca-input {
+  width: 100%;
+  min-height: 56px;
+  padding: 0 1.1rem 0 3rem;
+  font-size: 1.05rem;
+  color: var(--lume-texto);
+  background: #fff;
+  border: 2px solid var(--lume-borda);
+  border-radius: 999px;
+  box-shadow: var(--home-sombra);
+  transition: border-color 0.2s ease;
+}
+
+.explore-busca-input:focus {
+  border-color: var(--lume-verde);
+}
+
+.explore-busca-input::placeholder {
+  color: #6b7671;
+}
+
+.explore-sugestoes {
+  position: absolute;
+  top: calc(100% + 0.4rem);
+  right: 0;
+  left: 0;
+  z-index: 20;
+  max-height: min(22rem, 60vh);
+  margin: 0;
+  padding: 0.35rem;
+  overflow-y: auto;
   background: #fff;
   border: 1px solid var(--lume-borda);
   border-radius: 1.1rem;
+  box-shadow: var(--lume-sombra-hover);
 }
 
-.home-kit-grupo-topo {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  margin-bottom: 0.35rem;
-}
-
-.home-kit-grupo-qtd {
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: var(--lume-texto-apoio);
-}
-
-.home-kit-item {
+.explore-opcao {
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  padding-block: 0.6rem;
+  min-height: var(--lume-altura-toque);
+  padding: 0.45rem 0.65rem;
+  cursor: pointer;
+  border-radius: 0.8rem;
 }
 
-.home-kit-item + .home-kit-item {
-  border-top: 1px dashed var(--lume-borda);
+.explore-opcao:hover,
+.explore-opcao[aria-selected="true"] {
+  background: var(--lume-verde-claro);
 }
 
-.home-kit-item-texto {
+.explore-opcao[aria-selected="true"] {
+  box-shadow: inset 3px 0 0 var(--lume-amarelo);
+}
+
+.explore-opcao-nome {
   flex: 1 1 auto;
   min-width: 0;
-}
-
-.home-kit-item-texto strong {
-  display: block;
-  font-size: 0.95rem;
+  font-weight: 600;
   color: var(--lume-texto);
 }
 
-.home-kit-item-texto span {
-  display: block;
-  font-size: 0.85rem;
-  line-height: 1.4;
-  color: var(--lume-texto-apoio);
-}
-
-.home-kit-item-local {
+.explore-opcao-corredor {
   flex: 0 0 auto;
-  padding: 0.3rem 0.6rem;
+  padding: 0.25rem 0.6rem;
   font-size: 0.75rem;
   font-weight: 700;
   white-space: nowrap;
   color: var(--lume-verde);
   background: var(--lume-verde-claro);
   border-radius: 999px;
+}
+
+.explore-opcao[aria-selected="true"] .explore-opcao-corredor {
+  background: #fff;
+}
+
+.explore-vazio {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-top: 0.9rem;
+  padding: 0.9rem 1.1rem;
+  color: var(--lume-texto-apoio);
+  background: var(--lume-fundo);
+  border-radius: 1rem;
+}
+
+.explore-vazio .bi {
+  margin-top: 0.1rem;
+  color: var(--lume-verde);
+}
+
+.explore-vazio p {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.explore-vazio a {
+  font-weight: 700;
+}
+
+.explore-painel {
+  margin-top: 1.5rem;
+}
+
+.explore-painel-titulo {
+  margin-bottom: 0.75rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--lume-texto-apoio);
+}
+
+.explore-setores {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.explore-setor-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  width: 100%;
+  min-height: var(--lume-altura-toque);
+  padding: 0.75rem 1rem;
+  text-align: left;
+  color: inherit;
+  background: #fff;
+  border: 1px solid var(--lume-borda);
+  border-radius: 1.1rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.explore-setor-btn:hover {
+  border-color: var(--lume-verde);
+  box-shadow: var(--home-sombra);
+}
+
+.explore-setor-btn[aria-pressed="true"] {
+  background: #fdf8e6;
+  border-color: var(--lume-amarelo);
+  box-shadow: inset 4px 0 0 var(--lume-amarelo);
+}
+
+.explore-setor-texto {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.explore-setor-texto strong {
+  display: block;
+  color: var(--lume-texto);
+}
+
+.explore-setor-texto span,
+.explore-setor-qtd {
+  font-size: 0.85rem;
+  color: var(--lume-texto-apoio);
+}
+
+.explore-setor-qtd {
+  flex: 0 0 auto;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.explore-resultado {
+  padding: clamp(1.1rem, 3vw, 1.5rem);
+  background: #fff;
+  border: 1px solid var(--lume-borda);
+  border-radius: 1.5rem;
+  box-shadow: var(--home-sombra);
+}
+
+.explore-resultado-topo {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.explore-resultado-texto {
+  min-width: 0;
+}
+
+.explore-resultado-cat {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--lume-verde-hover);
+}
+
+.explore-resultado-nome {
+  margin: 0.15rem 0 0.35rem;
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+
+.explore-resultado-nome:focus {
+  outline: none;
+}
+
+.explore-resultado-local {
+  margin: 0;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--lume-texto);
+}
+
+.explore-resultado-local .bi {
+  color: var(--lume-amarelo-hover);
+}
+
+.explore-alerta {
+  display: flex;
+  gap: 0.7rem;
+  margin-top: 1rem;
+  padding: 0.85rem 1rem;
+  line-height: 1.45;
+  background: #fff4e5;
+  border: 1px solid #f5cf8f;
+  border-radius: 1rem;
+}
+
+.explore-alerta > .bi {
+  color: #b45309;
+}
+
+.explore-alerta strong,
+.explore-alerta span,
+.explore-alerta small {
+  display: block;
+}
+
+.explore-alerta small {
+  color: var(--lume-texto-apoio);
+}
+
+.explore-resultado-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1.25rem;
+}
+
+.explore-resultado-acoes .btn {
+  flex: 1 1 10rem;
+}
+
+.explore-link {
+  padding: 0;
+  font-weight: 700;
+  text-align: left;
+  color: var(--lume-verde);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  background: none;
+  border: 0;
+}
+
+.explore-link:hover {
+  color: var(--lume-verde-hover);
+}
+
+.explore-voltar {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: var(--lume-altura-toque);
+  margin-top: 0.5rem;
+  text-decoration: none;
+}
+
+.explore-mapa {
+  margin-bottom: 1rem;
+}
+
+.explore-setor {
+  margin-bottom: 1.25rem;
+  padding: 0.9rem 1rem;
+  background: #fff;
+  border: 1px solid var(--lume-borda);
+  border-radius: 1.1rem;
+}
+
+.explore-setor-titulo {
+  margin-bottom: 0.65rem;
+  font-size: 0.95rem;
+  color: var(--lume-texto-apoio);
+}
+
+.explore-setor-titulo strong {
+  color: var(--lume-texto);
+}
+
+.explore-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.explore-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  max-width: 100%;
+  min-height: 40px;
+  padding: 0.35rem 0.85rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-align: left;
+  color: var(--lume-verde);
+  background: var(--lume-verde-claro);
+  border: 1px solid transparent;
+  border-radius: 999px;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.explore-chip:hover {
+  border-color: var(--lume-verde);
+}
+
+.explore-chip[aria-pressed="true"] {
+  color: var(--lume-verde);
+  background: var(--lume-amarelo);
 }
 
 .home-mapa-card {
@@ -1383,7 +1661,7 @@ a.card-lume:hover {
   height: auto;
 }
 
-/* ---------- 3. Problemas comuns ---------- */
+/* ---------- Problemas comuns ---------- */
 .home-problema {
   display: flex;
   flex-direction: column;
@@ -1440,7 +1718,7 @@ a.card-lume:hover {
   }
 }
 
-/* ---------- 6. Dúvidas ---------- */
+/* ---------- Dúvidas ---------- */
 .home-faq {
   --bs-accordion-border-width: 0;
   --bs-accordion-bg: #fff;
@@ -1483,7 +1761,7 @@ a.card-lume:hover {
   color: var(--lume-texto-apoio);
 }
 
-/* ---------- 7. Rodapé ---------- */
+/* ---------- Rodapé da página inicial ---------- */
 .home-footer {
   padding: clamp(3rem, 7vw, 4.5rem) 0 1.5rem;
   color: rgba(255, 255, 255, 0.8);
@@ -1540,8 +1818,7 @@ a.card-lume:hover {
   border-top: 1px solid rgba(255, 255, 255, 0.12);
 }
 /* =====================================================================
-   HEADER GLOBAL (renderHeader) — igual em todas as páginas
-   Celular: [voltar] · logo · Começar + menu.  Desktop: [voltar] logo · links · Começar.
+   CABEÇALHO (renderHeader)
    ===================================================================== */
 .lume-header-barra {
   display: grid;
@@ -1701,7 +1978,7 @@ a.card-lume:hover {
     display: none;
   }
 
-  /* desktop: sem voltar no header — o logo fica na mesma posição da index */
+  /* desktop: sem voltar no header, para o logo ficar na mesma posição da index */
   .lume-header-esquerda {
     display: none;
   }
@@ -1865,7 +2142,7 @@ a.card-lume:hover {
   margin-left: auto;
 }
 
-/* "Descrever problema" → "Buscar" em telas < 576px (aria-label mantém o nome completo) */
+/* abaixo de 576px o botão mostra só "Buscar"; o aria-label mantém o nome completo */
 .lume-comecar-curto {
   display: none;
 }
@@ -1934,7 +2211,7 @@ a.card-lume:hover {
 }
 
 /* =====================================================================
-   JORNADA (renderJornada) — 1 Descreva · 2 Receba o kit · 3 Encontre
+   ETAPAS DO ATENDIMENTO (renderJornada)
    ===================================================================== */
 .lume-jornada {
   display: flex;
@@ -2023,7 +2300,7 @@ a.card-lume:hover {
 }
 
 /* =====================================================================
-   BUSCAR ("Tenho um problema") — prefixo .busca-
+   BUSCAR (.busca-)
    ===================================================================== */
 .busca {
   position: relative;
@@ -2292,7 +2569,7 @@ a.card-lume:hover {
   }
 }
 
-/* ---------- Painel "O LUME está entendendo…" ---------- */
+/* ---------- Painel "O LUME está entendendo" ---------- */
 .busca-painel {
   margin-top: 1rem;
   padding: 1.1rem 1.15rem;
@@ -2660,7 +2937,7 @@ a.card-lume:hover {
   font-family: "bootstrap-icons";
 }
 
-/* Chips — celular: uma fileira com rolagem horizontal e fade nas bordas */
+/* Chips no celular: uma fileira com rolagem horizontal */
 .busca-chips-wrap {
   --fade-antes: 0px;
   --fade-depois: 0px;
@@ -2710,8 +2987,7 @@ a.card-lume:hover {
   }
 }
 
-/* Chips — tablet/desktop: largura automática quebrando em linhas; o texto nunca quebra,
-   então todos têm uma linha só e a mesma altura */
+/* Chips no tablet e desktop: quebram em linhas, sem quebrar o texto de cada chip */
 @media (min-width: 768px) {
   .busca-chips-wrap {
     margin-inline: 0;
@@ -2790,7 +3066,7 @@ a.card-lume:hover {
 }
 
 /* =====================================================================
-   RESULTADOS ("Receba o kit") — prefixo .res-
+   RESULTADOS (.res-)
    ===================================================================== */
 .res {
   padding-top: clamp(1.25rem, 4vw, 2rem);
@@ -3639,7 +3915,7 @@ a.card-lume:hover {
 }
 
 /* =====================================================================
-   KIT INTELIGENTE — prefixo .kit-
+   KIT (.kit-)
    ===================================================================== */
 .kit {
   padding-top: clamp(1.25rem, 4vw, 2rem);
@@ -3653,7 +3929,7 @@ a.card-lume:hover {
   margin-bottom: clamp(1.25rem, 3vw, 2rem);
 }
 
-/* Layout: celular = cabeçalho → rota (recolhível) → lista; desktop = 7/5 com a rota fixa à direita */
+/* No desktop a rota fica fixa à direita; no celular ela é recolhível e vem antes da lista */
 .kit-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -4688,6 +4964,22 @@ a.card-lume:hover {
   gap: 0.6rem;
 }
 
+/* ---------- Sem conexão com a API (todas as páginas; ver components.js) ---------- */
+body.lume-sem-conexao main > :not(.sem-conexao),
+body.lume-sem-conexao .prod-barra,
+body.lume-sem-conexao .kit-toasts {
+  display: none !important;
+}
+
+.sem-conexao {
+  padding-top: 3rem;
+  padding-bottom: 4rem;
+}
+
+.sem-conexao .kit-vazio-titulo:focus {
+  outline: none;
+}
+
 /* ---------- Calculadora de tinta ---------- */
 .kit-tinta {
   margin-top: 1.25rem;
@@ -4743,7 +5035,7 @@ a.card-lume:hover {
 }
 
 /* =====================================================================
-   MAPA DA LOJA — componente renderStoreMap e página mapa.html (.mapa-)
+   MAPA DA LOJA: renderStoreMap e mapa.html (.mapa-)
    ===================================================================== */
 
 /* ---------- Componente (SVG) ---------- */
@@ -5504,7 +5796,7 @@ a.card-lume:hover {
 }
 
 /* =====================================================================
-   KITS PRONTOS (solucoes.html) — prefixo .sol-
+   KITS PRONTOS (.sol-)
    ===================================================================== */
 .sol {
   padding-block: clamp(1.25rem, 4vw, 2rem) clamp(2.5rem, 6vw, 4rem);
@@ -5817,9 +6109,7 @@ a.card-lume:hover {
 }
 
 /* =====================================================================
-   LINHA DE CONTEXTO (renderBreadcrumb + renderVoltar)
-   Tablet/desktop: "‹ Voltar ao …" à esquerda e a trilha à direita.
-   Celular: só a trilha (o header já tem o chevron).
+   VOLTAR E TRILHA (renderBreadcrumb, renderVoltar)
    ===================================================================== */
 .lume-contexto {
   display: flex;
@@ -5921,8 +6211,7 @@ a.card-lume:hover {
 }
 
 /* =====================================================================
-   PRODUTO (produto.html) — prefixo .prod-
-   Desktop: visual (5) | informações (7). Celular: uma coluna + barra fixa.
+   PRODUTO (.prod-)
    ===================================================================== */
 .prod {
   padding-top: clamp(1.25rem, 4vw, 2rem);
@@ -8422,7 +8711,7 @@ a.card-lume:hover {
    Fica no fim do arquivo para valer sobre as regras de cada página.
    ===================================================================== */
 @media (max-width: 575.98px) {
-  /* Escala tudo que usa rem em ~94% (16px → 15px): textos, botões e espaçamentos. */
+  /* Reduz tudo que usa rem para ~94% (15px). */
   html {
     font-size: 93.75%;
   }

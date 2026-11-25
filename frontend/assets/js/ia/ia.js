@@ -1,17 +1,9 @@
 /**
- * IA DO LUME — entende a frase do cliente e decide qual problema ele quer resolver.
+ * IA do LUME: recebe a frase do cliente e decide qual problema ele quer resolver.
  *
- * Fluxo de entender("tornera pingando na cozinha"):
- *   1. Pré-processamento   tokeniza e normaliza                 → tornera, pingando, na, cozinha
- *   2. Corretor            Levenshtein contra o vocabulário     → torneira, pingando, na, cozinha
- *   3. Radicais            tira stopwords e radicaliza          → torneir, ping, coz
- *   4. Classificação       Naive Bayes + TF-IDF (modo completo) → Torneira 0,9 · Pintar 0,03 …
- *   5. Decisão             confiante / duvida / nao_reconhecido
- *   6. Entidades           cômodo, superfície e área            → Cozinha
- *   7. Explicação          palavras que mais pesaram            → torneira, pingando
- *
- * Os módulos de IA NUNCA buscam dados: recebem as frases de treino prontas (do JSON na Vercel ou
- * da API Java/Oracle na versão integrada) e treinam uma única vez, com o modelo guardado em memória.
+ * Etapas: tokenização, correção ortográfica, radicais, classificação (Naive Bayes + TF-IDF),
+ * decisão, extração de entidades (cômodo, superfície, área) e explicação.
+ * O treino usa as frases de GET /api/intencoes e é feito uma vez só, em memória.
  */
 import { CONFIG } from "../config.js";
 import { tokenizar, radical, ehInformativa, radicaisDaFrase, STOPWORDS } from "./preprocessamento.js";
@@ -20,49 +12,34 @@ import { treinarTfIdf } from "./vetorizador.js";
 import { treinarNaiveBayes, softmaxLog } from "./classificador.js";
 import { extrairEntidades } from "./entidades.js";
 
-/** problemaId reservado para frases que não são problemas de casa ("que horas fecha?"). */
+/** Classe das frases que não são problemas de casa ("que horas fecha?"). */
 export const FORA_DO_ESCOPO = 0;
 
-/* ---- Modo "completo": quanto cada técnica vale na nota final (os pesos somam 1) ---- */
-const PESO_BAYES = 0.6; // Naive Bayes: bom em juntar a evidência de várias palavras
-const PESO_TFIDF = 0.4; // TF-IDF: bom em medir o quanto a frase "se parece" com os exemplos
-/**
- * Temperatura que transforma as similaridades (0 a 1) em probabilidades. Quanto menor, mais a
- * intenção mais parecida "ganha"; quanto maior, mais as probabilidades ficam divididas.
- */
+// Modo completo: peso de cada técnica na nota final.
+const PESO_BAYES = 0.6;
+const PESO_TFIDF = 0.4;
+// Quanto menor a temperatura, mais a intenção mais parecida se destaca das outras.
 const TEMPERATURA_TFIDF = 0.15;
 
-/* ---- Modo "conservador": sem Naive Bayes ---- */
-const PESO_SIMILARIDADE = 0.7; // similaridade de cosseno TF-IDF
-const PESO_PALAVRAS_CHAVE = 0.3; // palavras-chave cadastradas em cada problema
+// Modo conservador: sem Naive Bayes, com as palavras-chave de cada problema.
+const PESO_SIMILARIDADE = 0.7;
+const PESO_PALAVRAS_CHAVE = 0.3;
 const TEMPERATURA_CONSERVADOR = 0.1;
 
-/* ---- Cautela com pouca evidência (os dois modos) ----
- * Uma palavra só ("luz") é pouca informação: a IA "puxa" as probabilidades para a média (todas iguais).
- *   peso da evidência = palavras reconhecidas / (palavras reconhecidas + CAUTELA)
- *   com CAUTELA 0,5: 1 palavra → 67% do resultado do modelo; 3 palavras → 86%.
- * O modo conservador é mais cauteloso (CAUTELA 2: 1 palavra → 33%): prefere perguntar a arriscar,
- * e assim uma palavra solta como "luz" continua virando dúvida mesmo com o limiar de 45%.
- */
+// Com poucas palavras reconhecidas, o resultado é puxado para a média:
+// peso = reconhecidas / (reconhecidas + CAUTELA). Com 0,5, uma palavra vale 67%; com 2, vale 33%.
 const CAUTELA = { completo: 0.5, conservador: 2 };
 
-/* ---- Regras de decisão ----
- * Com 6 intenções (5 problemas + "fora do escopo"), a probabilidade se distribui entre todas: mesmo uma
- * frase clara raramente passa de 80%, e o acaso fica em ~17% (1/6). Por isso "confiante" pede 45% e
- * 15 pontos de vantagem — não 55% e 20 —, para a IA perguntar menos em frases claras. Esses valores
- * foram validados num teste de acurácia com 30 frases novas, fora do treino, sem gerar
- * "confiante" em nenhuma resposta errada; frases vagas como "luz" e "parede" continuam virando dúvida.
- */
-const LIMIAR_CONFIANTE = 0.45; // a 1ª hipótese precisa de pelo menos 45%…
-const MARGEM_CONFIANTE = 0.15; // …e 15 pontos de vantagem sobre a 2ª
-const LIMIAR_MINIMO = 0.3; // abaixo de 30%, não reconhecemos o problema
+// Com 6 classes o acaso fica em ~17% e frases claras raramente passam de 80%.
+// Esses limiares foram ajustados num teste com 30 frases fora do treino, sem nenhum
+// "confiante" errado; frases vagas como "luz" e "parede" continuam virando dúvida.
+const LIMIAR_CONFIANTE = 0.45;
+const MARGEM_CONFIANTE = 0.15; // vantagem mínima da 1ª hipótese sobre a 2ª
+const LIMIAR_MINIMO = 0.3;
 const MAX_HIPOTESES = 3;
 const MAX_PALAVRAS_EXPLICACAO = 4;
 
-/* ------------------------------------------------------------------ */
-/* Treino (uma vez por conjunto de frases)                              */
-/* ------------------------------------------------------------------ */
-const modelos = new WeakMap(); // array de intenções → modelo treinado (cache em memória)
+const modelos = new WeakMap();
 
 function treinar(intencoes) {
   if (modelos.has(intencoes)) return modelos.get(intencoes);
@@ -73,7 +50,7 @@ function treinar(intencoes) {
     .filter((d) => d.radicais.length);
   if (!documentos.length) throw new Error("Sem frases de treino válidas.");
 
-  // Vocabulário do corretor: palavras normalizadas do treino (com frequência) e como foram escritas.
+  // Vocabulário do corretor, com a frequência de cada palavra e a forma como foi escrita.
   const vocabulario = new Map([...STOPWORDS].map((s) => [s, 0]));
   const formaEscrita = new Map();
   for (const { frase } of intencoes) {
@@ -94,12 +71,8 @@ function treinar(intencoes) {
   return modelo;
 }
 
-/* ------------------------------------------------------------------ */
-/* Palavras-chave dos problemas (modo conservador)                      */
-/* ------------------------------------------------------------------ */
 const indicesPalavrasChave = new WeakMap();
 
-/** Cada palavra-chave vira uma lista de radicais ("torneira pingando" → ["torneir", "ping"]). */
 function indicePalavrasChave(problemas) {
   if (!Array.isArray(problemas)) return new Map();
   if (!indicesPalavrasChave.has(problemas)) {
@@ -111,7 +84,7 @@ function indicePalavrasChave(problemas) {
   return indicesPalavrasChave.get(problemas);
 }
 
-/** 0 = nenhuma palavra-chave; 0,5 = uma; 0,67 = duas… (cresce, mas nunca passa de 1). */
+/** 0 sem palavra-chave, 0,5 com uma, 0,67 com duas, e assim por diante (nunca chega a 1). */
 function pontuarPalavrasChave(radicais, problemas, classes) {
   const presentes = new Set(radicais);
   const indice = indicePalavrasChave(problemas);
@@ -124,17 +97,12 @@ function pontuarPalavrasChave(radicais, problemas, classes) {
   );
 }
 
-/* ------------------------------------------------------------------ */
-/* Classificação nos dois modos                                         */
-/* ------------------------------------------------------------------ */
-/** Similaridades → probabilidades (softmax com temperatura). */
 const similaridadesParaProbabilidades = (notas, temperatura) =>
   softmaxLog(new Map([...notas].map(([classe, nota]) => [classe, nota / temperatura])));
 
 function classificarCompleto(modelo, radicais) {
   const pBayes = modelo.bayes.probabilidades(radicais);
   const pTfIdf = similaridadesParaProbabilidades(modelo.tfidf.similaridades(radicais), TEMPERATURA_TFIDF);
-  // Média ponderada de duas distribuições que já somam 1 → o resultado também soma 1.
   return new Map(modelo.classes.map((c) => [c, PESO_BAYES * pBayes.get(c) + PESO_TFIDF * pTfIdf.get(c)]));
 }
 
@@ -147,7 +115,6 @@ function classificarConservador(modelo, radicais, problemas) {
   return similaridadesParaProbabilidades(notas, TEMPERATURA_CONSERVADOR);
 }
 
-/** Mistura com a distribuição uniforme, proporcional à quantidade de palavras reconhecidas. */
 function aplicarCautela(p, modelo, radicais, cautela) {
   const reconhecidas = new Set(radicais.filter((r) => modelo.tfidf.idf.has(r))).size;
   const pesoEvidencia = reconhecidas / (reconhecidas + cautela);
@@ -155,42 +122,27 @@ function aplicarCautela(p, modelo, radicais, cautela) {
   return new Map([...p].map(([c, v]) => [c, pesoEvidencia * v + (1 - pesoEvidencia) * uniforme]));
 }
 
-/** Garante que as probabilidades somem exatamente 1. */
 function normalizarDistribuicao(p) {
   const soma = [...p.values()].reduce((a, b) => a + b, 0) || 1;
   return new Map([...p].map(([c, v]) => [c, v / soma]));
 }
 
-/* ------------------------------------------------------------------ */
-/* API pública                                                          */
-/* ------------------------------------------------------------------ */
-
 /**
- * @param {string} texto  o que o cliente escreveu
- * @param {Array<{ id, problemaId, frase }>} intencoes  frases de treino (JSON ou API)
- * @param {{ problemas?: object[], modo?: "completo"|"conservador" }} [opcoes]
- *   problemas: usados pelas palavras-chave do modo conservador
- * @returns {{
- *   textoOriginal: string, textoCorrigido: string, correcoes: Array<{ de: string, para: string }>,
- *   hipoteses: Array<{ problemaId: number, probabilidade: number }>,
- *   decisao: "confiante"|"duvida"|"nao_reconhecido",
- *   entidades: { comodo: string|null, superficie: string|null, areaM2: number|null, medidaLinearM: number|null },
- *   explicacao: string[], modo: string, probabilidadeForaDoEscopo: number
- * }}
+ * Interpreta o texto do cliente.
+ * Retorna textoOriginal, textoCorrigido, correcoes, hipoteses (até 3, com problemaId e probabilidade),
+ * decisao ("confiante", "duvida" ou "nao_reconhecido"), entidades, explicacao, modo e
+ * probabilidadeForaDoEscopo.
  */
 export function entender(texto, intencoes, { problemas = null, modo = CONFIG.IA_MODO } = {}) {
   const modelo = treinar(intencoes);
   const modoUsado = modo === "conservador" ? "conservador" : "completo";
   const textoOriginal = String(texto ?? "").trim();
 
-  // 1–2. Tokens e correção ortográfica
   const { tokens, correcoes } = corrigirTokens(tokenizar(textoOriginal), modelo.vocabulario, modelo.formaEscrita);
 
-  // 3. Radicais das palavras que carregam significado
   const informativos = tokens.filter((t) => ehInformativa(t.normalizada)).map((t) => ({ ...t, radical: radical(t.normalizada) }));
   const radicais = informativos.map((t) => t.radical);
 
-  // 4. Probabilidade de cada intenção (inclusive "fora do escopo")
   const bruta =
     modoUsado === "completo" ? classificarCompleto(modelo, radicais) : classificarConservador(modelo, radicais, problemas);
   const p = normalizarDistribuicao(aplicarCautela(bruta, modelo, radicais, CAUTELA[modoUsado]));
@@ -200,14 +152,13 @@ export function entender(texto, intencoes, { problemas = null, modo = CONFIG.IA_
     .slice(0, MAX_HIPOTESES)
     .map(([problemaId, probabilidade]) => ({ problemaId, probabilidade }));
 
-  // 5. Decisão
   const [primeira, segunda] = hipoteses;
   let decisao;
   if (!primeira || ordem[0][0] === FORA_DO_ESCOPO || primeira.probabilidade < LIMIAR_MINIMO) decisao = "nao_reconhecido";
   else if (primeira.probabilidade >= LIMIAR_CONFIANTE && primeira.probabilidade - (segunda?.probabilidade ?? 0) >= MARGEM_CONFIANTE) decisao = "confiante";
-  else decisao = "duvida"; // as duas primeiras estão próximas, ou a primeira não tem força suficiente
+  else decisao = "duvida";
 
-  // 7. Palavras que mais puxaram para a hipótese principal
+  // Explicação: as palavras que mais pesaram a favor da hipótese principal.
   let explicacao = [];
   if (primeira && radicais.length) {
     const pesos =
@@ -229,14 +180,13 @@ export function entender(texto, intencoes, { problemas = null, modo = CONFIG.IA_
     correcoes,
     hipoteses,
     decisao,
-    entidades: extrairEntidades(textoOriginal), // 6.
+    entidades: extrairEntidades(textoOriginal),
     explicacao,
     modo: modoUsado,
     probabilidadeForaDoEscopo: p.get(FORA_DO_ESCOPO) ?? 0,
   };
 }
 
-/** Probabilidade → nível em palavras (a interface nunca mostra porcentagem com casas decimais). */
 export function nivelConfianca(probabilidade) {
   if (probabilidade >= 0.75) return { nivel: "alta", texto: "Confiança alta" };
   if (probabilidade >= 0.5) return { nivel: "media", texto: "Confiança média" };

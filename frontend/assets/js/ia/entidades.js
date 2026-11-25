@@ -1,18 +1,6 @@
-/**
- * EXTRAÇÃO DE ENTIDADES — encontra no texto informações concretas que completam a intenção:
- * ONDE (cômodo), EM QUÊ (superfície) e QUANTO (medidas → área em m²).
- *
- * Técnica: EXPRESSÕES REGULARES (regex), que descrevem padrões de texto.
- *   \b         = borda de palavra (assim "sala" não casa dentro de "salada")
- *   s?         = "s" opcional (singular ou plural)
- *   (\d+)      = um ou mais dígitos, capturados para usar depois
- *   (?:x|por)  = "x" ou "por", sem capturar
- */
+/** Extrai do texto o cômodo, a superfície e as medidas (área em m²) usando expressões regulares. */
 
-/**
- * Normalização LEVE: minúsculas e sem acentos, mas mantendo vírgula e ponto (para "2,5")
- * e trocando "²" por "2" (para "12 m²"). A normalização da IA apagaria esses sinais.
- */
+// Diferente da normalização da IA: mantém vírgula e ponto ("2,5") e troca "²" por "2" ("12 m²").
 function normalizarParaEntidades(texto) {
   return String(texto ?? "")
     .toLowerCase()
@@ -41,7 +29,6 @@ const SUPERFICIES = [
   { nome: "Metal", padrao: /\b(metal|metais|ferro|grades?|portao)\b/ },
 ];
 
-/** Entre vários padrões, o que aparece PRIMEIRO no texto. */
 function primeiroEncontrado(texto, lista) {
   let melhor = null;
   for (const { nome, padrao } of lista) {
@@ -51,23 +38,20 @@ function primeiroEncontrado(texto, lista) {
   return melhor?.nome ?? null;
 }
 
-const NUMERO = String.raw`(\d+(?:[.,]\d+)?)`; // 3 · 2,5 · 2.5
-const UNIDADE = String.raw`(?:\s*(?:m|mt|mts|metros?)\b)?`; // unidade opcional depois do número
+const NUMERO = String.raw`(\d+(?:[.,]\d+)?)`;
+const UNIDADE = String.raw`(?:\s*(?:m|mt|mts|metros?)\b)?`;
 
-/** "3x4", "3 por 4", "2,5 x 3 m" → duas dimensões */
+// "3x4", "3 por 4", "2,5 x 3 m"
 const PADRAO_DIMENSOES = new RegExp(`${NUMERO}${UNIDADE}\\s*(?:x|por)\\s*${NUMERO}${UNIDADE}`);
-/** "12 m2", "12m2", "12 metros quadrados" → área direta */
+// "12 m2", "12 metros quadrados"
 const PADRAO_AREA = new RegExp(`${NUMERO}\\s*(?:m\\s?2|metros? quadrados?)\\b`);
-/** "3 metros", "3m" → medida linear (sozinha não dá área) */
+// "3 metros": medida linear, sozinha não dá a área
 const PADRAO_LINEAR = new RegExp(`${NUMERO}\\s*(?:m|mt|mts|metros?)\\b(?!\\s*(?:2|quadrad))`);
 
 const paraNumero = (texto) => Number(texto.replace(",", "."));
 const arredondar = (n) => Math.round(n * 100) / 100;
 const plausivel = (area) => Number.isFinite(area) && area > 0 && area <= 1000;
 
-/**
- * @returns {{ comodo: string|null, superficie: string|null, areaM2: number|null, medidaLinearM: number|null }}
- */
 export function extrairEntidades(texto) {
   const t = normalizarParaEntidades(texto);
   let areaM2 = null;
@@ -76,7 +60,7 @@ export function extrairEntidades(texto) {
   const dimensoes = PADRAO_DIMENSOES.exec(t);
   const area = PADRAO_AREA.exec(t);
   if (dimensoes) {
-    const calculada = paraNumero(dimensoes[1]) * paraNumero(dimensoes[2]); // área = largura × altura
+    const calculada = paraNumero(dimensoes[1]) * paraNumero(dimensoes[2]);
     if (plausivel(calculada)) areaM2 = arredondar(calculada);
   } else if (area) {
     const direta = paraNumero(area[1]);

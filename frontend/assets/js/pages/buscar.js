@@ -1,4 +1,4 @@
-// Página: buscar.html — "Tenho um problema": o cliente descreve o que precisa resolver.
+// buscar.html: o cliente descreve o problema que quer resolver.
 import { getProblemas, buscar } from "../data.js";
 import { nivelConfianca as nivelPorPontos } from "../search.js";
 import { nivelConfianca as nivelPorProbabilidade } from "../ia/ia.js";
@@ -35,10 +35,8 @@ const botao = document.getElementById("busca-enviar");
 const textoBotao = botao.querySelector(".busca-enviar-texto");
 const carregando = botao.querySelector(".busca-enviar-carregando");
 
-/** Remove espaços extras (inclusive quebras de linha) do texto digitado. */
 const limparTexto = (texto) => String(texto ?? "").replace(/\s+/g, " ").trim();
 
-/** Problemas com itens completos, carregados uma vez (para o painel ao vivo e as sugestões). */
 let problemas = [];
 
 function ajustarAltura() {
@@ -77,7 +75,7 @@ campo.addEventListener("input", () => {
   temporizadorPainel = setTimeout(atualizarPainel, 300);
 });
 
-// Enter envia; Shift+Enter quebra a linha (ignora Enter durante composição de acentos/IME).
+// Enter envia e Shift+Enter quebra a linha. Ignora o Enter durante a composição de acentos.
 campo.addEventListener("keydown", (evento) => {
   if (evento.key === "Enter" && !evento.shiftKey && !evento.isComposing) {
     evento.preventDefault();
@@ -126,7 +124,6 @@ window.addEventListener("pageshow", () => {
   renderRecentes();
 });
 
-/** Preenche o campo com o texto do atalho e envia. */
 function usarAtalho(texto) {
   if (botao.disabled) return;
   preencher(texto);
@@ -147,7 +144,7 @@ campo.addEventListener("focus", () => setTimeout(manterBotaoVisivel, 300));
 const painel = document.getElementById("busca-painel");
 const statusPainel = document.getElementById("busca-painel-status");
 
-/** Até 3 itens do kit, priorizando um de cada papel (principal, ferramenta, complementar…). */
+// Até 3 itens do kit, de preferência um de cada tipo.
 function previaKit(problema) {
   const itens = problema.itens ?? [];
   const escolhidos = ORDEM_PREVIA.map((tipo) => itens.find((i) => i.tipo === tipo)).filter(Boolean);
@@ -167,7 +164,6 @@ function definirEstado(estado, anuncio = "") {
   }
 }
 
-/** Linha opcional do painel: some quando não há conteúdo. */
 function linha(id, html) {
   const el = document.getElementById(id);
   el.innerHTML = html;
@@ -180,7 +176,7 @@ async function atualizarPainel() {
   clearTimeout(temporizadorPainel);
   const texto = limparTexto(campo.value);
   if (!texto) return definirEstado("inicial");
-  if (!problemas.length) return; // dados ainda carregando
+  if (!problemas.length) return;
 
   const minhaConsulta = ++consultaAtual;
   const resultado = await buscar(texto);
@@ -192,7 +188,7 @@ async function atualizarPainel() {
   const confianca = ia ? nivelPorProbabilidade(resultado.pontuacao) : nivelPorPontos(resultado.pontuacao);
   const duvida = ia?.decisao === "duvida";
 
-  // O que a IA viu: alternativa (na dúvida), correções e as palavras que mais pesaram.
+  // Alternativa (na dúvida), correções e palavras que mais pesaram.
   const segunda = duvida ? problemas.find((p) => p.id === ia.hipoteses[1]?.problemaId) : null;
   linha("busca-alternativa", segunda ? `<i class="bi bi-signpost-split" aria-hidden="true"></i><span>Ou será: <strong>${escapeHTML(segunda.titulo)}</strong>?</span>` : "");
   linha(
@@ -269,7 +265,7 @@ document.querySelectorAll("[data-exemplo]").forEach((exemplo) =>
   exemplo.addEventListener("click", () => usarAtalho(exemplo.textContent)),
 );
 
-/** Fade nas bordas da fileira de chips (celular) só onde ainda há conteúdo para rolar. */
+// Esmaece as bordas da fileira de chips só onde ainda há conteúdo para rolar.
 function atualizarFadeChips() {
   const wrap = document.getElementById("busca-chips-wrap");
   const trilho = document.getElementById("busca-sugestoes");
@@ -299,7 +295,7 @@ async function carregarSugestoes() {
     alvo.addEventListener("scroll", atualizarFadeChips, { passive: true });
     window.addEventListener("resize", atualizarFadeChips);
     atualizarFadeChips();
-    atualizarPainel(); // caso já haja texto (ex.: chegou com ?q=)
+    atualizarPainel(); // quando a página abre com ?q=
   } catch (erro) {
     console.error("[LUME] Falha ao carregar sugestões.", erro);
     alvo.closest(".busca-secao").hidden = true;
@@ -313,7 +309,7 @@ else {
   atualizarContador();
 }
 
-// Foco automático só em telas ≥768px (no celular abriria o teclado por cima da página).
+// No celular o foco automático abriria o teclado por cima da página.
 if (window.matchMedia("(min-width: 768px)").matches) {
   campo.focus({ preventScroll: true });
   campo.setSelectionRange(campo.value.length, campo.value.length);

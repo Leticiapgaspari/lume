@@ -1,4 +1,4 @@
-// Página: produto.html — detalhes do produto, onde encontrar na loja e, vindo de um kit (?kit=), o item no checklist.
+// produto.html: detalhes do produto e onde encontrar. Com ?kit=, mostra o item no checklist do kit.
 import { getProdutoById, getProdutos, getProblemaById, getProblemas, getSetores } from "../data.js";
 import {
   renderHeader,
@@ -41,7 +41,6 @@ const barra = document.getElementById("prod-barra");
 const urlProduto = (id, manterKit = false) =>
   `produto.html?id=${encodeURIComponent(id)}${manterKit && kitId ? `&kit=${kitId}` : ""}`;
 
-/** ajuda.html com o produto, o setor dele e, vindo de um kit, o problema. */
 const urlChamarVendedor = (produto, problema) => {
   const p = new URLSearchParams({ produto: produto.id });
   if (produto.localizacao?.setorId) p.set("setor", produto.localizacao.setorId);
@@ -51,7 +50,7 @@ const urlChamarVendedor = (produto, problema) => {
 
 const capitalizar = (t) => t.charAt(0).toLocaleUpperCase("pt-BR") + t.slice(1);
 
-/** "Tinta acrílica fosca, 3,6L, rendimento 40m²/demão." → itens da ficha (vírgula seguida de espaço ou ponto e vírgula). */
+// Quebra a descrição em itens da ficha técnica.
 function itensFicha(texto) {
   return String(texto ?? "")
     .split(/\s*;\s*|,\s+/)

@@ -1,6 +1,6 @@
-// Página: resultados.html — "Receba o kit": o que o LUME entendeu e os produtos recomendados.
-// A decisão da IA define o que aparece: "confiante" → kit; "duvida" → o cliente escolhe entre 2 opções;
-// "nao_reconhecido" → sugestões. ?problema=<id> mostra o problema escolhido pelo cliente.
+// resultados.html: o que a IA entendeu e o kit recomendado.
+// Confiante mostra o kit, dúvida pede para o cliente escolher entre 2 opções e não reconhecido
+// mostra sugestões. ?problema= abre direto o problema escolhido.
 import { buscar, getProblemaById, getProblemas, getProdutoById } from "../data.js";
 import { nivelConfianca as nivelPorPontos } from "../search.js";
 import { nivelConfianca as nivelPorProbabilidade } from "../ia/ia.js";
@@ -23,7 +23,6 @@ import {
   INICIO,
 } from "../components.js";
 
-/** "Voltar à busca" (com o texto pesquisado) no chevron do celular e na linha de contexto. */
 const voltarParaBusca = (q) => ({ rotulo: "Voltar à busca", href: `buscar.html?q=${encodeURIComponent(q)}` });
 function trilha(q) {
   return [
@@ -46,9 +45,8 @@ renderJornada(2);
 renderFooter();
 
 const LIMITE = 150;
-/** "Não reconhecido": só sugere hipóteses claramente acima do acaso (6 intenções → ~17% cada). */
+// Só sugere hipóteses acima do acaso (com 6 intenções, ~17% cada).
 const PROBABILIDADE_SUGESTAO = 0.22;
-/** Resultado confiante: outras hipóteses com chance real entram em "Também pode ser". */
 const PROBABILIDADE_TAMBEM_PODE_SER = 0.1;
 const FILTROS = [
   { tipo: "principal", rotulo: "Principal" },
@@ -64,10 +62,8 @@ const barra = document.getElementById("res-barra");
 const limparTexto = (texto) => String(texto ?? "").replace(/\s+/g, " ").trim().slice(0, LIMITE);
 const idValido = (v) => (v != null && /^\d+$/.test(String(v)) ? Number(v) : null);
 
-/** Busca atual: texto e resultado da IA (usados quando o cliente escolhe uma opção). */
 const atual = { q: "", ia: null };
 
-/** Campos da IA guardados em cada sessão (para o retreino futuro). */
 function camposIA(ia) {
   if (!ia) return {};
   return {
@@ -78,7 +74,6 @@ function camposIA(ia) {
   };
 }
 
-/** Link do kit, levando a área detectada (para a calculadora de tinta). */
 function urlKit(problemaId, ia) {
   const area = ia?.entidades?.areaM2;
   return `kit.html?id=${encodeURIComponent(problemaId)}&de=resultados${area ? `&area=${encodeURIComponent(area)}` : ""}`;
@@ -145,7 +140,6 @@ function ligarEdicao() {
   });
 }
 
-/** Refaz a busca nesta página, atualizando a URL sem recarregar. */
 function refazerBusca(q) {
   history.replaceState(null, "", `resultados.html?q=${encodeURIComponent(q)}`);
   atualizarContexto(q);
@@ -160,7 +154,6 @@ function resumoKit(itens) {
   return { qtd: itens.length, setores: setores.size, total };
 }
 
-/** Bloco recolhível "Por que entendi isso": palavras que mais pesaram e correções. */
 function porqueHTML(ia) {
   if (!ia || (!ia.explicacao.length && !ia.correcoes.length)) return "";
   return `
@@ -243,7 +236,6 @@ function produtosHTML(itens, alternativas) {
     </section>`;
 }
 
-/** Card que leva ao resultado de outro problema, mantendo o texto do cliente (?problema=<id>). */
 function opcaoProblemaHTML(p, rotulo) {
   return `
     <a href="resultados.html?q=${encodeURIComponent(atual.q)}&problema=${encodeURIComponent(p.id)}" class="res-talvez-card" data-escolher="${p.id}">
@@ -327,7 +319,6 @@ function renderResultado(q, problema, contexto, alternativas, outros) {
   ligarFiltros();
 }
 
-/** "Só para eu acertar": as duas hipóteses mais prováveis como botões grandes. */
 function renderDuvida(q, ia, problemas) {
   const opcoes = ia.hipoteses
     .slice(0, 2)
@@ -414,15 +405,10 @@ function renderErro() {
 
 let buscaAtual = 0;
 
-/**
- * Mostra o kit de um problema.
- * @param {{ ia: object|null, pontuacao?: number, escolhido?: boolean }} contexto
- */
 async function mostrarProblema(q, problemaId, { ia, pontuacao = 0, escolhido = false }, minhaBusca) {
   const problema = await getProblemaById(problemaId);
   if (!problema) return false;
 
-  // Alternativas dos produtos em falta.
   const idsAlternativas = [
     ...new Set((problema.itens ?? []).filter((i) => !i.produto.disponivel && i.produto.alternativaId).map((i) => i.produto.alternativaId)),
   ];
@@ -452,7 +438,7 @@ async function carregar(q, { escolhidoId = null } = {}) {
 
   try {
     const resultado = await buscar(q);
-    if (minhaBusca !== buscaAtual) return; // uma busca mais nova já começou
+    if (minhaBusca !== buscaAtual) return;
     const ia = resultado?.ia ?? null;
     atual.q = q;
     atual.ia = ia;
@@ -486,10 +472,7 @@ async function carregar(q, { escolhidoId = null } = {}) {
   }
 }
 
-/**
- * O cliente escolheu um problema (card de dúvida ou sugestão). Registra a escolha — ela vira
- * sinal de treino: se for diferente da 1ª hipótese, a IA errou e a frase pode ser reaproveitada.
- */
+// Se o cliente escolhe algo diferente da 1ª hipótese, a IA errou e a frase pode virar treino.
 async function escolher(problemaId) {
   const { q, ia } = atual;
   registrarSessao({

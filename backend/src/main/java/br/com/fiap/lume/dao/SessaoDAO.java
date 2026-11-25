@@ -13,13 +13,13 @@ import java.sql.Timestamp;
 
 public class SessaoDAO {
 
-    private static final String COLUNAS = "ID_SESSAO, DT_HORA, DS_PROBLEMA_DIGITADO, ID_PROBLEMA_IDENTIFICADO, ID_PRODUTO, "
-            + "ST_CHAMOU_VENDEDOR, ID_SETOR, DS_MOTIVO, DS_OBSERVACAO, TP_EVENTO, ID_PROBLEMA_HIPOTESE, TP_DECISAO_IA, "
-            + "NR_PROBABILIDADE_IA, TP_MODO_IA, ID_PROBLEMA_ESCOLHIDO, ST_ESCOLHEU_OUTRA";
-    private static final String SQL_INSERIR = "INSERT INTO T_LUME_SESSAO (" + COLUNAS + ") "
+    private static final String COLUNAS = "ID_SESSAO, DT_HORA, DS_TEXTO_DIGITADO, ID_PROBLEMA_IDENTIFICADO, ID_PRODUTO, "
+            + "ST_CHAMOU_VENDEDOR, ID_SETOR, DS_MOTIVO, DS_OBSERVACAO, TP_EVENTO, ID_IA_HIPOTESE, TP_IA_DECISAO, "
+            + "NR_IA_PROBABILIDADE, TP_IA_MODO, ID_ESCOLHA_PROBLEMA, ST_ESCOLHEU_OUTRA";
+    private static final String SQL_INSERIR = "INSERT INTO LUME_SESSAO_ATENDIMENTO (" + COLUNAS + ") "
             + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
-    private static final String SQL_BUSCAR = "SELECT " + COLUNAS + " FROM T_LUME_SESSAO WHERE ID_SESSAO = ?";
-    private static final String SQL_EXISTE = "SELECT 1 FROM T_LUME_SESSAO WHERE ID_SESSAO = ?";
+    private static final String SQL_BUSCAR = "SELECT " + COLUNAS + " FROM LUME_SESSAO_ATENDIMENTO WHERE ID_SESSAO = ?";
+    private static final String SQL_EXISTE = "SELECT 1 FROM LUME_SESSAO_ATENDIMENTO WHERE ID_SESSAO = ?";
 
     private final Connection conexao;
 
@@ -69,7 +69,7 @@ public class SessaoDAO {
         Sessao sessao = new Sessao();
         sessao.setId(rs.getString("ID_SESSAO"));
         sessao.setDataHora(rs.getTimestamp("DT_HORA").toLocalDateTime());
-        sessao.setProblemaDigitado(rs.getString("DS_PROBLEMA_DIGITADO"));
+        sessao.setProblemaDigitado(rs.getString("DS_TEXTO_DIGITADO"));
         sessao.setProblemaIdentificadoId(Colunas.inteiro(rs, "ID_PROBLEMA_IDENTIFICADO"));
         sessao.setProdutoId(Colunas.inteiro(rs, "ID_PRODUTO"));
         sessao.setChamouVendedor(rs.getString("ST_CHAMOU_VENDEDOR"));
@@ -77,11 +77,11 @@ public class SessaoDAO {
         sessao.setMotivo(rs.getString("DS_MOTIVO"));
         sessao.setObservacao(rs.getString("DS_OBSERVACAO"));
         sessao.setEvento(EventoSessao.deValor(rs.getString("TP_EVENTO")));
-        sessao.setIaHipoteseId(Colunas.inteiro(rs, "ID_PROBLEMA_HIPOTESE"));
-        sessao.setIaDecisao(DecisaoIA.deValor(rs.getString("TP_DECISAO_IA")));
-        sessao.setIaProbabilidade(Colunas.decimal(rs, "NR_PROBABILIDADE_IA"));
-        sessao.setIaModo(ModoIA.deValor(rs.getString("TP_MODO_IA")));
-        sessao.setEscolhaProblemaId(Colunas.inteiro(rs, "ID_PROBLEMA_ESCOLHIDO"));
+        sessao.setIaHipoteseId(Colunas.inteiro(rs, "ID_IA_HIPOTESE"));
+        sessao.setIaDecisao(DecisaoIA.deValor(rs.getString("TP_IA_DECISAO")));
+        sessao.setIaProbabilidade(Colunas.decimal(rs, "NR_IA_PROBABILIDADE"));
+        sessao.setIaModo(ModoIA.deValor(rs.getString("TP_IA_MODO")));
+        sessao.setEscolhaProblemaId(Colunas.inteiro(rs, "ID_ESCOLHA_PROBLEMA"));
         sessao.setEscolheuOutraOpcao(rs.getString("ST_ESCOLHEU_OUTRA"));
         return sessao;
     }

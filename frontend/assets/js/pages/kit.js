@@ -1,5 +1,5 @@
-// Página: kit.html — Kit Inteligente: itens, organização por tipo/rota e a rota na loja.
-// Fora da "Minha lista" o kit é só consulta (com "Adicionar à minha lista"); na lista, vira checklist.
+// kit.html: itens do kit, organizados por tipo ou pela rota na loja.
+// Fora da "Minha lista" o kit é só consulta; dentro dela, vira checklist.
 import { getProblemaById, getSetores, getProdutoById } from "../data.js";
 import {
   renderHeader,
@@ -23,7 +23,7 @@ import {
 } from "../components.js";
 import { renderStoreMap, ordenarSetoresPorRota } from "../map.js";
 
-/* Voltar contextual: ?de=resultados | solucoes | lista (links do site); sem parâmetro, volta pelo histórico. */
+// ?de= indica a página de origem; sem ele, volta pelo histórico.
 const parametros = new URLSearchParams(location.search);
 const origem = parametros.get("de");
 const referrerResultados = (() => {
@@ -36,7 +36,7 @@ const referrerResultados = (() => {
 })();
 const VOLTAR =
   origem === "resultados"
-    ? { rotulo: "Voltar aos resultados", href: referrerResultados } // href null → history.back()
+    ? { rotulo: "Voltar aos resultados", href: referrerResultados }
     : origem === "solucoes"
       ? { rotulo: "Voltar aos kits prontos", href: "solucoes.html" }
       : origem === "lista"
@@ -69,19 +69,18 @@ const GRUPOS_TIPO = [
 const conteudo = document.getElementById("kit-conteudo");
 const barra = document.getElementById("kit-barra");
 
-/** "Corr. 04 · Prat. A" */
 const localCurto = (l) => (l ? `Corr. ${l.corredor}${l.prateleira ? ` · Prat. ${l.prateleira}` : ""}` : "");
 
 const estado = {
   problema: null,
   setores: [],
-  alternativas: new Map(), // id do produto alternativo → produto
+  alternativas: new Map(),
   itens: [], // { chave, tipo, motivo, original, produto, trocado }
-  marcados: new Set(), // chaves (id do produto original do item)
-  trocas: {}, // chave → id da alternativa escolhida
+  marcados: new Set(),
+  trocas: {}, // chave -> id da alternativa escolhida
   modo: "tipo",
-  naLista: false, // fora da lista: só consulta (sem checklist)
-  areaParede: null, // m² da calculadora de tinta (vem de ?area= quando a IA detectou a medida)
+  naLista: false,
+  areaParede: null, // vem de ?area= quando a IA detectou a medida
   areaDetectada: false,
 };
 
@@ -91,7 +90,7 @@ if (areaDaUrl > 0 && areaDaUrl <= 1000) {
   estado.areaDetectada = true;
 }
 
-/** Grava o checklist — só para kits na "Minha lista" (na consulta, as trocas ficam só nesta visita). */
+// Só kits da "Minha lista" têm o checklist salvo.
 function salvar() {
   if (!estado.naLista) return;
   gravarChecklist(estado.problema.id, {
@@ -102,7 +101,6 @@ function salvar() {
   avisarKitAtualizado();
 }
 
-/** Recalcula os itens exibidos aplicando as trocas pela alternativa. */
 function montarItens() {
   estado.itens = (estado.problema.itens ?? []).map((item) => {
     const chave = item.produto.id;
@@ -125,7 +123,6 @@ function resumo() {
   return { qtd: estado.itens.length, setores: setores.size, total, marcados };
 }
 
-/** Setores do kit na ordem da rota (mais perto da entrada primeiro), com os itens de cada um. */
 function paradasDaRota() {
   const ids = new Set(estado.itens.map((i) => i.produto.localizacao?.setorId).filter((s) => s != null));
   return ordenarSetoresPorRota(estado.setores.filter((s) => ids.has(s.id))).map((setor) => ({
@@ -149,13 +146,13 @@ function cabecalhoHTML(problema) {
     </div>`;
 }
 
-/* ---- Calculadora de tinta (kits com produto que informa rendimentoM2PorLitro) ---- */
+// Calculadora de tinta: aparece nos kits com produto que informa rendimentoM2PorLitro.
 const DEMAOS = 2;
 const formatarLitros = (n) => n.toLocaleString("pt-BR", { maximumFractionDigits: 1 });
 
 const tintaDoKit = () => estado.itens.find((i) => Number(i.produto.rendimentoM2PorLitro) > 0)?.produto ?? null;
 
-/** litros = área × demãos ÷ rendimento (m² por litro); latas sempre arredondadas para cima. */
+// litros = área x demãos / rendimento; o número de latas é arredondado para cima.
 function calcularTinta(area, tinta) {
   if (!(area > 0)) return null;
   const litros = (area * DEMAOS) / Number(tinta.rendimentoM2PorLitro);
@@ -191,7 +188,6 @@ function tintaHTML() {
       </section>`;
 }
 
-/** Fora da lista: chamada para adicionar (o checklist só aparece depois). */
 function adicionarHTML() {
   return `
       <div class="kit-adicionar">
@@ -436,10 +432,7 @@ function renderTudo() {
 
 let acaoDoAviso = null;
 
-/**
- * Mostra um aviso. Com `acao` ({ rotulo, aoClicar }), o aviso ganha um botão (ex.: "Desfazer")
- * e fica mais tempo na tela.
- */
+// Com acao ({ rotulo, aoClicar }) o aviso ganha um botão, como "Desfazer", e fica mais tempo na tela.
 function avisar(texto, { festa = false, acao = null } = {}) {
   const el = document.getElementById("kit-toast");
   document.getElementById("kit-toast-texto").textContent = texto;
@@ -455,24 +448,21 @@ function avisar(texto, { festa = false, acao = null } = {}) {
   } else document.getElementById("kit-anuncio").textContent = texto;
 }
 
-/** Redesenha o kit no outro modo (consulta ↔ lista), mantendo a organização escolhida. */
 function trocarModoLista(naLista) {
   estado.naLista = naLista;
   renderKit();
 }
 
-/** "Adicionar à minha lista": o kit entra na lista e a página vira checklist. */
 function adicionarALista() {
   estado.marcados.clear();
   trocarModoLista(true);
   adicionarKitALista(estado.problema.id);
-  salvar(); // grava total e trocas já escolhidas (badge de "Minha lista")
+  salvar();
   conteudo.querySelector("[data-check]")?.focus();
   document.getElementById("kit-anuncio").textContent = `Kit ${estado.problema.titulo} adicionado à sua lista. Marque os itens conforme pegar.`;
   avisar("Kit adicionado à sua lista", { acao: { rotulo: "Ver lista", aoClicar: () => (location.href = "lista.html") } });
 }
 
-/** "Remover da lista": o kit volta a ser só consulta; o aviso permite desfazer. */
 function removerDaLista() {
   const marcadosAntes = new Set(estado.marcados);
   const desfazerRemocao = removerKitDaLista(estado.problema.id);
@@ -498,7 +488,7 @@ function alternarMarcacao(chave, marcado) {
   else estado.marcados.delete(chave);
   salvar();
 
-  // Atualiza só a linha (sem redesenhar a lista, para manter o foco no checkbox).
+  // Atualiza só a linha para não perder o foco no checkbox.
   const linha = conteudo.querySelector(`.kit-item[data-chave="${chave}"]`);
   linha?.classList.toggle("is-marcado", marcado);
   linha?.querySelector("[data-check]")?.setAttribute("aria-checked", String(marcado));
@@ -545,21 +535,18 @@ async function compartilhar() {
       await navigator.share({ title: `Kit LUME — ${estado.problema.titulo}`, text: texto });
       return;
     } catch (erro) {
-      if (erro?.name === "AbortError") return; // o cliente cancelou
-      // qualquer outro erro: cai para copiar
+      if (erro?.name === "AbortError") return;
     }
   }
   avisar((await copiarTexto(texto)) ? "Lista copiada" : "Não foi possível copiar a lista");
 }
 
-/** Eventos ligados uma única vez (delegação em #kit-conteudo e o "Desfazer" do aviso). */
 function ligarEventosFixos() {
   conteudo.addEventListener("change", (e) => {
     const check = e.target.closest("[data-check]");
     if (check) alternarMarcacao(Number(check.dataset.check), check.checked);
   });
 
-  // Calculadora de tinta: recalcula a cada tecla (o valor fica no estado e sobrevive aos redesenhos).
   conteudo.addEventListener("input", (e) => {
     if (e.target.id !== "kit-tinta-area") return;
     const valor = Number(String(e.target.value).replace(",", "."));
@@ -602,7 +589,6 @@ function ligarEventosFixos() {
   document.getElementById("kit-barra-adicionar").addEventListener("click", adicionarALista);
 }
 
-/** Eventos dos botões que são redesenhados junto com o kit. */
 function ligarEventosDoKit() {
   conteudo.querySelectorAll("[data-modo]").forEach((botao) =>
     botao.addEventListener("click", () => {
@@ -639,7 +625,6 @@ function renderKit() {
   renderBreadcrumb(trilhaDoKit(problema.titulo), { voltar: VOLTAR });
   document.getElementById("kit-barra-mapa").href = `mapa.html?kit=${encodeURIComponent(problema.id)}`;
   document.getElementById("kit-barra-ajuda").href = `ajuda.html?problema=${encodeURIComponent(problema.id)}`;
-  // Barra: na consulta, "Adicionar à lista" no lugar de "Ver no mapa" (o mapa continua no painel de rota).
   document.getElementById("kit-barra-adicionar").hidden = estado.naLista;
   document.getElementById("kit-barra-mapa").hidden = !estado.naLista;
   barra.hidden = false;
@@ -678,7 +663,6 @@ async function iniciar() {
     estado.setores = setores;
     estado.alternativas = new Map(alternativas.map((p) => [p.id, p]));
 
-    // Checklist salvo só vale para kits na lista (fora dela, o kit abre limpo, só para consulta).
     estado.naLista = kitNaLista(problema.id);
     const salvo = estado.naLista ? lerChecklist(estado.problema.id) : { marcados: [], trocas: {} };
     const chavesValidas = new Set(problema.itens.map((i) => i.produto.id));
@@ -687,7 +671,7 @@ async function iniciar() {
       Object.entries(salvo.trocas).filter(([c, alt]) => chavesValidas.has(Number(c)) && estado.alternativas.has(Number(alt))),
     );
 
-    salvar(); // na lista: grava o total de itens (badge de "Minha lista")
+    salvar();
     montarItens();
     ligarEventosFixos();
     renderKit();

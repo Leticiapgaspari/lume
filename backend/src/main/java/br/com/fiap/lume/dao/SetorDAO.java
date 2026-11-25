@@ -11,9 +11,9 @@ import java.util.List;
 
 public class SetorDAO {
 
-    private static final String SQL_LISTAR = "SELECT ID_SETOR, NM_SETOR, DS_CORREDOR, DS_ICONE, NR_POSICAO_X, NR_POSICAO_Y, "
-            + "NR_LARGURA, NR_ALTURA FROM T_LUME_SETOR ORDER BY ID_SETOR";
-    private static final String SQL_EXISTE = "SELECT 1 FROM T_LUME_SETOR WHERE ID_SETOR = ?";
+    private static final String SQL_LISTAR = "SELECT ID_SETOR, NM_SETOR, NR_CORREDOR, DS_ICONE, NR_POS_X, NR_POS_Y, "
+            + "NR_LARGURA, NR_ALTURA FROM LUME_SETOR ORDER BY ID_SETOR";
+    private static final String SQL_EXISTE = "SELECT 1 FROM LUME_SETOR WHERE ID_SETOR = ?";
 
     private final Connection conexao;
 
@@ -29,10 +29,10 @@ public class SetorDAO {
                 Setor setor = new Setor();
                 setor.setId(rs.getInt("ID_SETOR"));
                 setor.setNome(rs.getString("NM_SETOR"));
-                setor.setCorredor(rs.getString("DS_CORREDOR"));
+                setor.setCorredor(rs.getString("NR_CORREDOR"));
                 setor.setIcone(rs.getString("DS_ICONE"));
-                setor.setPosicaoX(rs.getInt("NR_POSICAO_X"));
-                setor.setPosicaoY(rs.getInt("NR_POSICAO_Y"));
+                setor.setPosicaoX(rs.getInt("NR_POS_X"));
+                setor.setPosicaoY(rs.getInt("NR_POS_Y"));
                 setor.setLargura(rs.getInt("NR_LARGURA"));
                 setor.setAltura(rs.getInt("NR_ALTURA"));
                 setores.add(setor);

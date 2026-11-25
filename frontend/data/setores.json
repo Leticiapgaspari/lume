@@ -1,7 +1,0 @@
-[
-  { "id": 1, "nome": "Tintas", "corredor": "04", "icone": "bi-paint-bucket", "x": 30, "y": 300, "largura": 150, "altura": 110 },
-  { "id": 2, "nome": "Ferramentas", "corredor": "06", "icone": "bi-tools", "x": 220, "y": 300, "largura": 150, "altura": 110 },
-  { "id": 3, "nome": "Fixação", "corredor": "07", "icone": "bi-nut", "x": 220, "y": 160, "largura": 150, "altura": 110 },
-  { "id": 4, "nome": "Hidráulica", "corredor": "08", "icone": "bi-droplet", "x": 30, "y": 160, "largura": 150, "altura": 110 },
-  { "id": 5, "nome": "Iluminação", "corredor": "10", "icone": "bi-lightbulb", "x": 30, "y": 30, "largura": 340, "altura": 100 }
-]

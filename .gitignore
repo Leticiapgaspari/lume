@@ -27,3 +27,6 @@ replay_pid*
 target/
 .idea/
 *.iml
+
+# Vercel (o deploy com dados mock fica em outro repositório)
+frontend/.vercel/

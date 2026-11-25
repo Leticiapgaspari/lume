@@ -1,16 +1,10 @@
-/**
- * Mapa 2D da loja em SVG gerado por JavaScript (planta vista de cima, entrada embaixo).
- *
- *   renderStoreMap(container, opcoes) → controlador { svg, zoom, centralizar, selecionar }
- *   ordenarSetoresPorRota(setores)    → setores do mais próximo ao mais distante da entrada
- *
- * Coordenadas da planta: as de setores.json (x, y, largura, altura) num quadro de 400 × 520.
- */
+/**Planta da loja em SVG, vista de cima, com a entrada embaixo.
+ As posições dos setores vêm de GET /api/setores, num quadro de 400 x 520*/
+
 import { escapeHTML } from "./components.js";
 
 const LARGURA = 400;
 const ALTURA = 520;
-/** Onde o cliente está: logo depois da entrada. */
 export const ENTRADA = { x: 200, y: 486 };
 const CORREDOR_CENTRAL_X = 200; // corredor vertical entre as duas colunas de setores
 const RECUO_PORTA = 12; // ponto de parada: no corredor, logo abaixo do setor
@@ -19,12 +13,11 @@ const ZOOM_MAX = 3.2;
 
 let contadorMapas = 0;
 
-/** Ponto de parada em frente ao setor (meio da borda de baixo, já no corredor). */
 export function portaDoSetor(setor) {
   return { x: setor.x + setor.largura / 2, y: setor.y + setor.altura + RECUO_PORTA };
 }
 
-/** Setores do mais próximo ao mais distante da entrada (empate: da esquerda para a direita). */
+/** Do setor mais próximo da entrada ao mais distante */
 export function ordenarSetoresPorRota(setores) {
   const distancia = (s) => {
     const p = portaDoSetor(s);
@@ -33,13 +26,12 @@ export function ordenarSetoresPorRota(setores) {
   return [...setores].sort((a, b) => distancia(a) - distancia(b) || a.x - b.x);
 }
 
-/** Posição de uma prateleira (A–D) dentro do setor. */
 function posicaoPrateleira(setor, letra) {
   const i = Math.max(0, PRATELEIRAS.indexOf(String(letra ?? "").toUpperCase()));
   return { x: setor.x + (setor.largura * (i + 1)) / 5, y: setor.y + setor.altura - 13 };
 }
 
-/** Caminho em segmentos retos pelos corredores: sobe pelo corredor central e vira até cada setor. */
+// A rota sobe pelo corredor central e vira em direção a cada setor
 function caminhoRota(paradas) {
   let d = `M${ENTRADA.x} ${ENTRADA.y}`;
   for (const setor of paradas) {
@@ -119,17 +111,9 @@ function descricao({ setores, destacados, paradas, marcador }) {
 }
 
 /**
- * Desenha o mapa da loja em `container`.
- * @param {HTMLElement} container
- * @param {object} opcoes
- * @param {Array<object>} opcoes.setores            setores (setores.json)
- * @param {Array<number>} [opcoes.destacados]       ids em amarelo
- * @param {Array<number>} [opcoes.rota]             ids na ordem da visita
- * @param {{setorId:number, prateleira?:string}|null} [opcoes.marcador]  pin na prateleira
- * @param {boolean} [opcoes.compacto]               sem ícones/prateleiras e sem interação (mini mapas)
- * @param {Array<number>} [opcoes.concluidos]       paradas já concluídas (número vira check verde)
- * @param {string} [opcoes.titulo]                  título acessível
- * @returns {{ svg: SVGSVGElement, zoom: Function, centralizar: Function, selecionar: Function }}
+ * Desenha o mapa em container. Opções: setores, destacados, rota (ids na ordem da visita),
+ * marcador ({ setorId, prateleira }), compacto (sem interação), concluidos e titulo.
+ * Retorna { svg, zoom, centralizar, selecionar }.
  */
 export function renderStoreMap(container, opcoes = {}) {
   const {
@@ -207,7 +191,7 @@ function criarControlador(container, svg, { interativo, porId }) {
     vb.y = Math.min(Math.max(vb.y, 0), ALTURA - vb.h);
   };
 
-  /** fator > 1 aproxima; < 1 afasta. `centro` em coordenadas da planta (padrão: centro atual). */
+  // fator maior que 1 aproxima, menor que 1 afasta
   function zoom(fator, centro) {
     const c = centro ?? { x: vb.x + vb.w / 2, y: vb.y + vb.h / 2 };
     const w = Math.min(LARGURA, Math.max(LARGURA / ZOOM_MAX, vb.w / fator));
@@ -235,7 +219,7 @@ function criarControlador(container, svg, { interativo, porId }) {
     });
   }
 
-  // Arraste para mover o mapa quando ampliado (útil no celular).
+  // Arrastar para mover o mapa ampliado
   let arraste = null;
   let arrastou = false;
   svg.addEventListener("pointerdown", (e) => {
@@ -269,8 +253,7 @@ function criarControlador(container, svg, { interativo, porId }) {
       if (!s || !tooltip) return;
       tooltip.innerHTML = `<strong>${escapeHTML(s.nome)}</strong><span>Corredor ${escapeHTML(s.corredor)}</span>`;
       tooltip.hidden = false;
-      // Mede o próprio tooltip para mantê-lo inteiro dentro do mapa (o contêiner recorta o que sobra):
-      // fica acima do setor; se não couber (setores da primeira fileira), vai para baixo dele.
+      // O tooltip fica acima do setor; na primeira fileira não cabe, então vai para baixo.
       const folga = 8;
       const caixa = container.getBoundingClientRect();
       const alvo = g.querySelector(".mapa-setor-bloco").getBoundingClientRect();
@@ -298,7 +281,7 @@ function criarControlador(container, svg, { interativo, porId }) {
 
     svg.querySelectorAll(".mapa-setor[role='button']").forEach((g) => {
       g.addEventListener("click", () => {
-        if (arrastou) return; // foi um arraste, não um toque
+        if (arrastou) return;
         disparar(g);
       });
       g.addEventListener("keydown", (e) => {

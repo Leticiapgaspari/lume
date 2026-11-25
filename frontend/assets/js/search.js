@@ -1,6 +1,5 @@
-/** Busca de problemas por palavras-chave (usada por data.js). */
+/** Busca de problemas por palavras-chave, usada quando a IA não está disponível */
 
-/** Minúsculas, sem acentos, sem pontuação e com espaços simples. */
 export function normalizarTexto(texto) {
   return String(texto ?? "")
     .toLowerCase()
@@ -11,21 +10,15 @@ export function normalizarTexto(texto) {
     .trim();
 }
 
-/** Verifica se uma palavra-chave (já normalizada) aparece no texto. */
 function contemPalavra(chave, tokens, textoComBordas) {
-  // Expressões com mais de uma palavra: procura a frase inteira.
   if (chave.includes(" ")) return textoComBordas.includes(` ${chave} `);
 
-  // Palavra única: aceita também singular/plural simples ("lampada" ↔ "lampadas").
+  // Aceita singular e plural simples
   if (tokens.has(chave) || tokens.has(`${chave}s`)) return true;
   return chave.endsWith("s") && tokens.has(chave.slice(0, -1));
 }
 
-/**
- * Pontua cada problema pelas palavras-chave encontradas no texto digitado.
- * Palavra única vale 1 ponto; expressão com várias palavras vale 2.
- * @returns {{ problema: object, pontuacao: number } | null}
- */
+// Palavra única vale 1 ponto e expressão com várias palavras vale 2
 export function buscarProblema(texto, problemas) {
   const normalizado = normalizarTexto(texto);
   if (!normalizado || !Array.isArray(problemas)) return null;
@@ -47,11 +40,6 @@ export function buscarProblema(texto, problemas) {
   return melhor;
 }
 
-/**
- * Pontuação da busca → nível qualitativo de confiança (sem porcentagem inventada).
- * 1 ponto = baixa · 2–3 = média · 4 ou mais = alta.
- * @returns {{ nivel: "baixa"|"media"|"alta", texto: string }}
- */
 export function nivelConfianca(pontuacao) {
   const p = Number(pontuacao) || 0;
   if (p >= 4) return { nivel: "alta", texto: "Confiança alta" };

@@ -1,7 +1,6 @@
-/**
- * Registro das sessões de atendimento e das buscas recentes (localStorage).
- * Na versão integrada (CONFIG.USE_API), cada sessão também vai para POST /api/sessoes (falha silenciosa).
- */
+/**Sessões de atendimento e buscas recentes, guardadas no localStorage
+Cada sessão também é enviada para POST /api/sessoes; se falhar, o cliente não percebe*/
+
 import { CONFIG } from "./config.js";
 
 const CHAVE = "lume.sessoes";
@@ -14,7 +13,6 @@ function gerarId() {
   return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
 }
 
-/** Lê as sessões salvas neste navegador (mais antigas primeiro). */
 export function listarSessoes() {
   try {
     const salvas = JSON.parse(localStorage.getItem(CHAVE) ?? "[]");
@@ -24,33 +22,21 @@ export function listarSessoes() {
   }
 }
 
-/**
- * Campos opcionais: só entram no registro quando preenchidos.
- * Os campos "ia*" e "escolha*" alimentam o RETREINO futuro: buscas não reconhecidas e as escolhas
- * do cliente no card de dúvida podem virar novas frases de treino (tabela de intenções no Oracle).
- */
+// Campos opcionais, gravados só quando preenchidos. Os campos da IA e a escolha do cliente
+// servem para retreinar a IA depois com as buscas que ela não reconheceu
 const EXTRAS = [
   "setor",
   "motivo",
   "observacao",
   "evento",
-  "iaHipoteseId", // 1ª hipótese da IA
-  "iaDecisao", // confiante | duvida | nao_reconhecido
-  "iaProbabilidade", // probabilidade da 1ª hipótese (0 a 1, duas casas)
-  "iaModo", // completo | conservador
-  "escolhaProblemaId", // o que o cliente escolheu no card de dúvida (ou nas sugestões)
-  "escolheuOutraOpcao", // true se a escolha foi diferente da 1ª hipótese da IA
+  "iaHipoteseId",
+  "iaDecisao",
+  "iaProbabilidade",
+  "iaModo",
+  "escolhaProblemaId",
+  "escolheuOutraOpcao",
 ];
 
-/**
- * @param {{ problemaDigitado?: string, problemaIdentificadoId?: number|null,
- *           produtoId?: number|null, chamouVendedor?: boolean,
- *           setor?: number|null, motivo?: string|null, observacao?: string|null,
- *           evento?: "cancelamento"|"escolha",
- *           iaHipoteseId?: number|null, iaDecisao?: string, iaProbabilidade?: number, iaModo?: string,
- *           escolhaProblemaId?: number, escolheuOutraOpcao?: boolean }} dados
- * @returns {object} a sessão registrada (com id e dataHora)
- */
 export function registrarSessao(dados = {}) {
   const corpo = {
     problemaDigitado: String(dados.problemaDigitado ?? "").slice(0, MAX_PROBLEMA_DIGITADO),
@@ -94,7 +80,6 @@ function enviarSessao(sessao) {
 const CHAVE_RECENTES = "lume.buscasRecentes";
 const LIMITE_RECENTES = 10;
 
-/** Últimas buscas digitadas, da mais nova para a mais antiga, sem repetição. */
 export function listarBuscasRecentes(limite = 3) {
   try {
     const salvas = JSON.parse(localStorage.getItem(CHAVE_RECENTES) ?? "[]");
@@ -104,7 +89,6 @@ export function listarBuscasRecentes(limite = 3) {
   }
 }
 
-/** Guarda a busca no topo da lista (remove a repetida, ignorando maiúsculas). */
 export function salvarBuscaRecente(texto) {
   const busca = String(texto ?? "").trim();
   if (!busca) return;
@@ -116,11 +100,10 @@ export function salvarBuscaRecente(texto) {
   }
 }
 
-/** Apaga só as buscas recentes (as sessões de atendimento continuam salvas). */
 export function limparBuscasRecentes() {
   try {
     localStorage.removeItem(CHAVE_RECENTES);
   } catch {
-    /* sem acesso ao localStorage: nada a limpar */
+    // sem acesso ao localStorage
   }
 }

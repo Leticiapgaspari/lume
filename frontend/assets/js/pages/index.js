@@ -1,15 +1,11 @@
-// Página inicial (landing page). Todo dado de produto/problema vem de data.js.
-import { getProblemas, getProblemaById, getSetores } from "../data.js";
-import { escapeHTML, badgeTipo, iconeProdutoHTML, renderHeader, renderFooter, cardProblemaHTML, problemaEmFrase, plural, reduzirMovimento } from "../components.js";
+// Página inicial.
+import { getProblemas, getProblemaById } from "../data.js";
+import { escapeHTML, iconeProdutoHTML, renderHeader, renderFooter, cardProblemaHTML, reduzirMovimento } from "../components.js";
 import { normalizarTexto } from "../search.js";
-import { renderStoreMap } from "../map.js";
+import { iniciarExploreLoja } from "./index-explore.js";
 
-/** Problema usado na demonstração (hero + seção do kit). */
 const TITULO_DEMO = "Pintar quarto";
-/** Problemas sugeridos como chips no hero (na ordem desejada). */
 const TITULOS_CHIPS = ["Torneira vazando", "Pintar quarto", "Trocar lâmpada"];
-/** Ordem de exibição dos grupos do kit. */
-const ORDEM_TIPOS = ["principal", "ferramenta", "complementar", "seguranca"];
 
 const urlResultados = (q) => `resultados.html?q=${encodeURIComponent(q)}`;
 const esperar = (ms) => new Promise((ok) => setTimeout(ok, ms));
@@ -51,7 +47,6 @@ function renderChips(problemas) {
     .join("");
 }
 
-/** Escolhe 3 itens representativos do kit: principal, 1ª ferramenta, 1º complementar. */
 function itensDestaque(problema) {
   const itens = problema.itens ?? [];
   const escolhidos = ["principal", "ferramenta", "complementar"]
@@ -156,59 +151,6 @@ async function animarCelular() {
   }
 }
 
-function renderKit(problema) {
-  const alvo = document.getElementById("demo-kit");
-  const grupos = ORDEM_TIPOS.map((tipo) => ({ tipo, itens: problema.itens.filter((i) => i.tipo === tipo) })).filter(
-    (g) => g.itens.length,
-  );
-
-  document.getElementById("demo-problema-nome").textContent = problemaEmFrase(problema);
-  alvo.innerHTML = grupos
-    .map(
-      ({ tipo, itens }) => `
-      <div class="home-kit-grupo">
-        <div class="home-kit-grupo-topo">${badgeTipo(tipo)}<span class="home-kit-grupo-qtd">${plural(itens.length, "item", "itens")}</span></div>
-        <ul class="list-unstyled mb-0">
-          ${itens
-            .map(
-              ({ produto, motivo }) => `
-            <li class="home-kit-item">
-              ${iconeProdutoHTML(produto, tipo)}
-              <span class="home-kit-item-texto">
-                <strong>${escapeHTML(produto.nome)}</strong>
-                <span>${escapeHTML(motivo ?? produto.descricaoSimples ?? "")}</span>
-              </span>
-              ${produto.localizacao ? `<span class="home-kit-item-local" title="Corredor ${escapeHTML(produto.localizacao.corredor)}">Corr. ${escapeHTML(produto.localizacao.corredor)}</span>` : ""}
-            </li>`,
-            )
-            .join("")}
-        </ul>
-      </div>`,
-    )
-    .join("");
-
-  document.getElementById("demo-link-kit").href = `kit.html?id=${encodeURIComponent(problema.id)}`;
-}
-
-/** Mini mapa 2D (componente compartilhado de map.js) com o setor do produto principal em destaque. */
-function renderMiniMapa(setores, problema) {
-  const alvo = document.getElementById("demo-mapa");
-  const principal = problema.itens.find((i) => i.tipo === "principal")?.produto ?? problema.itens[0]?.produto;
-  const destaque = setores.find((s) => s.id === principal?.localizacao?.setorId);
-
-  renderStoreMap(alvo, {
-    setores,
-    destacados: destaque ? [destaque.id] : [],
-    rota: destaque ? [destaque.id] : [],
-    compacto: true,
-    titulo: `Mapa da loja com o setor ${destaque?.nome ?? ""} destacado e o caminho a partir da entrada`,
-  });
-
-  document.getElementById("demo-mapa-legenda").textContent = destaque
-    ? `${principal.nome}: setor ${destaque.nome} · ${textoLocal(principal)}`
-    : "Localização indisponível no momento.";
-}
-
 function erroHTML(texto) {
   return `<div class="estado-vazio w-100"><i class="bi bi-exclamation-triangle icone-acento" aria-hidden="true"></i> ${texto}
     <a href="ajuda.html">Chamar um vendedor</a>.</div>`;
@@ -217,6 +159,7 @@ function erroHTML(texto) {
 renderFooter();
 renderHeader({ voltar: false });
 iniciarRevelacao();
+iniciarExploreLoja();
 
 try {
   const problemas = await getProblemas();
@@ -227,20 +170,12 @@ try {
   renderChips(problemas);
 
   const resumoDemo = porTitulo(problemas, TITULO_DEMO) ?? problemas[0];
-  if (resumoDemo) {
-    const [problemaDemo, setores] = await Promise.all([getProblemaById(resumoDemo.id), getSetores()]);
-    if (problemaDemo?.itens?.length) {
-      prepararCelular(problemaDemo);
-      renderKit(problemaDemo);
-      renderMiniMapa(setores, problemaDemo);
-      animarCelular();
-    } else {
-      document.getElementById("demo-kit").innerHTML = erroHTML("Não foi possível carregar o kit de exemplo.");
-    }
+  const problemaDemo = resumoDemo ? await getProblemaById(resumoDemo.id) : null;
+  if (problemaDemo?.itens?.length) {
+    prepararCelular(problemaDemo);
+    animarCelular();
   }
 } catch (erro) {
   console.error("[LUME] Falha ao carregar dados da página inicial.", erro);
   document.getElementById("lista-problemas").innerHTML = erroHTML("Não foi possível carregar os problemas.");
-  document.getElementById("demo-kit").innerHTML = erroHTML("Não foi possível carregar o kit de exemplo.");
-  document.getElementById("demo-mapa-legenda").textContent = "Mapa indisponível no momento.";
 }

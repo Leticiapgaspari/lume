@@ -146,18 +146,29 @@
       </div>
     </section>
 
-    <section id="demonstracao" class="home-secao home-fundo-branco" aria-labelledby="titulo-demo">
+    <section id="explore-a-loja" class="home-secao home-fundo-branco" aria-labelledby="titulo-explore">
       <div class="container">
         <div class="home-cabecalho home-revelar">
-          <span class="home-sobretitulo">Exemplo do catálogo</span>
-          <h2 id="titulo-demo" class="home-titulo-secao">Um kit completo, sem esquecer nada</h2>
+          <span class="home-sobretitulo">Mapa da loja</span>
+          <h2 id="titulo-explore" class="home-titulo-secao">Sabe o que procura? Veja onde fica</h2>
           <span class="linha-acento"></span>
-          <p class="home-lead">Veja o que o LUME sugere para <strong id="demo-problema-nome">pintar o quarto</strong>, organizado pelo papel de cada item.</p>
+          <p class="home-lead">Digite o nome do produto ou toque em um setor do mapa.</p>
         </div>
         <div class="row g-4 g-lg-5">
           <div class="col-lg-6 home-revelar">
-            <div id="demo-kit" class="home-kit" aria-live="polite">
-              <div class="estado-vazio"><div class="spinner-border text-lume" role="status"><span class="visually-hidden">Carregando kit…</span></div></div>
+            <div class="explore-busca">
+              <label for="explore-q" class="visually-hidden">Onde fica o produto? Digite o nome</label>
+              <i class="bi bi-search explore-busca-icone" aria-hidden="true"></i>
+              <input id="explore-q" type="text" class="explore-busca-input" placeholder="Onde fica…?" autocomplete="off"
+                     spellcheck="false" enterkeyhint="search" role="combobox" aria-autocomplete="list"
+                     aria-expanded="false" aria-controls="explore-sugestoes" aria-describedby="explore-dica" disabled>
+              <ul id="explore-sugestoes" class="explore-sugestoes list-unstyled" role="listbox" aria-label="Produtos sugeridos" hidden></ul>
+            </div>
+            <p id="explore-dica" class="visually-hidden">Digite pelo menos 2 letras. Use as setas para escolher e Enter para confirmar.</p>
+            <p id="explore-status" class="visually-hidden" role="status" aria-live="polite"></p>
+            <div id="explore-vazio" class="explore-vazio" hidden></div>
+            <div id="explore-painel" class="explore-painel">
+              <div class="estado-vazio"><div class="spinner-border text-lume" role="status"><span class="visually-hidden">Carregando setores…</span></div></div>
             </div>
           </div>
           <div class="col-lg-6 home-revelar">
@@ -165,12 +176,13 @@
               <div class="home-mapa-topo">
                 <span class="home-icone home-icone-sm"><i class="bi bi-map" aria-hidden="true"></i></span>
                 <div>
-                  <h3 class="h6 fw-bold mb-0">Onde encontrar na loja</h3>
-                  <p class="small texto-apoio mb-0" id="demo-mapa-legenda">Carregando mapa…</p>
+                  <h3 class="h6 fw-bold mb-0">Planta da loja</h3>
+                  <p class="small texto-apoio mb-0" id="explore-mapa-legenda">Carregando mapa…</p>
                 </div>
               </div>
-              <div id="demo-mapa" class="home-mapa"></div>
-              <a id="demo-link-kit" href="kit.html" class="btn btn-lume btn-lg w-100">Ver o kit completo <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+              <div id="explore-mapa" class="home-mapa explore-mapa"></div>
+              <div id="explore-setor" class="explore-setor" aria-live="polite" hidden></div>
+              <a id="explore-link-mapa" href="mapa.html" class="btn btn-lume btn-lg w-100">Abrir mapa completo <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
             </div>
           </div>
         </div>

@@ -1,4 +1,4 @@
-// Página: solucoes.html — "Kits prontos": todos os kits, com filtro por texto e por setor.
+// solucoes.html: todos os kits, com filtro por texto e por setor.
 import { getProblemas, getSetores } from "../data.js";
 import { normalizarTexto } from "../search.js";
 import { renderHeader, renderBreadcrumb, renderFooter, renderJornada, escapeHTML, formatarPreco, getListaKits, plural, INICIO } from "../components.js";
@@ -110,7 +110,7 @@ chips.addEventListener("click", (e) => {
   aplicarFiltro();
 });
 
-/** Fade nas bordas dos chips (celular), só onde há mais conteúdo para rolar. */
+// Esmaece as bordas dos chips só onde ainda há conteúdo para rolar.
 function atualizarFade() {
   const wrap = document.getElementById("sol-chips-wrap");
   const max = chips.scrollWidth - chips.clientWidth;
@@ -132,7 +132,6 @@ async function iniciar() {
     chips.innerHTML = chipsHTML(setoresUsados);
     atualizarFade();
 
-    // ?q= preenche o filtro (ex.: vindo de outro link do site).
     const q = new URLSearchParams(location.search).get("q");
     if (q) {
       campo.value = q;

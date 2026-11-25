@@ -1,73 +1,66 @@
-# LUME – API Java
+# LUME - API Java
 
-API REST do LUME (Challenge FIAP 2026 – Leroy Merlin). Entrega ao front os setores, produtos, kits e frases de treino da IA guardados no Oracle e registra cada busca e chamada de vendedor.
+API REST que entrega ao site os setores, produtos, kits e frases de treino da IA guardados no Oracle, e grava cada atendimento. O mesmo programa serve o site em http://localhost:8080.
 
-O mesmo programa serve o site (pasta `../frontend`) e a API. Basta abrir **http://localhost:8080**.
-
-## Tecnologias
-
-- Java 17+ e Maven
-- Jersey (JAX-RS) com servidor Grizzly
-- JSON-B (`jersey-media-json-binding`)
-- JDBC com `ojdbc8` (Oracle da FIAP)
+Usa Java 17, Maven 3.9 (via Maven Wrapper), Jersey com Grizzly, JSON-B e JDBC (`ojdbc8`).
 
 ## Como rodar
 
-### 1. Criar as tabelas no Oracle
+### 1. Banco
 
-No SQL Developer, conectado ao schema do grupo, execute em ordem (F5, "Executar script"):
+No SQL Developer, conectado à sua conta Oracle, rode como script (F5), nesta ordem:
 
-1. `sql/01_tabelas.sql`: cria as 8 tabelas `T_LUME_*`. Se elas já existirem, o script apaga e recria.
-2. `sql/02_dados.sql`: insere os mesmos dados de `frontend/data/*.json`: 5 setores, 24 produtos, 5 kits e 106 frases.
+1. `database/01_create_tables.sql` (apaga e recria as tabelas `LUME_*`)
+2. `database/02_inserts.sql`
+3. `database/03_consultas.sql`
 
-### 2. Configurar as variáveis de ambiente
+### 2. Variáveis de ambiente
 
-O RM e a senha nunca ficam no código. A `ConnectionFactory` lê:
+| Variável | Valor |
+|---|---|
+| `LUME_DB_USER` | RM dono do schema (ex.: `rm123456`) |
+| `LUME_DB_PASSWORD` | senha do Oracle |
+| `LUME_DB_URL` | opcional; padrão `jdbc:oracle:thin:@oracle.fiap.com.br:1521:orcl` |
 
-| Variável | Valor | Obrigatória |
-|---|---|---|
-| `LUME_DB_USER` | RM do dono do schema (ex.: `rm123456`) | Sim |
-| `LUME_DB_PASSWORD` | Senha do Oracle | Sim |
-| `LUME_DB_URL` | Padrão: `jdbc:oracle:thin:@oracle.fiap.com.br:1521:orcl` | Não |
-
-No IntelliJ, o caminho é **Run → Edit Configurations → (Main) → Environment variables**:
+No IntelliJ: Run > Edit Configurations > Main > Environment variables:
 
 ```
 LUME_DB_USER=rm123456;LUME_DB_PASSWORD=suaSenha
 ```
 
-Se `LUME_DB_USER` ou `LUME_DB_PASSWORD` faltarem, o programa não sobe e mostra qual delas falta.
-
 ### 3. Iniciar
 
-- **IntelliJ:** abra a pasta `backend` como projeto Maven e rode a classe `br.com.fiap.lume.Main`.
-- **Terminal:** dentro de `backend`, rode `mvn compile exec:java`.
+- IntelliJ: abra a pasta `backend` como projeto Maven e rode `br.com.fiap.lume.Main`.
+- Terminal, dentro de `backend`:
+  - Windows: `.\mvnw.cmd compile exec:java`
+  - Linux/Mac: `./mvnw compile exec:java`
 
-Depois abra:
+Na primeira vez o wrapper baixa o Maven 3.9.16 para `~/.m2/wrapper`. Se o download falhar no Windows com `PKIX path building failed`, rode antes no PowerShell:
 
-- Site: http://localhost:8080
-- Teste rápido: http://localhost:8080/api/status, que deve responder `{ "status": "ok", "banco": "ok" }`
+```
+$env:MAVEN_OPTS="-Djavax.net.ssl.trustStoreType=Windows-ROOT"
+```
 
-O site é procurado em `../frontend` (rodando da pasta `backend`) ou em `frontend` (rodando da raiz do repositório). Para usar outra pasta, defina `LUME_FRONTEND_DIR`.
+Para conferir, abra http://localhost:8080/api/status. A resposta esperada é `{ "status": "ok", "banco": "ok" }`.
+
+O site é procurado em `../frontend` ou em `frontend`, dependendo de onde o programa foi iniciado. Para usar outra pasta, defina `LUME_FRONTEND_DIR`.
 
 ## Endpoints
 
-Todos usam o prefixo `/api` e respondem em `application/json; charset=UTF-8`. As listas vêm ordenadas por ID.
+| Método | Endpoint | Resposta |
+|---|---|---|
+| GET | `/api/setores` | 5 setores |
+| GET | `/api/produtos` | 24 produtos |
+| GET | `/api/produtos/{id}` | um produto (400 se o id não for número, 404 se não existir) |
+| GET | `/api/problemas` | 5 problemas com os itens do kit |
+| GET | `/api/problemas/{id}` | um problema (400, 404) |
+| GET | `/api/intencoes` | 106 frases de treino |
+| POST | `/api/sessoes` | 201 com a sessão gravada (400 dado inválido, 409 id repetido) |
+| GET | `/api/status` | situação da API e do banco (503 se o banco não responder) |
 
-| Método | Endpoint | Sucesso | Erros |
-|---|---|---|---|
-| GET | `/api/setores` | 200 + 5 setores | – |
-| GET | `/api/produtos` | 200 + 24 produtos | – |
-| GET | `/api/produtos/{id}` | 200 + um produto | 400 id não numérico, 404 inexistente |
-| GET | `/api/problemas` | 200 + 5 problemas com os itens completos | – |
-| GET | `/api/problemas/{id}` | 200 + um problema | 400, 404 |
-| GET | `/api/intencoes` | 200 + 106 frases de treino | – |
-| POST | `/api/sessoes` | 201 + a sessão gravada | 400 dado inválido, 409 id repetido |
-| GET | `/api/status` | 200 `{ "status": "ok", "banco": "ok" }` | 503 se o banco não responder |
+Os erros seguem o formato `{ "status": 404, "erro": "Produto 99 não encontrado" }`.
 
-Todo erro tem o mesmo formato: `{ "status": 404, "erro": "Produto 99 não encontrado" }`. Erros inesperados viram 500 com `"Erro interno"`. O detalhe só aparece no console do servidor.
-
-### Exemplo de `POST /api/sessoes`
+Exemplo de `POST /api/sessoes`:
 
 ```json
 {
@@ -84,54 +77,32 @@ Todo erro tem o mesmo formato: `{ "status": 404, "erro": "Produto 99 não encont
 }
 ```
 
-Regras validadas no `SessaoBO`:
+O `SessaoBO` valida:
 
-- **Obrigatórios:**
-  - `id`, com até 36 caracteres e ainda não gravado
-  - `dataHora`, em ISO 8601
-  - `chamouVendedor`
-- **Tamanhos:** `problemaDigitado` até 150 caracteres e `observacao` até 120.
-- **Valores aceitos:**
-  - `motivo` ∈ "Não encontrei o produto", "Dúvida sobre qual comprar", "Preciso de medida/quantidade" ou "Outro"
-  - `iaDecisao` ∈ `confiante`, `duvida`, `nao_reconhecido`
-  - `iaModo` ∈ `completo`, `conservador`
-  - `evento` ∈ `cancelamento`, `escolha`
-  - `iaProbabilidade` entre 0 e 1
-- **IDs que precisam existir no banco:** `problemaIdentificadoId`, `produtoId`, `setor`, `iaHipoteseId` e `escolhaProblemaId`.
+- `id`, `dataHora` (ISO 8601) e `chamouVendedor` são obrigatórios.
+- `problemaDigitado` tem até 150 caracteres e `observacao` até 120.
+- `iaDecisao` aceita `confiante`, `duvida` ou `nao_reconhecido`; `iaModo` aceita `completo` ou `conservador`; `evento` aceita `cancelamento` ou `escolha`.
+- `motivo` aceita "Não encontrei o produto", "Dúvida sobre qual comprar", "Preciso de medida/quantidade" ou "Outro".
+- `iaProbabilidade` fica entre 0 e 1.
+- Os ids de problema, produto e setor precisam existir no banco.
 
-## Testar no Insomnia
+## Insomnia
 
-Importe `insomnia/lume-api.json` (**Application → Import**). A coleção tem uma requisição para cada endpoint e para os principais erros.
+A coleção `insomnia/lume-api.json` tem uma requisição para cada endpoint e para os principais erros (Application > Import).
 
-## Estrutura
+## Pacotes
 
 ```
-backend/
-├── pom.xml
-├── sql/                     scripts do banco (tabelas + dados)
-├── insomnia/                coleção de testes
-└── src/main/java/br/com/fiap/lume/
-    ├── Main.java            sobe o Grizzly: API em /api e site em /
-    ├── SiteEstatico.java    serve a pasta frontend (com 404.html e URLs sem .html)
-    ├── factory/             ConnectionFactory (variáveis de ambiente)
-    ├── model/               espelham as tabelas + enums TipoItem, DecisaoIA, ModoIA, EventoSessao
-    ├── dto/                 formato exato do JSON trocado com o front
-    ├── dao/                 SQL com PreparedStatement
-    ├── bo/                  regras, validações e montagem dos DTOs
-    ├── resource/            endpoints REST
-    ├── exception/           exceções + ExceptionMapper (400, 404, 409, 500)
-    ├── filter/              CorsFilter
-    └── config/              JSON-B escrevendo campos nulos
+src/main/java/br/com/fiap/lume/
+├── Main.java          sobe o servidor: API em /api e site em /
+├── SiteEstatico.java  serve a pasta frontend
+├── factory/           conexão com o Oracle
+├── model/             classes das tabelas e enums
+├── dto/               formato do JSON
+├── dao/               SQL
+├── bo/                regras e validações
+├── resource/          endpoints
+├── exception/         exceções e tratamento dos erros HTTP
+├── filter/            CORS
+└── config/            configuração do JSON-B
 ```
-
-## Ligação com o front
-
-O front é o mesmo da Vercel. O `frontend/assets/js/config.js` liga a API sozinho quando o site roda em `localhost`:
-
-| Onde o site roda | `USE_API` | `API_BASE_URL` |
-|---|---|---|
-| Vercel | `false` (usa os JSON de `/data`) | – |
-| Java, em http://localhost:8080 | `true` | `""` |
-| Live Server (porta 5500) | `true` | `http://localhost:8080` |
-
-Se a API falhar, o `data.js` volta para os JSON locais e as telas continuam funcionando. O `session.js` grava cada sessão no navegador e também envia `POST /api/sessoes`. Se o envio falhar, o usuário não percebe nada.

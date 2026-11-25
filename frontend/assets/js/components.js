@@ -1,6 +1,6 @@
-/** Componentes e utilitários de interface usados por todas as páginas. */
+/**Componentes de interface usados por todas as páginas*/
+import { EVENTO_SEM_CONEXAO } from "./data.js";
 
-/** Escapa texto para uso seguro dentro de HTML. */
 export function escapeHTML(valor) {
   return String(valor ?? "")
     .replace(/&/g, "&amp;")
@@ -10,15 +10,12 @@ export function escapeHTML(valor) {
     .replace(/'/g, "&#39;");
 }
 
-/**
- * Texto com as palavras indicadas envolvidas em <mark> (comparação sem acento e sem maiúsculas).
- * Usado para mostrar ao cliente quais palavras mais pesaram na decisão da IA.
- */
+/** Destaca com <mark> as palavras que mais pesaram na decisão da IA. */
 export function destacarPalavras(texto, palavras = []) {
   const chave = (p) => p.toLocaleLowerCase("pt-BR").normalize("NFD").replace(/[̀-ͯ]/g, "");
   const alvos = new Set(palavras.map(chave));
   return String(texto ?? "")
-    .split(/([\p{L}\p{N}]+)/u) // partes ímpares = palavras; pares = espaços e pontuação
+    .split(/([\p{L}\p{N}]+)/u)
     .map((parte, i) => {
       const seguro = escapeHTML(parte);
       return i % 2 && alvos.has(chave(parte)) ? `<mark class="lume-destaque-ia">${seguro}</mark>` : seguro;
@@ -26,15 +23,12 @@ export function destacarPalavras(texto, palavras = []) {
     .join("");
 }
 
-/** “torneira” em vez de “tornera” (lista de correções do corretor ortográfico da IA). */
 export function textoCorrecoes(correcoes = []) {
   return correcoes.map(({ de, para }) => `“${escapeHTML(para)}” em vez de “${escapeHTML(de)}”`).join(", ");
 }
 
-/** "12 m²", "2,5 m²" */
 export const formatarArea = (m2) => `${Number(m2).toLocaleString("pt-BR", { maximumFractionDigits: 1 })} m²`;
 
-/** Chips de entidades: "Cômodo: Banheiro", "Superfície: Parede", "Área: 12 m²". */
 export function entidadesHTML(entidades, { classe = "" } = {}) {
   if (!entidades) return "";
   const chips = [
@@ -50,35 +44,24 @@ export function entidadesHTML(entidades, { classe = "" } = {}) {
 
 export const INICIO = { rotulo: "Início", href: "index.html" };
 
-/** plural(2, "item", "itens") → "2 itens" */
 export const plural = (n, um, varios) => `${n} ${n === 1 ? um : varios}`;
 
 export const reduzirMovimento = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 const formatadorBRL = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
 
-/** 129.9 → "R$ 129,90" */
 export function formatarPreco(valor) {
   const numero = Number(valor);
   return Number.isFinite(numero) ? formatadorBRL.format(numero) : "Preço indisponível";
 }
 
-/**
- * Atualiza <title> ("Kit: Pintar quarto · LUME") e, se informada, a meta description da página.
- * @param {{ titulo: string, descricao?: string }} metadados
- */
 export function definirMetadados({ titulo, descricao }) {
+  if (document.body?.classList.contains(CLASSE_SEM_CONEXAO)) return;
   document.title = `${titulo} · LUME`;
   if (descricao) document.querySelector('meta[name="description"]')?.setAttribute("content", descricao);
 }
 
-/**
- * Nome do problema para usar no meio de uma frase, depois de "para":
- * "Seu kit para pintar o quarto", "Você precisa de ajuda para consertar a torneira vazando".
- * Usa `problema.frase` quando existe; senão, o título com a inicial minúscula
- * (preservando siglas como "LED"). O `titulo` continua sendo usado em rótulos (cards, breadcrumb, <title>).
- * @param {{ titulo?: string, frase?: string }} problema
- */
+/**Nome do problema no meio de uma frase ("Seu kit para pintar o quarto"), mantendo siglas como "LED"*/
 export function problemaEmFrase(problema) {
   const frase = problema?.frase?.trim();
   if (frase) return frase;
@@ -94,7 +77,6 @@ const TIPOS = {
   seguranca: { rotulo: "Segurança", icone: "bi-shield-check", classe: "badge-tipo-seguranca" },
 };
 
-/** Badge do papel do item no kit: principal | ferramenta | complementar | seguranca */
 export function badgeTipo(tipo) {
   const t = TIPOS[tipo];
   if (!t) return "";
@@ -109,22 +91,16 @@ export function badgeDisponibilidade(disponivel) {
 
 const ICONE_PADRAO = "bi-box-seam";
 
-/**
- * Miniatura do produto com ícone do Bootstrap Icons, colorida pelo papel do item no kit.
- * @param {object} produto              objeto Produto (usa produto.icone)
- * @param {string} [tipo]               principal | ferramenta | complementar | seguranca
- * @param {{ grande?: boolean }} [opcoes]  grande: versão de ~120px para cards e página de produto
- */
 export function iconeProdutoHTML(produto, tipo, { grande = false } = {}) {
   const icone = /^bi-[a-z0-9-]+$/.test(produto?.icone ?? "") ? produto.icone : ICONE_PADRAO;
   const classeTipo = TIPOS[tipo] ? ` produto-icone--${tipo}` : "";
   const imagem = urlImagem(produto?.imagem);
-  // Com imagem, ela cobre o ícone no mesmo quadro (o tamanho não muda); se não carregar, é removida e o ícone volta.
+  // A imagem fica por cima do ícone; se não carregar, é removida e o ícone aparece.
   const foto = imagem ? `<img class="produto-icone-img" src="${escapeHTML(imagem)}" alt="" loading="lazy" decoding="async">` : "";
   return `<span class="produto-icone${classeTipo}${grande ? " produto-icone--grande" : ""}${foto ? " tem-imagem" : ""}"><i class="bi ${icone}" aria-hidden="true"></i>${foto}</span>`;
 }
 
-/** `produto.imagem` é opcional (hoje null nos mocks). Aceita caminho ou URL http(s); recusa esquemas perigosos. */
+// Recusa javascript:, vbscript: e data: que não seja imagem.
 function urlImagem(valor) {
   if (typeof valor !== "string") return null;
   const url = valor.trim();
@@ -132,8 +108,7 @@ function urlImagem(valor) {
   return url;
 }
 
-// Imagem de produto que não carregou: sai de cena e o ícone, que está por baixo, aparece.
-// (eventos "error" de <img> não sobem pelo DOM, por isso a escuta é na fase de captura)
+// O evento "error" de <img> não sobe pelo DOM, por isso a escuta é na fase de captura
 document.addEventListener(
   "error",
   (e) => {
@@ -145,7 +120,7 @@ document.addEventListener(
   true,
 );
 
-/** "Corredor 04 · Prat. A" (forma compacta da localização). */
+/**"Corredor 04 · Prat. A"*/
 export function localCompacto(local) {
   if (!local) return "";
   const partes = [`Corredor ${local.corredor}`];
@@ -153,12 +128,6 @@ export function localCompacto(local) {
   return partes.join(" · ");
 }
 
-/**
- * Card de produto (<article>, sem link envolvendo tudo: as ações do rodapé são links próprios).
- * @param {object} produto  objeto Produto do contrato
- * @param {{ tipo?: string, motivo?: string }} [item]  dados do item do kit, quando houver
- * @param {{ alternativa?: object }} [opcoes]  produto alternativo, para quando este estiver em falta
- */
 export function productCardHTML(produto, item = {}, { alternativa = null } = {}) {
   if (!produto) return "";
   const tipo = item.tipo ?? produto.tipo;
@@ -212,7 +181,7 @@ const NAV = [
   { id: "vendedor", rotulo: "Chamar vendedor", icone: "bi-person-raised-hand", href: "ajuda.html", dica: "Um vendedor vem até você" },
 ];
 
-/** Página atual → item destacado no menu (páginas de contexto herdam "Kits prontos" ou "Minha lista"). */
+// Item do menu destacado em cada página.
 const ATIVO_POR_PAGINA = {
   "": "inicio",
   "index.html": "inicio",
@@ -221,22 +190,19 @@ const ATIVO_POR_PAGINA = {
   "resultados.html": "kits",
   "produto.html": "kits",
   "localizacao.html": "kits",
-  "kit.html": "kits", // kit.js destaca "Minha lista" quando o kit já está na lista
+  "kit.html": "kits",
   "lista.html": "lista",
   "mapa.html": "mapa",
   "ajuda.html": "vendedor",
 };
 
-/*
- * "Minha lista" no localStorage:
- *   lume:lista     → ids dos kits, na ordem em que foram adicionados
- *   lume:kit:<id>  → checklist do kit { marcados, trocas, total }
- */
+// "Minha lista" no localStorage: "lume:lista" guarda os ids dos kits e
+// "lume:kit:<id>" guarda o checklist de cada kit ({ marcados, trocas, total })
 const CHAVE_LISTA = "lume:lista";
 
 export const chaveKit = (id) => `lume:kit:${id}`;
 
-/** Checklist salvo do kit. `marcados` = ids dos produtos originais pegos; `trocas` = id original → id da alternativa. */
+// trocas: id do produto original -> id da alternativa escolhida.
 export function lerChecklist(id) {
   try {
     const salvo = JSON.parse(localStorage.getItem(chaveKit(id)) ?? "{}");
@@ -249,19 +215,15 @@ export function lerChecklist(id) {
   }
 }
 
-/** `marcados` pode ser array ou Set. */
 export function gravarChecklist(id, { marcados, trocas, total }) {
   try {
     localStorage.setItem(chaveKit(id), JSON.stringify({ marcados: [...marcados], trocas, total }));
   } catch {
-    /* sem localStorage: vale só nesta visita */
+    // sem localStorage: vale só nesta visita
   }
 }
 
-/**
- * Como o produto entra no kit: item direto ou alternativa de um item em falta.
- * `chave` é o id do produto original do item (é o que o checklist guarda).
- */
+// chave é o id do produto original do item, que é o que o checklist guarda
 export function itemNoKit(problema, produto) {
   if (!problema?.itens?.length) return null;
   const direto = problema.itens.find((i) => i.produto.id === produto.id);
@@ -275,11 +237,10 @@ function gravarLista(ids) {
   try {
     localStorage.setItem(CHAVE_LISTA, JSON.stringify(ids));
   } catch {
-    /* sem localStorage: vale só nesta visita */
+    // sem localStorage: vale só nesta visita
   }
 }
 
-/** Ids dos kits na "Minha lista" (ordem de adição). */
 export function getListaKits() {
   try {
     const ids = JSON.parse(localStorage.getItem(CHAVE_LISTA) ?? "[]");
@@ -293,7 +254,7 @@ export function kitNaLista(id) {
   return getListaKits().includes(Number(id));
 }
 
-/** Adiciona o kit ao fim da "Minha lista" (sem repetir). Devolve true se ele ainda não estava lá. */
+/** Devolve true se o kit ainda não estava na lista. */
 export function adicionarKitALista(id) {
   const ids = getListaKits();
   const novo = !ids.includes(Number(id));
@@ -302,10 +263,7 @@ export function adicionarKitALista(id) {
   return novo;
 }
 
-/**
- * Tira o kit da "Minha lista" e apaga o checklist dele.
- * Devolve uma função que desfaz a remoção (mesma posição na lista e o checklist como estava).
- */
+/** Remove o kit e o checklist dele. Devolve uma função que desfaz a remoção*/
 export function removerKitDaLista(id) {
   const chave = chaveKit(id);
   const ids = getListaKits();
@@ -315,7 +273,7 @@ export function removerKitDaLista(id) {
     checklist = localStorage.getItem(chave);
     localStorage.removeItem(chave);
   } catch {
-    /* sem localStorage: não há checklist salvo */
+    // sem localStorage
   }
   gravarLista(ids.filter((k) => k !== Number(id)));
   avisarKitAtualizado();
@@ -324,7 +282,7 @@ export function removerKitDaLista(id) {
     try {
       if (checklist != null) localStorage.setItem(chave, checklist);
     } catch {
-      /* idem */
+      // sem localStorage
     }
     const atual = getListaKits().filter((k) => k !== Number(id));
     if (posicao >= 0) atual.splice(Math.min(posicao, atual.length), 0, Number(id));
@@ -333,12 +291,11 @@ export function removerKitDaLista(id) {
   };
 }
 
-/** Avisa o cabeçalho que a lista ou um checklist mudou (atualiza o badge de "Minha lista"). */
 export function avisarKitAtualizado() {
   document.dispatchEvent(new CustomEvent("lume:kit-atualizado"));
 }
 
-/** { kits, faltam } da lista inteira. `faltam` soma os itens não marcados (null se nenhum kit tem o total salvo). */
+// faltam é null quando nenhum kit da lista tem o total salvo.
 function resumoLista() {
   const ids = getListaKits();
   let faltam = null;
@@ -350,13 +307,12 @@ function resumoLista() {
       const marcados = Array.isArray(salvo.marcados) ? salvo.marcados.length : 0;
       faltam = (faltam ?? 0) + Math.max(total - marcados, 0);
     } catch {
-      /* checklist ilegível: o kit não entra na conta */
+      // checklist ilegível: o kit não entra na conta
     }
   }
   return { kits: ids.length, faltam };
 }
 
-/** Badge de "Minha lista": "<n> faltando" ou check verde "completa" (sem badge com a lista vazia). */
 function badgeLista(lista) {
   if (!lista.kits || lista.faltam == null) return "";
   return lista.faltam === 0
@@ -364,10 +320,7 @@ function badgeLista(lista) {
     : `<span class="lume-nav-badge">${lista.faltam}<span class="lume-nav-badge-texto"> faltando</span></span>`;
 }
 
-/**
- * Botão do menu no celular (<992px). "Minha lista" fica dentro do menu; o botão só leva o badge
- * de itens faltando (ou ✓ com a lista completa) para o aviso não sumir do header.
- */
+// No celular, "Minha lista" fica dentro do menu, então o botão do menu mostra o badge dela
 function conteudoBotaoMenu(lista) {
   const completa = lista.faltam === 0;
   const temBadge = lista.kits && lista.faltam != null;
@@ -417,7 +370,7 @@ function itensNav(ativo, lista, { grande = false } = {}) {
     .join("");
 }
 
-/** Volta pelo histórico quando veio do próprio site; senão segue o href (index.html). */
+// Usa o histórico quando a visita veio do próprio site; senão segue o href
 function ligarVoltarHistorico() {
   if (document.documentElement.dataset.voltarLigado) return;
   document.documentElement.dataset.voltarLigado = "1";
@@ -432,18 +385,13 @@ function ligarVoltarHistorico() {
   });
 }
 
-/** Normaliza a opção `voltar` das páginas: true → "Voltar" pelo histórico; objeto → { rotulo, href }. */
 function normalizarVoltar(voltar) {
   if (!voltar) return null;
   if (voltar === true) return { rotulo: "Voltar", href: null };
   return { rotulo: voltar.rotulo ?? "Voltar", href: voltar.href ?? null };
 }
 
-/**
- * HTML do "voltar" — a mesma função para o chevron do header (celular) e o link de texto do conteúdo.
- * @param {{ rotulo?: string, href?: string|null }} destino  href null = history.back() (com fallback para index.html)
- * @param {{ variante?: "icone"|"link" }} [opcoes]
- */
+// Com href null, volta pelo histórico.
 export function renderVoltar(destino, { variante = "link" } = {}) {
   const v = normalizarVoltar(destino ?? true);
   ligarVoltarHistorico();
@@ -453,16 +401,12 @@ export function renderVoltar(destino, { variante = "link" } = {}) {
     : `<a ${alvo} class="lume-contexto-voltar"><i class="bi bi-chevron-left" aria-hidden="true"></i>${escapeHTML(v.rotulo)}</a>`;
 }
 
-/**
- * Linha de contexto no topo do conteúdo: "‹ Voltar ao …" à esquerda (tablet/desktop) e a trilha à direita.
- * @param {Array<{ rotulo: string, href?: string }>} trilha  o último item é a página atual
- * @param {{ voltar?: boolean|{rotulo:string, href?:string|null}, id?: string }} [opcoes]
- */
+/** Link de voltar e trilha (breadcrumb) no topo do conteúdo. O último item da trilha é a página atual */
 export function renderBreadcrumb(trilha = [], { voltar = null, id = "contexto" } = {}) {
   const alvo = document.getElementById(id);
   if (!alvo) return;
   const v = normalizarVoltar(voltar);
-  // Celular (<576px): só "‹ <item anterior>" (o último item com link antes da página atual).
+  // No celular aparece só o item anterior
   const anterior = trilha.slice(0, -1).reverse().find((item) => item.href);
   alvo.innerHTML = `
     <div class="lume-contexto">
@@ -485,20 +429,14 @@ export function renderBreadcrumb(trilha = [], { voltar = null, id = "contexto" }
     </div>`;
 }
 
-/**
- * Injeta o cabeçalho global em #header (idêntico em todas as páginas no desktop).
- * Desktop: logo · links · "Descrever problema".  Celular: [‹] · logo · "Buscar" + menu (offcanvas).
- * @param {{ voltar?: boolean|{rotulo:string, href?:string|null}, ativo?: string }} [opcoes]
- *   voltar: destino do chevron do celular (ex.: { rotulo: "Voltar ao kit", href: "kit.html?id=2" }).
- *   ativo: força o item destacado (inicio, kits, mapa, lista, vendedor).
- */
+/** Cabeçalho em #header. voltar define o botão de voltar no celular; ativo força o item destacado */
 export function renderHeader({ voltar: voltarOpcao = false, ativo } = {}) {
   const alvo = document.getElementById("header");
   if (!alvo) return;
 
   const voltar = normalizarVoltar(voltarOpcao);
   const ultimoSegmento = location.pathname.split("/").pop();
-  // Com cleanUrls (Vercel) o caminho chega sem extensão: /kit → "kit.html".
+  // O servidor Java também aceita URLs sem extensão (/kit abre kit.html)
   const pagina = ultimoSegmento && !ultimoSegmento.endsWith(".html") ? `${ultimoSegmento}.html` : ultimoSegmento;
   const itemAtivo = ativo ?? ATIVO_POR_PAGINA[pagina] ?? "";
 
@@ -549,7 +487,7 @@ export function renderHeader({ voltar: voltarOpcao = false, ativo } = {}) {
 
   desenhar();
 
-  // "Minha lista" acompanha a lista e os checklists (nesta aba e em outras).
+  // Atualiza o badge quando a lista muda nesta aba ou em outra
   const atualizarLista = () => {
     const lista = resumoLista();
     const listas = alvo.querySelectorAll(".lume-nav-lista, .lume-menu-lista");
@@ -574,11 +512,7 @@ export function renderHeader({ voltar: voltarOpcao = false, ativo } = {}) {
 
 const ETAPAS_JORNADA = ["Descreva", "Receba o kit", "Encontre na loja"];
 
-/**
- * Indicador das etapas do atendimento.
- * @param {number} etapaAtiva  1, 2 ou 3
- * @param {string} [idAlvo]    id do elemento onde desenhar (padrão: "jornada")
- */
+/** Indicador das etapas do atendimento (1, 2 ou 3). */
 export function renderJornada(etapaAtiva, idAlvo = "jornada") {
   const alvo = document.getElementById(idAlvo);
   if (!alvo) return;
@@ -597,7 +531,6 @@ export function renderJornada(etapaAtiva, idAlvo = "jornada") {
     </nav>`;
 }
 
-/** Injeta em #footer o rodapé completo (o mesmo em todas as páginas). */
 export function renderFooter() {
   const alvo = document.getElementById("footer");
   if (!alvo) return;
@@ -646,3 +579,38 @@ export function renderFooter() {
       </div>
     </footer>`;
 }
+
+// Sem conexão com a API
+
+const CLASSE_SEM_CONEXAO = "lume-sem-conexao";
+
+// Quando data.js avisa que a API não respondeu, o conteúdo do <main> é trocado por este aviso.
+// Cabeçalho e rodapé continuam visíveis.
+function mostrarSemConexao() {
+  const main = document.querySelector("main");
+  if (!main || document.body.classList.contains(CLASSE_SEM_CONEXAO)) return;
+
+  const secao = document.createElement("div");
+  secao.className = "container sem-conexao";
+  secao.setAttribute("role", "alert");
+  secao.innerHTML = `
+    <section class="kit-vazio">
+      <span class="kit-vazio-icone" aria-hidden="true"><i class="bi bi-wifi-off"></i></span>
+      <h1 class="kit-vazio-titulo" tabindex="-1">Não foi possível conectar ao servidor do LUME</h1>
+      <p class="kit-vazio-texto">Verifique se o back-end está rodando e tente de novo.</p>
+      <div class="kit-vazio-acoes">
+        <button type="button" class="btn btn-lume-acento btn-lg" data-tentar-de-novo>
+          <i class="bi bi-arrow-clockwise" aria-hidden="true"></i> Tentar de novo
+        </button>
+      </div>
+    </section>`;
+  secao.querySelector("[data-tentar-de-novo]").addEventListener("click", () => location.reload());
+
+  document.title = "Sem conexão · LUME";
+  document.body.classList.add(CLASSE_SEM_CONEXAO);
+  main.querySelectorAll("[aria-busy]").forEach((el) => el.setAttribute("aria-busy", "false"));
+  main.prepend(secao);
+  secao.querySelector("h1").focus({ preventScroll: true });
+}
+
+globalThis.addEventListener?.(EVENTO_SEM_CONEXAO, mostrarSemConexao);

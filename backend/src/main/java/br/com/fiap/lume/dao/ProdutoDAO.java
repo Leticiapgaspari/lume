@@ -14,14 +14,14 @@ import java.util.List;
 public class ProdutoDAO {
 
     private static final String SQL_SELECT = "SELECT p.ID_PRODUTO, p.NM_PRODUTO, p.DS_ICONE, p.DS_SIMPLES, p.DS_TECNICA, p.VL_PRECO, "
-            + "p.DS_IMAGEM, p.ST_DISPONIVEL, p.ID_PRODUTO_ALTERNATIVA, p.NR_RENDIMENTO_M2_LITRO, p.NR_VOLUME_LITROS, "
-            + "p.DS_PRATELEIRA, p.NR_NIVEL, p.DS_REFERENCIA, c.ID_CATEGORIA, c.NM_CATEGORIA, s.ID_SETOR, s.NM_SETOR, s.DS_CORREDOR "
-            + "FROM T_LUME_PRODUTO p "
-            + "JOIN T_LUME_CATEGORIA c ON c.ID_CATEGORIA = p.ID_CATEGORIA "
-            + "JOIN T_LUME_SETOR s ON s.ID_SETOR = p.ID_SETOR";
+            + "p.DS_URL_IMAGEM, p.ST_DISPONIVEL, p.ID_PRODUTO_ALTERNATIVO, p.NR_RENDIMENTO_M2_LITRO, p.NR_VOLUME_LITROS, "
+            + "p.DS_PRATELEIRA, p.NR_NIVEL, p.DS_REFERENCIA, c.ID_CATEGORIA, c.NM_CATEGORIA, s.ID_SETOR, s.NM_SETOR, s.NR_CORREDOR "
+            + "FROM LUME_PRODUTO p "
+            + "JOIN LUME_CATEGORIA c ON c.ID_CATEGORIA = p.ID_CATEGORIA "
+            + "JOIN LUME_SETOR s ON s.ID_SETOR = p.ID_SETOR";
     private static final String SQL_LISTAR = SQL_SELECT + " ORDER BY p.ID_PRODUTO";
     private static final String SQL_BUSCAR = SQL_SELECT + " WHERE p.ID_PRODUTO = ?";
-    private static final String SQL_EXISTE = "SELECT 1 FROM T_LUME_PRODUTO WHERE ID_PRODUTO = ?";
+    private static final String SQL_EXISTE = "SELECT 1 FROM LUME_PRODUTO WHERE ID_PRODUTO = ?";
 
     private final Connection conexao;
 
@@ -64,7 +64,7 @@ public class ProdutoDAO {
         Setor setor = new Setor();
         setor.setId(rs.getInt("ID_SETOR"));
         setor.setNome(rs.getString("NM_SETOR"));
-        setor.setCorredor(rs.getString("DS_CORREDOR"));
+        setor.setCorredor(rs.getString("NR_CORREDOR"));
 
         Produto produto = new Produto();
         produto.setId(rs.getInt("ID_PRODUTO"));
@@ -75,9 +75,9 @@ public class ProdutoDAO {
         produto.setDescricaoSimples(rs.getString("DS_SIMPLES"));
         produto.setDescricaoTecnica(rs.getString("DS_TECNICA"));
         produto.setPreco(Colunas.decimal(rs, "VL_PRECO"));
-        produto.setImagem(rs.getString("DS_IMAGEM"));
+        produto.setImagem(rs.getString("DS_URL_IMAGEM"));
         produto.setDisponivel(rs.getString("ST_DISPONIVEL"));
-        produto.setAlternativaId(Colunas.inteiro(rs, "ID_PRODUTO_ALTERNATIVA"));
+        produto.setAlternativaId(Colunas.inteiro(rs, "ID_PRODUTO_ALTERNATIVO"));
         produto.setRendimentoM2PorLitro(Colunas.decimal(rs, "NR_RENDIMENTO_M2_LITRO"));
         produto.setVolumeLitros(Colunas.decimal(rs, "NR_VOLUME_LITROS"));
         produto.setPrateleira(rs.getString("DS_PRATELEIRA"));

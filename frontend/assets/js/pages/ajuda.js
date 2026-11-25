@@ -1,6 +1,6 @@
-// Página: ajuda.html — simulação de chamada de vendedor em 3 estados: pedido → chamando → a caminho.
-// Contexto opcional: ?produto=<id>, ?problema=<id>, ?setor=<id>. Uma chamada ativa fica no sessionStorage
-// e é retomada (estado 3, com o tempo restante) se o cliente voltar à página.
+// ajuda.html: simula a chamada de um vendedor (pedido, chamando, a caminho).
+// Aceita ?produto=, ?problema= e ?setor=. A chamada ativa fica no sessionStorage e é retomada
+// se o cliente voltar à página.
 import { getProdutoById, getProblemaById, getSetores } from "../data.js";
 import {
   renderHeader,
@@ -19,14 +19,14 @@ const VOLTAR = { rotulo: "Voltar" };
 renderHeader({ voltar: VOLTAR });
 renderBreadcrumb([INICIO, { rotulo: "Chamar vendedor" }], { voltar: VOLTAR });
 renderFooter();
-renderVoltar(VOLTAR); // liga o "voltar pelo histórico" usado também pelo botão Cancelar
+renderVoltar(VOLTAR);
 
 const conteudo = document.getElementById("ajuda-conteudo");
 const anuncio = document.getElementById("ajuda-anuncio");
 
 const CHAVE_CHAMADA = "lume:chamadaAtiva";
 const CHAMANDO_MS = 2000;
-const ESPERA_MS = 3 * 60 * 1000; // tempo estimado ilustrativo
+const ESPERA_MS = 3 * 60 * 1000;
 const VALIDADE_MS = 15 * 60 * 1000; // depois de zerar, a chamada salva expira nesse prazo
 const MAX_OBS = 120;
 const TRANSICAO_MS = 180;
@@ -41,13 +41,12 @@ const MOTIVOS = [
 const idValido = (v) => (v != null && /^\d+$/.test(String(v)) ? Number(v) : null);
 const iconeSeguro = (icone, padrao) => (/^bi-[a-z0-9-]+$/.test(icone ?? "") ? icone : padrao);
 
-/** Estado da página (dados carregados + escolhas do formulário). */
 const estado = {
   setores: [],
   produto: null,
   problema: null,
-  setor: null, // setor escolhido ou vindo do contexto
-  setorDoContexto: false, // true: veio de ?setor= ou do produto (não mostra o seletor)
+  setor: null,
+  setorDoContexto: false, // veio de ?setor= ou do produto, então o seletor não aparece
   motivo: null,
   observacao: "",
   aviso: "",
@@ -73,7 +72,7 @@ function salvarChamada(chamada) {
   try {
     sessionStorage.setItem(CHAVE_CHAMADA, JSON.stringify(chamada));
   } catch {
-    /* sem sessionStorage: a chamada vale só enquanto a página estiver aberta */
+    // sem sessionStorage: a chamada vale só enquanto a página estiver aberta
   }
 }
 
@@ -81,7 +80,7 @@ function apagarChamada() {
   try {
     sessionStorage.removeItem(CHAVE_CHAMADA);
   } catch {
-    /* nada a apagar */
+    // nada a apagar
   }
 }
 
@@ -144,7 +143,7 @@ function contextoHTML() {
     </section>`;
 }
 
-/** Setores do kit primeiro (marcados), depois os demais na ordem do arquivo. */
+// Setores do kit primeiro, depois os demais.
 function setoresOrdenados() {
   const doKit = new Set((estado.problema?.itens ?? []).map((i) => i.produto?.localizacao?.setorId).filter(Boolean));
   return {
@@ -247,7 +246,7 @@ function renderPedido(opcoes = {}) {
   trocarEstado(pedidoHTML(), opcoes);
 }
 
-/** Eventos do formulário (delegados no contêiner: sobrevivem às trocas de estado). */
+// Eventos delegados no contêiner para sobreviverem às trocas de estado.
 function ligarFormulario() {
   conteudo.addEventListener("change", (e) => {
     const alvo = e.target;
@@ -320,7 +319,6 @@ function cancelarChamada() {
   renderPedido({ mensagem: "Chamada cancelada." });
 }
 
-/** Mostra "chamando" pelo tempo que falta até `inicio` e depois "a caminho". */
 function mostrarChamada(chamada, { focar = true } = {}) {
   pararTimers();
   const falta = chamada.inicio - Date.now();
@@ -413,7 +411,7 @@ function renderACaminho(chamada, { focar = true } = {}) {
   let ultimoMinuto = null;
   const tique = () => {
     const tempo = document.getElementById("ajuda-tempo");
-    if (!tempo) return; // ainda na transição
+    if (!tempo) return;
     const restante = Math.max(fim - Date.now(), 0);
     tempo.textContent = formatarTempo(restante);
     document.getElementById("ajuda-anel").style.strokeDashoffset = String(1 - restante / ESPERA_MS);
